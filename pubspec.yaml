@@ -46,7 +46,7 @@ dependencies:
   intl: ^0.18.0
   get_it: ^6.0.0
   dio: ^4.0.0
-  location: ^4.4.0
+  #location: ^4.4.0
   geocoding: ^2.0.5
   google_maps_flutter: ^2.2.1
 
