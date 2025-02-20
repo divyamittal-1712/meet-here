@@ -37,9 +37,13 @@ class _BaseAppState extends State<BaseApp> {
     if(data == null) return Container();
 
     if(data[0]) {
-      return Container();
+      return Container(
+        color: Colors.white,
+      );
     } else {
-      return Container();
+      return Container(
+        color: Colors.white,
+      );
     }
   }
 }
