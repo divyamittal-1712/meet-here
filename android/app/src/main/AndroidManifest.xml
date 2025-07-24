@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.nmg.base_flutter.base_flutter">
+    package="com.meetHere">
    <application
-        android:label="base_flutter"
+        android:label="MeetHere"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
