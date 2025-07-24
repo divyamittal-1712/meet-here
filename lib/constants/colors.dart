@@ -15,3 +15,7 @@ const color00 = Color(0x20000000);
 const colorF3 = Color(0xFFF3F3F3);
 const colorFD = Color(0xFFFDFDFD);
 const colorF7 = Color(0xFFF7F7F7);
+const containerColor = Color.fromRGBO(213, 213, 233, 1);
+const appThemeColor = Color.fromRGBO(81, 78, 161, 1);
+const borderColor = Color.fromRGBO(213, 213, 233, 1);
+const editProfileContainerColor = Color.fromRGBO(255, 255, 255, 1);

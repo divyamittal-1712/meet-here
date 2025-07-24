@@ -1,5 +1,6 @@
 import 'package:base_flutter/helpers/app_state.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
+import 'package:base_flutter/ui/common/mover_packers/profile_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -41,9 +42,7 @@ class _BaseAppState extends State<BaseApp> {
         color: Colors.white,
       );
     } else {
-      return Container(
-        color: Colors.white,
-      );
+      return ProfileScreen();
     }
   }
 }

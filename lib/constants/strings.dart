@@ -15,7 +15,8 @@ const inTransit = "In Transit";
 const savedAddresses = "Saved Addresses";
 const moversPackers = "Movers and Packers";
 const welcomeToFastBeetle = "Welcome to Fastbeetle";
-const moverPackerInfo = "We move your goods hassle free, tell us about you move.";
+const moverPackerInfo =
+    "We move your goods hassle free, tell us about you move.";
 const bestPricing = "Best pricing";
 const tensionFree = "Tension-free shifting";
 const moveAnything = "Move anything and everything with us";
@@ -33,7 +34,8 @@ const emptyAddress = "Address cannot be empty";
 const invalidEmail = "Your email is invalid";
 const invalidPhone = "Please enter a 10-digit phone number";
 const requestSuccess = "Request Success";
-const moversSuccessMessage = "Your request for moving and packing has been taken, our team will contact you shortly";
+const moversSuccessMessage =
+    "Your request for moving and packing has been taken, our team will contact you shortly";
 const okay = "Okay";
 const withinCity = "within city";
 const outsideCity = "outside city";
@@ -41,10 +43,12 @@ const international = "international";
 const sendNow = "Send now";
 const sendPackageOutside = "Send package outside?";
 const sellWithUs = "Sell with us";
-const sellWithUsInfoTitle = "Grow your homegrown ideas, join beetles for business";
+const sellWithUsInfoTitle =
+    "Grow your homegrown ideas, join beetles for business";
 const sellWithUsInfo1 = "Simplify your order management";
 const sellWithUsInfo2 = "Monitor your Records";
-const sellWithUsInfo3 = "Collect your payments with fraction second payout option";
+const sellWithUsInfo3 =
+    "Collect your payments with fraction second payout option";
 const joinNow = "Join now";
 const proceed = "Proceed";
 const sendPkgWthCity = "Send package within city";
@@ -81,16 +85,14 @@ const applyCoupon = "Apply coupon";
 const totalAmount = "Total Amount";
 const apply = "Apply";
 const selectCoupon = "Select coupon";
-const createAccount  = "Create account";
-const firstName  = "First Name";
-const lastName  = "Last Name";
-const nameOfBusiness  = "Name of business";
-const aadhaarNo  = "Aadhaar no/ government id";
-const taxId  = "Pan no / tax id";
+const createAccount = "Create account";
+const firstName = "First Name";
+const lastName = "Last Name";
+const nameOfBusiness = "Name of business";
+const aadhaarNo = "Aadhaar no/ government id";
+const taxId = "Pan no / tax id";
 const mobileNumber = "Mobile number";
 const pinCode = "Pin code";
 const city = "City";
 const address = "Address";
 const help = "Help";
-
-

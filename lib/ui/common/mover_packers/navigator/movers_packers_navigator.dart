@@ -1,2 +1,1 @@
-abstract class MoversPackersNavigator {
-}
+abstract class ProfileNavigator {}

@@ -28,7 +28,8 @@ class _AppDrawerWidgetState extends State<AppDrawerWidget> {
         builder: (context, constraints) => Container(
           width: constraints.maxWidth,
           height: constraints.maxHeight,
-          margin: const EdgeInsets.only(right: 20, left: 20, top: 40, bottom: 20),
+          margin:
+              const EdgeInsets.only(right: 20, left: 20, top: 40, bottom: 20),
           child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,8 +65,10 @@ class _AppDrawerWidgetState extends State<AppDrawerWidget> {
 
     return list;
   }
-  Widget getItem(String name, String image, int position, Function(int position) onDrawerItemClick) {
-    return Container (
+
+  Widget getItem(String name, String image, int position,
+      Function(int position) onDrawerItemClick) {
+    return Container(
       padding: const EdgeInsets.only(top: 20),
       child: InkWell(
         onTap: () {

@@ -1,4 +1,4 @@
-package com.nmg.base_flutter.base_flutter
+package com.meetHere
 
 import io.flutter.embedding.android.FlutterActivity
 
