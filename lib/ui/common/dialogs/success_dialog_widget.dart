@@ -28,8 +28,7 @@ class SuccessDialog extends StatelessWidget {
               const SizedBox(
                 height: 40,
               ),
-              const Image(
-                  image: AssetImage("assets/images/ic_success.png")),
+              const Image(image: AssetImage("assets/images/ic_success.png")),
               const SizedBox(
                 height: 30,
               ),
@@ -40,10 +39,12 @@ class SuccessDialog extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const Spacer(),
-              Button(title: "OK", onClick: () {
-                Navigator.pushReplacement(
-                    context, MaterialPageRoute(builder: (_) => Container()));
-              })
+              // Button(
+              //     title: "OK",
+              //     onClick: () {
+              //       Navigator.pushReplacement(context,
+              //           MaterialPageRoute(builder: (_) => Container()));
+              //     })
             ],
           ),
         ),

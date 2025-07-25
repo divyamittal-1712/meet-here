@@ -1,4 +1,4 @@
-
+import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
 
@@ -40,18 +40,33 @@ class _AppBarWidgetState extends State<AppBarWidget> {
             padding: const EdgeInsets.only(right: 16.0),
             child: Align(
                 alignment: Alignment.center,
-                child: widget.location ?? TextView(
-                        text: widget.title,
-                        weight: FontWeight.w400,
-                        textAlign: TextAlign.center,
-                      )
-            ),
+                child: widget.location ??
+                    TextView(
+                      text: widget.title,
+                      weight: FontWeight.w400,
+                      textAlign: TextAlign.center,
+                    )),
           )),
           widget.isDashboard
               ? IconButton(
                   onPressed: () {},
                   icon: const Icon(Icons.notifications_none_outlined))
-              : Container()
+              : Padding(
+                  padding: const EdgeInsets.only(right: 20),
+                  child: Container(
+                    height: 32,
+                    width: 32,
+                    decoration: BoxDecoration(
+                        color: containerColor, shape: BoxShape.circle),
+                    child: Center(
+                      child: Icon(
+                        Icons.logout,
+                        size: 18,
+                        color: appThemeColor,
+                      ),
+                    ),
+                  ),
+                )
         ],
       ),
     );
