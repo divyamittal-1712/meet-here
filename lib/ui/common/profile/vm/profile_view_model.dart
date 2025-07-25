@@ -1,4 +1,0 @@
-import 'package:base_flutter/base/base_view_model.dart';
-import 'package:base_flutter/ui/common/profile/navigator/movers_packers_navigator.dart';
-
-class ProfileViewModel extends BaseViewModel<ProfileNavigator> {}

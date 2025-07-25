@@ -1,0 +1,30 @@
+
+const double defaultPadding = 14.0;
+const double  borderRadius = 20.0;
+const double dimens_8sp = 8.0;
+const double dimens_10sp = 10.0;
+const double dimens_11sp = 11.0;
+const double dimens_12sp = 12.0;
+const double dimens_13sp = 13.0;
+const double dimens_14sp = 14.0;
+const double dimens_15sp = 15.0;
+const double dimens_20sp = 20.0;
+const double dimens_16sp = 16.0;
+const double dimens_18sp = 18.0;
+const double dimens_24sp = 24.0;
+const double dimens_25sp = 25.0;
+const double dimens_32sp = 32.0;
+
+const double dimens_8 = 8.0;
+const double dimens_10 = 10.0;
+const double dimens_11 = 11.0;
+const double dimens_12 = 12.0;
+const double dimens_13 = 13.0;
+const double dimens_14 = 14.0;
+const double dimens_15 = 15.0;
+const double dimens_20 = 20.0;
+const double dimens_16 = 16.0;
+const double dimens_18 = 18.0;
+const double dimens_24 = 24.0;
+const double dimens_25 = 25.0;
+const double dimens_32 = 32.0;

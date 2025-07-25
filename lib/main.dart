@@ -1,10 +1,11 @@
 import 'package:base_flutter/helpers/app_state.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
-import 'package:base_flutter/ui/common/profile/profile_screen.dart';
+import 'package:base_flutter/ui/introduction_screen/intro_first_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
   setupServices();
+
   runApp(const BaseApp());
 }
 
@@ -35,14 +36,14 @@ class _BaseAppState extends State<BaseApp> {
   //Returns the Starting Screen of Application based on the application journey
   //of the User.
   Widget _getLauncherScreen(List<bool>? data) {
-    if (data == null) return Container();
+    if(data == null) return Container();
 
-    if (data[0]) {
+    if(data[0]) {
       return Container(
         color: Colors.white,
       );
     } else {
-      return ProfileScreen();
+      return OnboardingScreen();
     }
   }
 }
