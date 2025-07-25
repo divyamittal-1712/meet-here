@@ -28,6 +28,12 @@ class AppTextStyles {
     fontFamily: "Sf_Pro_Text_Medium",
     color: AppColors.white,
   );
+  static TextStyle  text5_18 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w500,
+    fontFamily: "Sf_Pro_Text_Medium",
+    color: AppColors.white,
+  );
 
 
   static ButtonStyle btnStyle = ElevatedButton.styleFrom(

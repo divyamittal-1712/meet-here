@@ -1,10 +1,12 @@
 import 'package:base_flutter/base/base_state.dart';
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/login/navigator/login_navigator.dart';
 import 'package:base_flutter/ui/login/vm/login_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../common/app_btn.dart';
 import '../common/app_input_field.dart';
@@ -36,9 +38,9 @@ class _LoginScreenState extends BaseState<LoginScreen,LoginViewModel> implements
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 40),
-              Center(child: Text('MeetHere', style: TextStyle(color: Colors.pink, fontSize: 24, fontWeight: FontWeight.bold))),
+              Center(child: SvgPicture.asset('assets/svgIcon/meet_here_icon.svg')),
               const SizedBox(height: 12),
-              const Center(child: Text('Log In / Sign Up', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600))),
+              Center(child: Text('Log In / Sign Up', style: AppTextStyles.text7_24)),
               const SizedBox(height: 32),
               AppInputField(
                 label: 'Phone Number',
