@@ -3,8 +3,11 @@ import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/button.dart';
-import 'package:base_flutter/ui/common/mover_packers/navigator/movers_packers_navigator.dart';
-import 'package:base_flutter/ui/common/mover_packers/vm/movers_packers_view_model.dart';
+import 'package:base_flutter/ui/common/profile/edit_profile_screen.dart';
+import 'package:base_flutter/ui/common/profile/navigator/movers_packers_navigator.dart';
+import 'package:base_flutter/ui/common/profile/widgets/profile_bottom_sheet.dart';
+import 'package:base_flutter/ui/common/profile/widgets/profile_into_list_widget.dart';
+import 'package:base_flutter/ui/common/profile/vm/profile_view_model.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
 
@@ -27,11 +30,16 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
 
   @override
   Widget buildBody() {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final outerCircleSize = screenWidth * 0.25;
+    final editIconSize = screenWidth * 0.1;
     return LayoutBuilder(
       builder: (context, constraints) => Container(
         width: constraints.maxWidth,
         height: constraints.maxHeight,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -41,18 +49,19 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                     alignment: Alignment.bottomRight,
                     children: [
                       Container(
-                        height: 100,
-                        width: 100,
+                        height: outerCircleSize,
+                        width: outerCircleSize,
                         decoration: BoxDecoration(
-                            border: Border.all(color: borderColor),
-                            shape: BoxShape.circle),
+                          border: Border.all(color: borderColor),
+                          shape: BoxShape.circle,
+                        ),
                         child: Center(
                           child: Image.asset("assets/images/user_image.png"),
                         ),
                       ),
                       Container(
-                        height: 37,
-                        width: 37,
+                        height: editIconSize,
+                        width: editIconSize,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: editProfileContainerColor,
@@ -61,7 +70,8 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                           child: Icon(
                             Icons.edit,
                             color: appThemeColor,
-                            size: 20,
+                            size: editIconSize *
+                                0.5, // icon size ~50% of container
                           ),
                         ),
                       )
@@ -97,19 +107,92 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                           ),
                         ],
                       ),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height / 80,
+                      ),
                       Button(
                         title: "Edit Profile",
-                        onClick: () {},
                         color: appThemeColor,
-                        fontFamily: "SF Pro",
+                        textColor: editProfileContainerColor,
                         fontSize: 14,
+                        fontFamily: "SFPro",
                         fontWeight: FontWeight.w500,
+                        onClick: () {},
+                        height: 37,
+                        width: 102,
                       )
                     ],
                   )
                 ],
               ),
-            )
+            ),
+            SizedBox(
+              height: screenHeight / 20,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 16),
+              child: TextView(
+                text: "Quick Links",
+                color: textColor,
+                weight: FontWeight.w500,
+                typeFace: TypeFace.medium,
+                size: 14,
+              ),
+            ),
+            ProfileIntoListWidget(
+              title: "My Profile",
+              subTitle: "View and Edit Profile",
+              icon: Icon(
+                Icons.person_outline,
+                size: 20,
+                color: editProfileContainerColor,
+              ),
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true, // allows full height
+                  backgroundColor: Colors
+                      .transparent, // make the background transparent so you can control the sheet's look
+                  builder: (context) {
+                    return ProfileBottomSheet(onTap: () {
+                      push(widget: EditProfileScreen());
+                    }); // your custom sheet
+                  },
+                );
+              },
+            ),
+            ProfileIntoListWidget(
+              title: "My Contact",
+              subTitle: "Manage your contact detail",
+              icon: Icon(
+                Icons.call_outlined,
+                size: 20,
+                color: editProfileContainerColor,
+              ),
+              onTap: () {},
+            ),
+            ProfileIntoListWidget(
+              title: "Manage Subscription",
+              subTitle: "View billing and plans",
+              image: Image.asset("assets/images/crown.png"),
+              onTap: () {},
+            ),
+            ProfileIntoListWidget(
+              title: "Settings",
+              subTitle: "App Preferences",
+              icon: Icon(
+                Icons.settings_outlined,
+                color: editProfileContainerColor,
+                size: 20,
+              ),
+              onTap: () {},
+            ),
+            ProfileIntoListWidget(
+              title: "Legal and Info",
+              subTitle: "Help, Contact, Privacy, etc.",
+              image: Image.asset("assets/images/shield.png"),
+              onTap: () {},
+            ),
           ],
         ),
       ),

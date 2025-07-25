@@ -39,12 +39,12 @@ class SuccessDialog extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const Spacer(),
-              Button(
-                  title: "OK",
-                  onClick: () {
-                    Navigator.pushReplacement(context,
-                        MaterialPageRoute(builder: (_) => Container()));
-                  })
+              // Button(
+              //     title: "OK",
+              //     onClick: () {
+              //       Navigator.pushReplacement(context,
+              //           MaterialPageRoute(builder: (_) => Container()));
+              //     })
             ],
           ),
         ),

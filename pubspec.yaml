@@ -50,6 +50,7 @@ dependencies:
   geocoding: ^3.0.0
   google_maps_flutter: ^2.2.1
   flutter_native_splash: ^2.4.6
+  font_awesome_flutter: ^10.8.0
 
 dev_dependencies:
   flutter_test:
@@ -111,6 +112,14 @@ flutter:
     - family: Poppins_Semi_Bold
       fonts:
         - asset: assets/fonts/poppins_semi_bold.ttf
+
+    - family: SFPro
+      fonts:
+        - asset: assets/fonts/sfpro_regular.OTF
+        - asset: assets/fonts/sfpro_bold.OTF
+          weight: 700
+        - asset: assets/fonts/sfpro_italic.OTF
+          style: italic
 
 
   #

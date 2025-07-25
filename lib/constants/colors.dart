@@ -19,3 +19,6 @@ const containerColor = Color.fromRGBO(213, 213, 233, 1);
 const appThemeColor = Color.fromRGBO(81, 78, 161, 1);
 const borderColor = Color.fromRGBO(213, 213, 233, 1);
 const editProfileContainerColor = Color.fromRGBO(255, 255, 255, 1);
+const textColor = Color.fromRGBO(51, 51, 51, 1);
+const subtitleColor = Color.fromRGBO(107, 114, 128, 1);
+const listTileColor = Color.fromRGBO(229, 231, 235, 1);

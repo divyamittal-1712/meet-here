@@ -2,8 +2,8 @@ import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/dialogs/success_dialog_widget.dart';
-import 'package:base_flutter/ui/common/mover_packers/navigator/mover_packers_info_navigator.dart';
-import 'package:base_flutter/ui/common/mover_packers/vm/mover_packers_info_view_model.dart';
+import 'package:base_flutter/ui/common/profile/navigator/mover_packers_info_navigator.dart';
+import 'package:base_flutter/ui/common/profile/vm/mover_packers_info_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
