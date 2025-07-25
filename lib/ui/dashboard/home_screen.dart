@@ -9,6 +9,7 @@ import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,7 +18,8 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements HomeNavigator{
+class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
+    implements HomeNavigator {
 
   @override
   AppBarWidget? buildAppBar() {
@@ -44,10 +46,12 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
                   children: [
                     SvgPicture.asset('assets/svgIcon/location.svg'),
                     const SizedBox(width: 4),
-                    Text("Locate Me", style: AppTextStyles.text7_16.copyWith(color: AppColors.black37)),
+                    Text("Locate Me", style: AppTextStyles.text7_16.copyWith(
+                        color: AppColors.black37)),
                     Padding(
-                      padding: const EdgeInsets.only(left: 5.0,top: 3),
-                      child: SvgPicture.asset('assets/svgIcon/drop_down_icon.svg'),
+                      padding: const EdgeInsets.only(left: 5.0, top: 3),
+                      child: SvgPicture.asset(
+                          'assets/svgIcon/drop_down_icon.svg'),
                     ),
                     const Spacer(),
                     const Icon(Icons.notifications_none),
@@ -59,7 +63,8 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
                   ],
                 ),
                 // const SizedBox(height: 2),
-                Text("Select location/enter manually", style: AppTextStyles.text5_12),
+                Text("Select location/enter manually",
+                    style: AppTextStyles.text5_12),
 
                 const SizedBox(height: 16),
 
@@ -70,13 +75,14 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
                     borderRadius: BorderRadius.circular(16),
                     // color: AppColors.whiteE9,
                     border: Border.all( //  border style
-                      color: AppColors.whiteE9, // change to AppColors.borderGray if needed
+                      color: AppColors.whiteE9,
+                      // change to AppColors.borderGray if needed
                       width: 1,
                     ),
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Row(
-                    children:  [
+                    children: [
                       SvgPicture.asset('assets/svgIcon/search_icon.svg'),
                       SizedBox(width: 8),
                       // Text("Search venues & events", style: TextStyle(color: Colors.grey)),
@@ -85,7 +91,8 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
                           decoration: InputDecoration(
                             hintText: "Search venues & events",
                             hintStyle: AppTextStyles.text4_16,
-                            border: InputBorder.none, // remove default underline
+                            border: InputBorder.none,
+                            // remove default underline
                             isDense: true,
                           ),
                           style: TextStyle(fontSize: 14),
@@ -102,7 +109,8 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
                   children: [
                     SvgPicture.asset('assets/svgIcon/radius_icon.svg'),
                     const SizedBox(width: 4),
-                    Text("Radius", style: AppTextStyles.text4_16.copyWith(fontSize: 14)),
+                    Text("Radius",
+                        style: AppTextStyles.text4_16.copyWith(fontSize: 14)),
                     // const SizedBox(width: 4),
                     Expanded(
                       child: Slider(
@@ -113,7 +121,8 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
                         onChanged: (val) {},
                       ),
                     ),
-                    Text("10 Mil", style: AppTextStyles.text6_14.copyWith(color: AppColors.grayAF)),
+                    Text("10 Mil", style: AppTextStyles.text6_14.copyWith(
+                        color: AppColors.grayAF)),
                   ],
                 ),
 
@@ -140,13 +149,6 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
                   ElevatedButton(
                     style: AppTextStyles.btnStyle.copyWith(
                     padding: WidgetStateProperty.all(EdgeInsets.symmetric(horizontal: 32, vertical: 12))),
-                    // style: ElevatedButton.styleFrom(
-                    //   backgroundColor: const Color(0xFF514EA1),
-                    //   shape: RoundedRectangleBorder(
-                    //     borderRadius: BorderRadius.circular(24),
-                    //   ),
-                    //   // padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-                    // ),
                     onPressed: () {},
                     child: Text("ENABLE LOCATION",style: AppTextStyles.text7_16,),
                   ),
@@ -154,6 +156,78 @@ class _HomeScreenState extends BaseState<HomeScreen,HomeViewModel> implements Ho
               ),
             ),
           ),
+
+
+          // Expanded(
+          //     child: Stack(
+          //         children: [
+          //           GoogleMap(
+          //             initialCameraPosition: CameraPosition(
+          //               target: LatLng(37.7749, -122.4194), // Sample
+          //               zoom: 12,
+          //             ),
+          //             // markers: {...}, // Your custom markers
+          //             myLocationEnabled: true,
+          //           ),
+          //
+          //           /// Bottom carousel over map
+          //           Positioned(
+          //             bottom: 16,
+          //             left: 0,
+          //             right: 0,
+          //             child: Column(
+          //               crossAxisAlignment: CrossAxisAlignment.start,
+          //               children: [
+          //                 Padding(
+          //                   padding: const EdgeInsets.symmetric(horizontal: 16),
+          //                   child: Row(
+          //                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //                     children: const [
+          //                       Text("Nearby Venues", style: TextStyle(
+          //                           fontWeight: FontWeight.bold)),
+          //                       Text("See All",
+          //                           style: TextStyle(color: Colors.blue)),
+          //                     ],
+          //                   ),
+          //                 ),
+          //                 const SizedBox(height: 10),
+          //                 SizedBox(
+          //                   height: 100,
+          //                   child: ListView.builder(
+          //                     scrollDirection: Axis.horizontal,
+          //                     itemCount: 5,
+          //                     padding: const EdgeInsets.symmetric(
+          //                         horizontal: 16),
+          //                     itemBuilder: (context, index) =>
+          //                         _venueCard(index),
+          //                   ),
+          //                 ),
+          //               ],
+          //             ),
+          //           )
+          //         ]))
+
+        ],
+      ),
+    );
+
+
+  }
+  Widget _venueCard(int index) {
+    return Container(
+      width: 180,
+      margin: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [BoxShadow(blurRadius: 4, color: Colors.black12)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [
+          Text("The Rooftop Bar", style: TextStyle(fontWeight: FontWeight.bold)),
+          Text("154 checked-in · 0.8mi"),
         ],
       ),
     );
