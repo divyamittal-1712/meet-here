@@ -129,6 +129,10 @@ flutter:
       fonts:
         - asset: assets/fonts/sf_pro_text_regular.otf
 
+    - family: Sf_Pro_Text_Semi_Bold
+      fonts:
+        - asset: assets/fonts/sf_pro_text_semibold.otf
+
 
   #
   # For details regarding fonts from package dependencies,

@@ -43,7 +43,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       // Navigate to home or login
       pushPage(
         context: context,
-        page: CompleteProfile(),
+        page: LoginScreen(),
       );
     }
   }

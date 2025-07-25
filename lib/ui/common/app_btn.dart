@@ -10,6 +10,8 @@ class AppButton extends StatelessWidget {
   final Color textColor;
   final Color backColor;
   final String? iconPath; // ✅ Add optional image path
+  final TextStyle? textStyle;
+  final double height;
   const AppButton({
     super.key,
     required this.text,
@@ -17,13 +19,19 @@ class AppButton extends StatelessWidget {
     this.textColor = Colors.white,
     this.backColor = const Color(0xFF514EA1),
     this.iconPath,
+    this.textStyle,
+    this.height = 40
   });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      style: AppTextStyles.btnStyle.copyWith(backgroundColor: WidgetStateProperty.all(backColor)),
+        style: AppTextStyles.btnStyle.copyWith(backgroundColor: WidgetStateProperty.all(backColor),
+        minimumSize: WidgetStateProperty.all(Size.fromHeight(height)), // ✅ height
+
+      ),
       onPressed: onPressed,
+
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -34,7 +42,7 @@ class AppButton extends StatelessWidget {
           ],
           Text(
             text,
-            style: AppTextStyles.text7_16.copyWith(color: textColor),
+            style: textStyle ?? AppTextStyles.text7_16.copyWith(color: textColor),
           ),
         ],
       ),
