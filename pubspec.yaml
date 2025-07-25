@@ -41,7 +41,6 @@ dependencies:
   http: ^1.2.1
   shared_preferences: ^2.0.5
   url_launcher: ^6.0.3
-  flutter_svg: ^2.0.10+1
   pin_code_fields: ^8.0.1
   intl: ^0.20.1
   get_it: ^8.0.3
@@ -50,6 +49,7 @@ dependencies:
   geocoding: ^3.0.0
   google_maps_flutter: ^2.2.1
   flutter_native_splash: ^2.4.6
+  flutter_svg: ^2.2.0
 
 dev_dependencies:
   flutter_test:
@@ -82,6 +82,7 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/svgIcon/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
@@ -111,6 +112,22 @@ flutter:
     - family: Poppins_Semi_Bold
       fonts:
         - asset: assets/fonts/poppins_semi_bold.ttf
+
+    - family: Sf_Pro
+      fonts:
+        - asset: assets/fonts/sf_pro.ttf
+
+    - family: Sf_Pro_Text_Bold
+      fonts:
+        - asset: assets/fonts/sf_pro_text_bold.otf
+
+    - family: Sf_Pro_Text_Medium
+      fonts:
+        - asset: assets/fonts/sf_pro_text_medium.otf
+
+    - family: Sf_Pro_Text_Regular
+      fonts:
+        - asset: assets/fonts/sf_pro_text_regular.otf
 
 
   #

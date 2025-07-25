@@ -15,3 +15,23 @@ const color00 = Color(0x20000000);
 const colorF3 = Color(0xFFF3F3F3);
 const colorFD = Color(0xFFFDFDFD);
 const colorF7 = Color(0xFFF7F7F7);
+
+
+class AppColors {
+  static Color white = hexToColor('#FFFFFF');
+  static Color primaryColor = hexToColor('#514EA1');
+  static Color black33 = hexToColor('#333333');
+  static Color gray80 = hexToColor('#6B7280');
+  static Color whiteE9 = hexToColor('#D5D5E9');
+  static Color black37 = hexToColor('#1F2937');
+  static Color grayAF = hexToColor('#9CA3AF');
+  static Color black = hexToColor('#000000');
+  static Color pink7A = hexToColor('#D3277A');
+}
+
+Color hexToColor(String hex) {
+  assert(RegExp(r'^#([0-9a-fA-F]{6})|([0-9a-fA-F]{8})$').hasMatch(hex));
+
+  return Color(int.parse(hex.substring(1), radix: 16) +
+      (hex.length == 7 ? 0xFF000000 : 0x00000000));
+}

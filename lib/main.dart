@@ -1,9 +1,11 @@
 import 'package:base_flutter/helpers/app_state.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
+import 'package:base_flutter/ui/introduction_screen/intro_first_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
   setupServices();
+
   runApp(const BaseApp());
 }
 
@@ -41,9 +43,7 @@ class _BaseAppState extends State<BaseApp> {
         color: Colors.white,
       );
     } else {
-      return Container(
-        color: Colors.white,
-      );
+      return OnboardingScreen();
     }
   }
 }

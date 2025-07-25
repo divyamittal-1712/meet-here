@@ -120,26 +120,26 @@ abstract class BaseState<W extends StatefulWidget, VM extends BaseViewModel>
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Future<Map<String?, String?>?> fetchLocation()  async {
-    // var location = await LocationHelper().getCurrentLocation();
-    // if(location?.latitude == null) return null;
-    // var placeMark = await placemarkFromCoordinates(location!.latitude!, location.longitude!);
-    // for(Placemark place in placeMark) {
-    //   if(place.subLocality != null){
-    //     currentLocation = place.subLocality;
-    //     pincode = place.postalCode;
-    //     addressLine1 = place.street ?? place.subLocality ?? place.locality;
-    //     latitude = location.latitude;
-    //     longitude = location.longitude;
-    //
-    //     return {currentLocation: addressLine1};
-    //   }
-    // }
-    // latitude = location.latitude;
-    // longitude = location.longitude;
-    // currentLocation = "";
-    return null;
-  }
+  // Future<Map<String?, String?>?> fetchLocation()  async {
+  //   var location = await LocationHelper().getCurrentLocation();
+  //   if(location?.latitude == null) return null;
+  //   var placeMark = await placemarkFromCoordinates(location!.latitude!, location.longitude!);
+  //   for(Placemark place in placeMark) {
+  //     if(place.subLocality != null){
+  //       currentLocation = place.subLocality;
+  //       pincode = place.postalCode;
+  //       addressLine1 = place.street ?? place.subLocality ?? place.locality;
+  //       latitude = location.latitude;
+  //       longitude = location.longitude;
+  //
+  //       return {currentLocation: addressLine1};
+  //     }
+  //   }
+  //   latitude = location.latitude;
+  //   longitude = location.longitude;
+  //   currentLocation = "";
+  //   return null;
+  // }
 
   void showAppBottomSheet(BuildContext context, Widget bottomSheet) {
     Scaffold.of(context).showBottomSheet((context) {

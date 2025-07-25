@@ -1,6 +1,7 @@
 enum PageIdentifier {
   splash,
   login,
+  completeProfile,
   dashboard,
   addresses,
   moversPackers,
