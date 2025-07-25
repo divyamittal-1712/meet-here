@@ -27,6 +27,7 @@ class AppColors {
   static Color grayAF = hexToColor('#9CA3AF');
   static Color black = hexToColor('#000000');
   static Color pink7A = hexToColor('#D3277A');
+  static Color listTileColor=hexToColor("#E5E7EB");
 }
 
 Color hexToColor(String hex) {
