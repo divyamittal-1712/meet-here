@@ -2,6 +2,7 @@ import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/Legal%20and%20Info/legal_and_info.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/button.dart';
@@ -314,7 +315,9 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                 title: "Legal and Info",
                 subTitle: "Help, Contact, Privacy, etc.",
                 image: Image.asset("assets/images/shield.png"),
-                onTap: () {},
+                onTap: () {
+                  push(widget: LegalAndInfo());
+                },
               ),
             ],
           ),
