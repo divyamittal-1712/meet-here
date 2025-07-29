@@ -3,6 +3,7 @@ import 'package:base_flutter/data/network/api/web_impl.dart';
 import 'package:base_flutter/data/network/http/http_service.dart';
 import 'package:base_flutter/ui/complete_profile/complete_profile.dart';
 import 'package:base_flutter/ui/complete_profile/vm/complete_profile_view_model.dart';
+import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
 import 'package:base_flutter/ui/login/vm/login_view_model.dart';
 import 'package:base_flutter/ui/message/vm/message_view_model.dart';
 import 'package:base_flutter/ui/payment/vm/payment_view_model.dart';
@@ -19,6 +20,7 @@ void setupServices() {
   serviceLocator.registerLazySingleton<WebApiImpl>(() => WebApiImpl());
   serviceLocator.registerFactory<LoginViewModel>(() => LoginViewModel());
   serviceLocator.registerFactory<CompleteProfileViewModel>(() => CompleteProfileViewModel());
+  serviceLocator.registerFactory<HomeViewModel>(() => HomeViewModel());
   serviceLocator.registerFactory<ProfileViewModel>(() => ProfileViewModel());
   serviceLocator.registerFactory<PaymentViewModel>(() => PaymentViewModel());
   serviceLocator.registerFactory<PeopleAtVenueViewModel>(() => PeopleAtVenueViewModel());

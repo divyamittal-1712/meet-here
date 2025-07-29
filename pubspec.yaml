@@ -113,6 +113,26 @@ flutter:
       fonts:
         - asset: assets/fonts/poppins_semi_bold.ttf
 
+    - family: Sf_Pro
+      fonts:
+        - asset: assets/fonts/sf_pro.ttf
+
+    - family: Sf_Pro_Text_Bold
+      fonts:
+        - asset: assets/fonts/sf_pro_text_bold.otf
+
+    - family: Sf_Pro_Text_Medium
+      fonts:
+        - asset: assets/fonts/sf_pro_text_medium.otf
+
+    - family: Sf_Pro_Text_Regular
+      fonts:
+        - asset: assets/fonts/sf_pro_text_regular.otf
+
+    - family: Sf_Pro_Text_Semi_Bold
+      fonts:
+        - asset: assets/fonts/sf_pro_text_semibold.otf
+
 
   #
   # For details regarding fonts from package dependencies,

@@ -49,9 +49,7 @@ class _BaseAppState extends State<BaseApp> {
         color: Colors.white,
       );
     } else {
-      // return OnboardingScreen();
-      // return ProfileScreen();
-      return Message();
+      return OnboardingScreen();
     }
   }
 }

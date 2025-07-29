@@ -1,3 +1,5 @@
+import 'package:base_flutter/constants/app_text_style.dart';
+import 'package:base_flutter/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
@@ -11,6 +13,8 @@ class AppInputField extends StatelessWidget {
   final int? maxLines;
   final Icon? icon;
   final String? prefixText;
+  final TextStyle? textStyle;
+
   const AppInputField({
     super.key,
     required this.label,
@@ -19,6 +23,7 @@ class AppInputField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.isRequired = false, this.maxLines,
     this.icon, this.prefixText,
+    this.textStyle
   });
 
   @override
@@ -28,7 +33,7 @@ class AppInputField extends StatelessWidget {
       children: [
         Text(
           "$label${isRequired ? '*' : ''}",
-          style: const TextStyle(fontWeight: FontWeight.w500),
+          style: textStyle ?? AppTextStyles.text5_14,
         ),
         const SizedBox(height: 4),
         TextField(

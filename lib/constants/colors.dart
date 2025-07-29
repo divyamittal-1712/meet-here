@@ -15,6 +15,7 @@ const color00 = Color(0x20000000);
 const colorF3 = Color(0xFFF3F3F3);
 const colorFD = Color(0xFFFDFDFD);
 const colorF7 = Color(0xFFF7F7F7);
+const colorF8 = Color(0x6B7280C4);
 
 
 class AppColors {
