@@ -19,15 +19,24 @@ const colorF7 = Color(0xFFF7F7F7);
 
 class AppColors {
   static Color white = hexToColor('#FFFFFF');
+  static Color whiteF2 = hexToColor('#F2F2F2');
   static Color primaryColor = hexToColor('#514EA1');
   static Color black33 = hexToColor('#333333');
   static Color gray80 = hexToColor('#6B7280');
+  static Color gray83 = hexToColor('#8C8383');
   static Color whiteE9 = hexToColor('#D5D5E9');
   static Color black37 = hexToColor('#1F2937');
   static Color grayAF = hexToColor('#9CA3AF');
   static Color black = hexToColor('#000000');
   static Color pink7A = hexToColor('#D3277A');
   static Color listTileColor=hexToColor("#E5E7EB");
+  static Color greenColor=hexToColor("#28A230");
+  static Color redColor=hexToColor("#AF1F24");
+  static Color currentSubsContainer=hexToColor("#FDBD3A");
+  static Color subsText=hexToColor("#474747");
+  static Color grayD7=hexToColor("#C0C0D7");
+  static Color yellowColor=hexToColor("#EAB008");
+  static Color redColor2=hexToColor("#AF1F24");
 }
 
 Color hexToColor(String hex) {
