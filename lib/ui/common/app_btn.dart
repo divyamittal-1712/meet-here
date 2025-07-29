@@ -36,8 +36,7 @@ class AppButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (iconPath != null) ...[
-            SvgPicture.asset(iconPath!, height: 20,
-              width: 20,),
+            SvgPicture.asset(iconPath!,),
             const SizedBox(width: 8),
           ],
           Text(

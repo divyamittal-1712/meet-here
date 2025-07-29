@@ -11,7 +11,7 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingObserver {
   int currentIndex = 0;
   final List<Widget> _pages = [
     const HomeScreen(),
@@ -28,23 +28,47 @@ class _DashboardScreenState extends State<DashboardScreen> {
       currentIndex = index;
     });
   }
+  bool _keyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+  @override
+  void didChangeMetrics() {
+    final bottomInset = WidgetsBinding.instance.window.viewInsets.bottom;
+    setState(() {
+      _keyboardVisible = bottomInset > 0.0;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: false, // Prevents layout jump
+      extendBody: true,
       body: _pages[currentIndex],
-        extendBody: true,
 
 
+
+      floatingActionButton: AnimatedPadding(
+        duration: const Duration(milliseconds: 300),
+        padding: EdgeInsets.only(bottom: _keyboardVisible ? 100 : 0),
+        child: SvgPicture.asset(
+          'assets/svgIcon/scanner_icon.svg', // Replace with your icon
+
+        ),
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: SvgPicture.asset(
-            'assets/svgIcon/scanner_icon.svg', // Replace with your icon
-
-          ),
-          // onPressed: () => _onTabTapped(1),
-
 
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(),

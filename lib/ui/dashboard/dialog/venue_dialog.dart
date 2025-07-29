@@ -1,0 +1,121 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../../constants/app_text_style.dart';
+import '../../../constants/colors.dart';
+import '../../venue_list/vm/venue_list_view_model.dart';
+
+void showVenueDialog(BuildContext context, Venue venue) {
+  showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (_) => Align(
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        padding:
+            const EdgeInsets.only(bottom: 150, left: 16, right: 16, top: 16),
+        child: Material(
+          borderRadius: BorderRadius.circular(24),
+          clipBehavior: Clip.antiAlias,
+          child: SingleChildScrollView(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  /// Top row with check-in count and close button
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE6E6FB),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SvgPicture.asset('assets/svgIcon/peoples_icon.svg'),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Flexible(
+                                child: Text(
+                                  "${venue.checkInCount} CHECKED IN",
+                                  style: AppTextStyles.text7_12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          venue.name,
+                          style: AppTextStyles.text6_16,
+                        ),
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: redF6,
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SvgPicture.asset(
+                                  'assets/svgIcon/location_pink.svg'),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  venue.distance,
+                                  style: AppTextStyles.textDm_5_12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const SizedBox(height: 16),
+
+                  Stack(children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        venue.imageUrl,
+                        height: 120,
+                        width: 140,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    Positioned(
+                      top: 6,
+                      right: 6,
+                      child: GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: SvgPicture.asset('assets/svgIcon/close_circle_icon.svg'),
+                    ),)
+                  ]),
+
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}

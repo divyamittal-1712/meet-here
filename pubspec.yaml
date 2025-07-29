@@ -45,7 +45,7 @@ dependencies:
   intl: ^0.20.1
   get_it: ^8.0.3
   dio: ^5.7.0
-  #location: ^4.4.0
+  location: ^8.0.1
   geocoding: ^3.0.0
   flutter_native_splash: ^2.4.6
   flutter_svg: ^2.2.0
@@ -135,6 +135,25 @@ flutter:
       fonts:
         - asset: assets/fonts/sf_pro_text_semibold.otf
 
+    - family: DMSans_Bold
+      fonts:
+        - asset: assets/fonts/dm_sans_bold.ttf
+
+    - family: DMSans_Medium
+      fonts:
+        - asset: assets/fonts/dm_sans_medium.ttf
+
+    - family: DMSans_Semi_Bold
+      fonts:
+        - asset: assets/fonts/dm_sans_semi_bold.ttf
+
+    - family: DMSans_Regular
+      fonts:
+        - asset: assets/fonts/dm_sans_regular.ttf
+
+    - family: Satisfy_Regular
+      fonts:
+        - asset: assets/fonts/satisfy_regular.ttf
 
   #
   # For details regarding fonts from package dependencies,
