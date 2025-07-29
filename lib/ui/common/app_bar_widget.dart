@@ -57,12 +57,13 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     height: 32,
                     width: 32,
                     decoration: BoxDecoration(
-                        color: containerColor, shape: BoxShape.circle),
+                        color:
+                        AppColors.white, shape: BoxShape.circle),
                     child: Center(
                       child: Icon(
                         Icons.logout,
                         size: 18,
-                        color: appThemeColor,
+                        color: AppColors.primaryColor,
                       ),
                     ),
                   ),

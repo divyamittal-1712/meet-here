@@ -46,7 +46,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             child: TextView(
               text: "RESET",
               size: 16,
-              color: appThemeColor,
+              color: AppColors.primaryColor,
               typeFace: TypeFace.medium,
               weight: FontWeight.w500,
             ),
@@ -65,7 +65,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               text: "First Name*",
               size: 14,
               weight: FontWeight.w500,
-              color: textColor,
+              color: AppColors.black33,
             )
           ],
         ),

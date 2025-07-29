@@ -58,7 +58,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                     const SizedBox(width: 12),
                     CircleAvatar(
                       radius: 16,
-                      backgroundImage: AssetImage('assets/images/profile.png'),
+                      // backgroundImage: AssetImage('assets/images/profile.png'),
                     ),
                   ],
                 ),

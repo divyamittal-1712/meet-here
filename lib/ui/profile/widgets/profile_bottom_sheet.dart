@@ -48,7 +48,7 @@ class ProfileBottomSheet extends StatelessWidget {
                       child: Center(
                         child: Icon(
                           Icons.close,
-                          color: editProfileContainerColor,
+                          color: AppColors.white,
                         ),
                       ),
                     ),
@@ -85,7 +85,7 @@ class ProfileBottomSheet extends StatelessWidget {
                     onTap();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: appThemeColor,
+                    backgroundColor: AppColors.primaryColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
@@ -93,7 +93,7 @@ class ProfileBottomSheet extends StatelessWidget {
                   child: TextView(
                     text: "EDIT DETAILS",
                     size: 16,
-                    color: editProfileContainerColor,
+                    color: AppColors.white,
                     weight: FontWeight.w700,
                   ),
                 ),
@@ -113,7 +113,7 @@ class ProfileBottomSheet extends StatelessWidget {
         TextView(
           text: label,
           size: 14,
-          color: textColor,
+          color: AppColors.black33,
           typeFace: TypeFace.medium,
         ),
         const SizedBox(height: 4),
@@ -127,7 +127,7 @@ class ProfileBottomSheet extends StatelessWidget {
                   size: 14,
                   weight: FontWeight.w700,
                   typeFace: TypeFace.bold,
-                  color: appThemeColor,
+                  color: AppColors.primaryColor,
                   style: TextDecoration.underline,
                 ),
               )

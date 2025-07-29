@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../profile/profile_screen.dart';
+
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -16,7 +18,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final List<Widget> _pages = [
     const HomeScreen(),
     // const QRPage(),
-    // const ProfilePage(),
+    const ProfileScreen(),
   ];
   void _onTabSelected(int index) {
     setState(() {
@@ -53,7 +55,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
             _buildNavItem(icon: Icons.home, label: 'Home', index: 0),
-            _buildNavItem(icon: Icons.person, label: 'Profile', index: 2),
+            _buildNavItem(icon: Icons.person, label: 'Profile', index: 1),
           ],
         ),
       ),

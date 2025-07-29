@@ -24,7 +24,7 @@ class ProfileIntoListWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Container(
         decoration: BoxDecoration(
-          color: listTileColor,
+          color: AppColors.listTileColor,
           borderRadius: BorderRadius.circular(12), // <-- Added border radius
         ),
         child: ListTile(
@@ -33,7 +33,7 @@ class ProfileIntoListWidget extends StatelessWidget {
             height: screenWidth * 0.085,
             width: screenWidth * 0.085,
             decoration: BoxDecoration(
-              color: appThemeColor,
+              color: AppColors.primaryColor,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Center(
@@ -44,18 +44,18 @@ class ProfileIntoListWidget extends StatelessWidget {
             text: title,
             size: 16,
             weight: FontWeight.w500,
-            color: textColor,
+            color: AppColors.black33,
           ),
           subtitle: TextView(
             text: subTitle,
             size: 12,
             weight: FontWeight.w400,
-            color: subtitleColor,
+            color: AppColors.gray80,
           ),
           trailing: Icon(
             Icons.arrow_forward_ios,
             size: 14,
-            color: textColor,
+            color: AppColors.black33,
           ),
         ),
       ),

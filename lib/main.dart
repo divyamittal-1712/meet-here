@@ -1,6 +1,7 @@
 import 'package:base_flutter/helpers/app_state.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
 import 'package:base_flutter/ui/introduction_screen/intro_first_screen.dart';
+import 'package:base_flutter/ui/profile/profile_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
