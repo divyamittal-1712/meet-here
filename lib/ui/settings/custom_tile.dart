@@ -19,29 +19,31 @@ class CustomTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.listTileColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: ListTile(
-        onTap: onTap,
-        leading: leadingIcon!=null? Icon(leadingIcon, size: 20):null,
-        title: TextView(
-          text: title,
-          size: size,
-          color: AppColors.black33,
-          weight: FontWeight.w500,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.listTileColor,
+          borderRadius: BorderRadius.circular(12),
         ),
-        subtitle: subtitle != null
-            ? TextView(
-          text: subtitle!,
-          weight: FontWeight.w400,
-          size: 12,
-          color: AppColors.black33,
-        )
-            : null,
-        trailing: trailing,
+        child: ListTile(
+          leading: leadingIcon!=null? Icon(leadingIcon, size: 20):null,
+          title: TextView(
+            text: title,
+            size: size,
+            color: AppColors.black33,
+            weight: FontWeight.w500,
+          ),
+          subtitle: subtitle != null
+              ? TextView(
+            text: subtitle!,
+            weight: FontWeight.w400,
+            size: 12,
+            color: AppColors.black33,
+          )
+              : null,
+          trailing: trailing,
+        ),
       ),
     );
   }

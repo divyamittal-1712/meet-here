@@ -13,6 +13,7 @@ import 'package:base_flutter/ui/profile/vm/profile_view_model.dart';
 import 'package:base_flutter/ui/profile/widgets/profile_bottom_sheet.dart';
 import 'package:base_flutter/ui/profile/widgets/profile_into_list_widget.dart';
 import 'package:base_flutter/ui/settings/settings.dart';
+import 'package:base_flutter/ui/subscription/subscription.dart';
 import 'package:flutter/material.dart';
 
 import 'edit_profile_screen.dart';
@@ -297,7 +298,9 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                 title: "Manage Subscription",
                 subTitle: "View billing and plans",
                 image: Image.asset("assets/images/crown.png"),
-                onTap: () {},
+                onTap: () {
+                  push(widget: Subscription());
+                },
               ),
               ProfileIntoListWidget(
                 title: "Settings",

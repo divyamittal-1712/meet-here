@@ -37,6 +37,17 @@ class AppColors {
   static Color grayD7=hexToColor("#C0C0D7");
   static Color yellowColor=hexToColor("#EAB008");
   static Color redColor2=hexToColor("#AF1F24");
+  static Color grayD9=hexToColor("#D9D9D9");
+  static Color blueColor=hexToColor("#CCF8FF");
+  static Color darkBlueColor=hexToColor("#44C3D6");
+  static Color pinkColor=hexToColor("#FFD2E8");
+  static Color yellowBD=hexToColor("#FFE9BD");
+  static Color mustardColor=hexToColor("#EAB008");
+  static Color grayFA=hexToColor("#F6F6FA");
+  static Color pinkF6=hexToColor("#FFE0F6");
+  static Color lineColor=hexToColor("#EAE9F3");
+  static Color pink8A=hexToColor("#A8438A");
+  static Color errorRed=hexToColor("#BD2525");
 }
 
 Color hexToColor(String hex) {
