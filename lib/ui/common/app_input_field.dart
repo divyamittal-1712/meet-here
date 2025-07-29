@@ -15,6 +15,8 @@ class AppInputField extends StatelessWidget {
   final String? prefixText;
   final TextStyle? textStyle;
 
+  final String? suffixText;
+
   const AppInputField({
     super.key,
     required this.label,
@@ -24,6 +26,11 @@ class AppInputField extends StatelessWidget {
     this.isRequired = false, this.maxLines,
     this.icon, this.prefixText,
     this.textStyle
+    this.isRequired = false,
+    this.maxLines,
+    this.icon,
+    this.prefixText,
+    this.suffixText,
   });
 
   @override
@@ -40,7 +47,28 @@ class AppInputField extends StatelessWidget {
           controller: controller,
           keyboardType: keyboardType,
           decoration: InputDecoration(
-            suffixIcon: icon,
+            suffixIcon: icon != null || suffixText != null
+                ? Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (icon != null) icon!,
+                        if (suffixText != null)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4),
+                            child: Text(
+                              suffixText!,
+                              style: TextStyle(
+                                color: AppColors.primaryColor,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  )
+                : null,
             prefixIcon: prefixText != null
                 ? Padding(
               padding: const EdgeInsets.only(left: 12, right: 8),
