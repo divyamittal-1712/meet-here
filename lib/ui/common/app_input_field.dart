@@ -14,8 +14,7 @@ class AppInputField extends StatelessWidget {
   final Icon? icon;
   final String? prefixText;
   final TextStyle? textStyle;
-
-  final String? suffixText;
+  final String?suffixText;
 
   const AppInputField({
     super.key,
@@ -25,12 +24,8 @@ class AppInputField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.isRequired = false, this.maxLines,
     this.icon, this.prefixText,
-    this.textStyle
-    this.isRequired = false,
-    this.maxLines,
-    this.icon,
-    this.prefixText,
-    this.suffixText,
+    this.textStyle,
+    this.suffixText
   });
 
   @override
