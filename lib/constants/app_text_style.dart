@@ -33,12 +33,6 @@ class AppTextStyles {
     fontFamily: "Sf_Pro_Text_Bold",
     color: AppColors.white,
   );
-  static TextStyle text7_14 = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.w700,
-    fontFamily: "Sf_Pro_Text_Bold",
-    color: AppColors.black,
-  );
   static TextStyle text7_18 = TextStyle(
     fontSize: 18,
     fontWeight: FontWeight.w500,
