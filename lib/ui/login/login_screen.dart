@@ -81,7 +81,7 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
                             },
                             iconPath: 'assets/svgIcon/tick_circle.svg',
                             textStyle: AppTextStyles.text6_14,
-                            height: 56,
+                            height: 46,
                           ),
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 25.0),
@@ -93,7 +93,7 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
                             iconPath: 'assets/svgIcon/ic_google_icon.svg',
                             backColor: AppColors.white,
                             textStyle: AppTextStyles.text6_14.copyWith(color: AppColors.black33,fontSize: 16),
-                            height: 56,
+                            height: 46,
                           ),
                           const SizedBox(height: 12),
                           AppButton(
@@ -102,7 +102,7 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
                             iconPath: 'assets/svgIcon/ic_apple_icon.svg',
                             backColor: AppColors.black33,
                             textStyle: AppTextStyles.text6_14.copyWith(fontSize: 16),
-                            height: 56,
+                            height: 46,
                           ),
 
                           // This takes up remaining space

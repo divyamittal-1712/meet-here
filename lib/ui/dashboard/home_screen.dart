@@ -6,10 +6,15 @@ import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/dashboard/navigator/home_navigator.dart';
 import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
+import 'package:base_flutter/ui/venue_list/venue_list_screen.dart';
+import 'package:base_flutter/ui/venue_list/vm/venue_list_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../notification/notification.dart';
+import 'dialog/venue_dialog.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,7 +25,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
     implements HomeNavigator {
-
   @override
   AppBarWidget? buildAppBar() {
     return null;
@@ -46,15 +50,20 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                   children: [
                     SvgPicture.asset('assets/svgIcon/location.svg'),
                     const SizedBox(width: 4),
-                    Text("Locate Me", style: AppTextStyles.text7_16.copyWith(
-                        color: AppColors.black37)),
+                    Text("Locate Me",
+                        style: AppTextStyles.text7_16
+                            .copyWith(color: AppColors.black37)),
                     Padding(
                       padding: const EdgeInsets.only(left: 5.0, top: 3),
-                      child: SvgPicture.asset(
-                          'assets/svgIcon/drop_down_icon.svg'),
+                      child:
+                          SvgPicture.asset('assets/svgIcon/drop_down_icon.svg'),
                     ),
                     const Spacer(),
-                    const Icon(Icons.notifications_none),
+                    InkWell(
+                        onTap: (){
+                          push(widget: NotificationScreen());
+                        },
+                        child: SvgPicture.asset('assets/svgIcon/notification_icon.svg')),
                     const SizedBox(width: 12),
                     CircleAvatar(
                       radius: 16,
@@ -74,7 +83,8 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
                     // color: AppColors.whiteE9,
-                    border: Border.all( //  border style
+                    border: Border.all(
+                      //  border style
                       color: AppColors.whiteE9,
                       // change to AppColors.borderGray if needed
                       width: 1,
@@ -121,8 +131,9 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                         onChanged: (val) {},
                       ),
                     ),
-                    Text("10 Mil", style: AppTextStyles.text6_14.copyWith(
-                        color: AppColors.grayAF)),
+                    Text("10 Mil",
+                        style: AppTextStyles.text6_14
+                            .copyWith(color: AppColors.grayAF)),
                   ],
                 ),
 
@@ -131,104 +142,142 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
             ),
           ),
 
+          // viewModel.permissionGranted
+          //     ? _buildMap(viewModel.currentLocation!)
+          //     : _buildPermissionPrompt(context),
           // Enable location section
-          Expanded(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+          _buildMap(/*viewModel.currentLocation!*/)
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPermissionPrompt(BuildContext context) {
+    return Expanded(
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text("Can’t Fetch Venues",
+                style: AppTextStyles.text7_24.copyWith(color: AppColors.black)),
+            const SizedBox(height: 6),
+            Text(
+              "Enable location to view venues near\nyou and start exploring",
+              style: AppTextStyles.text4_16.copyWith(fontSize: 14),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              style: AppTextStyles.btnStyle.copyWith(
+                  padding: WidgetStateProperty.all(
+                      EdgeInsets.symmetric(horizontal: 32, vertical: 12))),
+              onPressed: () {
+                viewModel.checkPermissionAndFetchLocation();
+              },
+              child: Text(
+                "ENABLE LOCATION",
+                style: AppTextStyles.text7_16,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMap(/*LatLng? location*/) {
+    return Expanded(
+        child: Stack(children: [
+      GoogleMap(
+        initialCameraPosition: CameraPosition(
+          target: LatLng(37.7749, -122.4194), // Sample
+          zoom: 12,
+        ),
+        // markers: {...}, // Your custom markers
+        myLocationEnabled: true,
+      ),
+
+      /// Bottom carousel over map
+      Positioned(
+        bottom: 16,
+        left: 0,
+        right: 0,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Can’t Fetch Venues",
-                      style: AppTextStyles.text7_24.copyWith(color: AppColors.black)),
-                  const SizedBox(height: 6),
-                  Text(
-                    "Enable location to view venues near\nyou and start exploring",
-                    style: AppTextStyles.text4_16.copyWith(fontSize: 14),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    style: AppTextStyles.btnStyle.copyWith(
-                    padding: WidgetStateProperty.all(EdgeInsets.symmetric(horizontal: 32, vertical: 12))),
-                    onPressed: () {},
-                    child: Text("ENABLE LOCATION",style: AppTextStyles.text7_16,),
+                  Text("Nearby Venues", style: AppTextStyles.text7_14),
+                  InkWell(
+                    onTap: (){
+                      push(widget: VenueListScreen());
+                    },
+                    child: Text("See All",
+                        style: AppTextStyles.text7_14
+                            .copyWith(color: AppColors.primaryColor)),
                   ),
                 ],
               ),
             ),
-          ),
-
-
-          // Expanded(
-          //     child: Stack(
-          //         children: [
-          //           GoogleMap(
-          //             initialCameraPosition: CameraPosition(
-          //               target: LatLng(37.7749, -122.4194), // Sample
-          //               zoom: 12,
-          //             ),
-          //             // markers: {...}, // Your custom markers
-          //             myLocationEnabled: true,
-          //           ),
-          //
-          //           /// Bottom carousel over map
-          //           Positioned(
-          //             bottom: 16,
-          //             left: 0,
-          //             right: 0,
-          //             child: Column(
-          //               crossAxisAlignment: CrossAxisAlignment.start,
-          //               children: [
-          //                 Padding(
-          //                   padding: const EdgeInsets.symmetric(horizontal: 16),
-          //                   child: Row(
-          //                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //                     children: const [
-          //                       Text("Nearby Venues", style: TextStyle(
-          //                           fontWeight: FontWeight.bold)),
-          //                       Text("See All",
-          //                           style: TextStyle(color: Colors.blue)),
-          //                     ],
-          //                   ),
-          //                 ),
-          //                 const SizedBox(height: 10),
-          //                 SizedBox(
-          //                   height: 100,
-          //                   child: ListView.builder(
-          //                     scrollDirection: Axis.horizontal,
-          //                     itemCount: 5,
-          //                     padding: const EdgeInsets.symmetric(
-          //                         horizontal: 16),
-          //                     itemBuilder: (context, index) =>
-          //                         _venueCard(index),
-          //                   ),
-          //                 ),
-          //               ],
-          //             ),
-          //           )
-          //         ]))
-
-        ],
-      ),
-    );
-
-
+            const SizedBox(height: 11),
+            SizedBox(
+              height: 100,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: 5,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemBuilder: (context, index) => _venueCard(index),
+              ),
+            ),
+          ],
+        ),
+      )
+    ]));
   }
+
   Widget _venueCard(int index) {
-    return Container(
-      width: 180,
-      margin: const EdgeInsets.only(right: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(blurRadius: 4, color: Colors.black12)],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
-          Text("The Rooftop Bar", style: TextStyle(fontWeight: FontWeight.bold)),
-          Text("154 checked-in · 0.8mi"),
-        ],
+    return InkWell(
+      onTap: (){
+        showVenueDialog(context, Venue(name: 'The Urban Loft Studio', imageUrl: 'assets/images/img1.png', checkInCount: 57, distance: '4 miles away'));
+      },
+      child: Container(
+        width: 180,
+        margin: const EdgeInsets.only(right: 12),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [BoxShadow(blurRadius: 4, color: Colors.black12)],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                SvgPicture.asset('assets/svgIcon/venue_location_icon.svg'),
+                SizedBox(width: 6,),
+                Text("The Rooftop Bar",
+                    style: AppTextStyles.text6_14.copyWith(color: AppColors.black37)),
+              ],
+            ),
+            SizedBox(height: 13,),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 5.0),
+                  child: SvgPicture.asset('assets/svgIcon/venue_person_icon.svg'),
+                ),
+                SizedBox(width: 6,),
+                Flexible(child: Text("154 checked-in · 0.8mi")),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -242,9 +291,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   PageIdentifier getPageIdentifier() => PageIdentifier.home;
 
   @override
-  void loadPageData({value}) {
-
-  }
+  void loadPageData({value}) {}
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {

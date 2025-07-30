@@ -53,7 +53,7 @@ class _BaseAppState extends State<BaseApp> {
     } else {
       return OnboardingScreen();
       // return ProfileScreen();
-      // return PeopleAtVenue();
+      return ScanQr();
     }
   }
 }

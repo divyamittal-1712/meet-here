@@ -12,7 +12,10 @@ import 'package:base_flutter/ui/profile/vm/profile_view_model.dart';
 import 'package:base_flutter/ui/prompt%20screen/vm/prompt_screen_view_model.dart';
 import 'package:base_flutter/ui/scan%20qr/vm/scanqr_view_model.dart';
 import 'package:base_flutter/ui/subscription/vm/subscription_view_model.dart';
+import 'package:base_flutter/ui/venue_list/vm/venue_list_view_model.dart';
 import 'package:get_it/get_it.dart';
+
+import '../ui/venue_details/vm/venue_detail_view_model.dart';
 
 final serviceLocator = GetIt.instance;
 
@@ -22,6 +25,8 @@ void setupServices() {
   serviceLocator.registerFactory<LoginViewModel>(() => LoginViewModel());
   serviceLocator.registerFactory<CompleteProfileViewModel>(() => CompleteProfileViewModel());
   serviceLocator.registerFactory<HomeViewModel>(() => HomeViewModel());
+  serviceLocator.registerFactory<VenueListViewModel>(() => VenueListViewModel());
+  serviceLocator.registerFactory<VenueDetailViewModel>(() => VenueDetailViewModel());
   serviceLocator.registerFactory<ProfileViewModel>(() => ProfileViewModel());
   serviceLocator.registerFactory<PaymentViewModel>(() => PaymentViewModel());
   serviceLocator.registerFactory<PeopleAtVenueViewModel>(() => PeopleAtVenueViewModel());

@@ -16,6 +16,7 @@ const colorF3 = Color(0xFFF3F3F3);
 const colorFD = Color(0xFFFDFDFD);
 const colorF7 = Color(0xFFF7F7F7);
 const colorF8 = Color(0x6B7280C4);
+const redF6 = Color(0x99F9E5EF);
 
 
 class AppColors {
@@ -49,6 +50,16 @@ class AppColors {
   static Color lineColor=hexToColor("#EAE9F3");
   static Color pink8A=hexToColor("#A8438A");
   static Color errorRed=hexToColor("#BD2525");
+  static Color blueF3 = hexToColor('#EAE9F3');
+  static Color redF5 = hexToColor('#FBEFF5');
+  static Color whiteEB = hexToColor('#E5E7EB');
+  static Color gradient81 = hexToColor('#903D81');
+  static Color gradient7E = hexToColor('#B93C7E');
+  static Color gradient75 = hexToColor('#DC2A75');
+  static Color gradient6F = hexToColor('#EC256F');
+  static Color gradient64 = hexToColor('#EE2964');
+  static Color gradient55 = hexToColor('#EE3A55');
+  static Color gradient47 = hexToColor('#F04F47');
 }
 
 Color hexToColor(String hex) {
