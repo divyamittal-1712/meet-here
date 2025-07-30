@@ -1,4 +1,5 @@
 import 'package:base_flutter/base/base_state.dart';
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
@@ -6,6 +7,7 @@ import 'package:base_flutter/ui/complete_profile/navigator/complete_profile_navi
 import 'package:base_flutter/ui/complete_profile/vm/complete_profile_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../common/app_btn.dart';
 import '../common/app_droup_down_field.dart';
@@ -46,36 +48,19 @@ class _CompleteProfileState extends BaseState<CompleteProfile,CompleteProfileVie
         backgroundColor: Colors.white,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
-          child: GestureDetector(
-            onTap: ()=>pop(),
-            child: Container(
-              height: 32,
-              width: 32,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color.fromRGBO(241, 241, 248, 1),
-              ),
-              child: Center(
-                child: Icon(
-                  Icons.arrow_back_ios,
-                  size: 18,
-                ),
-              ),
-            ),
-          ),
+          child: GestureDetector(onTap: (){
+            Navigator.pop(context);
+          }, child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")),
         ),
-        title: widget.isEditMode?const Text("EDIT"): const Text("Complete Profile"),
+        title: widget.isEditMode? Text("EDIT",style: AppTextStyles.text5_16,): const Text("Complete Profile"),
         centerTitle: true,
         elevation: 0,
         actions: widget.isEditMode? [
           TextButton(
             onPressed: () {},
-            child: TextView(
-              text: "RESET",
-              size: 16,
-              color: AppColors.primaryColor,
-              typeFace: TypeFace.medium,
-              weight: FontWeight.w500,
+            child: Text(
+              "RESET",
+              style: AppTextStyles.text5_16.copyWith(color: AppColors.primaryColor),
             ),
           )
         ]:null,
@@ -139,7 +124,9 @@ class _CompleteProfileState extends BaseState<CompleteProfile,CompleteProfileVie
               label: 'Short Bio',
               hint: 'Enter short bio about yourself',
               controller: shortBioController,
-              icon: Icon(Icons.upload_file,color: AppColors.primaryColor,),
+              suffix: GestureDetector(onTap: (){
+                debugPrint("File upload button tap");
+              }, child: SvgPicture.asset("assets/svgIcon/file-upload.svg")),
             ),
             AppButton(height:56,width: 370, text: 'Submit', onPressed: () {}),
           ],

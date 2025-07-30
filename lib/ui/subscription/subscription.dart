@@ -1,9 +1,11 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/payment/widget/benefits.dart';
 import 'package:base_flutter/ui/payment/widget/subscription_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Subscription extends StatefulWidget {
@@ -16,7 +18,7 @@ class Subscription extends StatefulWidget {
 class _SubscriptionState extends State<Subscription> {
   bool isOpted = true;
   bool isUpgradable=true;
-
+  int selectedPlanIndex = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,17 +31,12 @@ class _SubscriptionState extends State<Subscription> {
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: const CircleAvatar(
-              backgroundColor: Color(0xFFF1F1F8),
-              radius: 16,
-              child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-            ),
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
           ),
         ),
-        title: TextView(
-          text: "SUBSCRIPTION PLAN ",
-          size: 16,
-          weight: FontWeight.w500,
+        title: Text(
+          "SUBSCRIPTION PLAN ",
+          style: AppTextStyles.text5_16.copyWith(color: AppColors.black),
         ),
       ),
       body: SingleChildScrollView(
@@ -72,26 +69,20 @@ class _SubscriptionState extends State<Subscription> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                TextView(
-                                  text: "1 Month Plan",
-                                  size: 16,
-                                  color: Colors.white,
+                                Text(
+                                  "1 Month Plan",
+                                  style: AppTextStyles.text5_16Semi,
                                 ),
-                                TextView(
-                                  text: "\$35.49",
-                                  size: 14,
-                                  color: Colors.white,
-                                  weight: FontWeight.w400,
-                                  typeFace: TypeFace.normal,
+                                Text(
+                                  "\$35.49",
+                                  style: AppTextStyles.text4_14.copyWith(color: AppColors.white),
                                 ),
                                 SizedBox(height: 30,),
+                                Text(
+                                  "Next Billing",
+                                  style: AppTextStyles.text4_14.copyWith(color: AppColors.white.withOpacity(0.75)),
+                                ),
                                 TextView(
-                                  text: "Nex Billing",
-                                  size: 14,
-                                  color: Colors.white,
-                                  weight: FontWeight.w400,
-                                  typeFace: TypeFace.normal,
-                                ),TextView(
                                   text: "Your next pay will automatically\nget credit on 24 Aug 2025",
                                   size: 14,
                                   color: Colors.white,
@@ -129,18 +120,14 @@ class _SubscriptionState extends State<Subscription> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            TextView(
-                              text: "No Plan Subscribed",
-                              size: 16,
-                              color: Colors.white,
+                            Text(
+                              "No Plan Subscribed",
+                              style: AppTextStyles.text5_16Semi,
                             ),
-                            TextView(
-                              text:
+                            Text(
+
                                   "Currently you don’t have any plan, please\nsubscribe to below plan to take more benefits",
-                              size: 14,
-                              color: Colors.white,
-                              weight: FontWeight.w400,
-                              typeFace: TypeFace.normal,
+                              style: AppTextStyles.text4_14.copyWith(color: AppColors.white),
                             ),
                           ],
                         ),
@@ -157,9 +144,9 @@ class _SubscriptionState extends State<Subscription> {
                     width: 370,
                     child: Image.asset("assets/images/subscription_image.png"),
                   ),
-                  TextView(
-                    text: "Get the best benefits and\nconnect in a flash",
-                    color: Colors.white,
+                  Text(
+                    "Get the best benefits and\nconnect in a flash",
+                    style: AppTextStyles.text7_26,
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -174,36 +161,37 @@ class _SubscriptionState extends State<Subscription> {
                     title: 'New',
                     duration: '1 week',
                     price: '\$12.49',
-                    highlighted: false,
+                    highlighted: selectedPlanIndex == 0,
+                    onTap: () => setState(() => selectedPlanIndex = 0),
                   ),
                   PlanOptionCard(
                     title: 'Save 50%',
                     duration: '1 month',
                     price: '\$35.49',
-                    highlighted: true,
+                    highlighted: selectedPlanIndex == 1,
+                    onTap: () => setState(() => selectedPlanIndex = 1),
                   ),
                   PlanOptionCard(
                     title: 'Save 70%',
                     duration: '1 year',
                     price: '\$50.49',
-                    isCurrent: false,
-                    highlighted: false,
+                    highlighted: selectedPlanIndex == 2,
+                    onTap: () => setState(() => selectedPlanIndex = 2),
                   ),
                 ],
               ),
               SizedBox(
                 height: 30,
               ),
-              TextView(
-                text: "Benefits",
-                weight: FontWeight.w700,
-                size: 14,
+              Text(
+                "Benefits",
+                style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
               ),
               SizedBox(
                 height: 20,
               ),
               Benefits(
-                  iconData: FontAwesomeIcons.infinity,
+                 image: SvgPicture.asset("assets/svgIcon/unlimited.svg"),
                   title: "Unlimited visits",
                   subtitle:
                       "Get access of all the profiles who are at\nthe venue. "),
@@ -211,26 +199,24 @@ class _SubscriptionState extends State<Subscription> {
                 height: 10,
               ),
               Benefits(
-                  iconData: Icons.lock_outline,
+                  // iconData: Icons.lock_outline,
+                  image: SvgPicture.asset("assets/svgIcon/unlock.svg"),
                   title: "Exclusive Venues",
                   subtitle: "Explore vvip venues only for premium users"),
               SizedBox(
                 height: 10,
               ),
               Benefits(
-                  iconData: Icons.chat,
+                  image: SvgPicture.asset("assets/svgIcon/chat.svg"),
                   title: "Chat More",
                   subtitle:
                       "Get access of all the profiles who are\nat the venue. "),
               SizedBox(
                 height: 15,
               ),
-              (isOpted&&isUpgradable)? TextView(
-                text:
+              (isOpted&&isUpgradable)? Text(
                     "You will be charged, your subscription will auto-renew for the\nsame price and package length until you cancel via App store\nsettings, and you agree to our Terms.",
-                size: 12,
-                weight: FontWeight.w500,
-                color: AppColors.gray80,
+                style: AppTextStyles.text5_12.copyWith(color: AppColors.gray80),
                 textAlign: TextAlign.center,
               ):SizedBox(),
               SizedBox(

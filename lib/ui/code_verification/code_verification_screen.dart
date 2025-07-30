@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/settings/settings.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../common/utils.dart';
@@ -55,6 +57,7 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         backgroundColor: Colors.white,
         centerTitle: true,
@@ -63,38 +66,28 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: const CircleAvatar(
-              backgroundColor: Color(0xFFF1F1F8),
-              radius: 16,
-              child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-            ),
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg"),
           ),
         ),
-        title: const Text(
+        title:  Text(
           "CODE VERIFICATION",
-          style: TextStyle(fontSize: 14, color: Colors.black),
+          style: AppTextStyles.text5_16,
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           children: [
-            const SizedBox(height: 32),
-            // const Text(
-            //   "Verify Phone",
-            //   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            // ),
-            TextView(text: "Verify Phone",weight: FontWeight.w700,size: 32,),
+            SizedBox(height: MediaQuery.of(context).size.height * 0.12),
+            Text("Verify Phone", style: AppTextStyles.text7_32),
             const SizedBox(height: 8),
-            // const Text(
-            //   "We have sent a verification code to your\nphone number ending with 983",
-            //   style: TextStyle(fontSize: 14, color: Colors.grey),
-            //   textAlign: TextAlign.center,
-            // ),
-            TextView(text: "We have sent a verification code to your\nphone number ending with 983",size: 14,weight: FontWeight.w500,textAlign: TextAlign.center,color: AppColors.black33,),
+            Text(
+              "We have sent a verification code to your\nphone number ending with 983",
+              style: AppTextStyles.text5_14,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 32),
 
-            // OTP input
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 61),
               child: PinCodeTextField(
@@ -115,7 +108,7 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                 animationDuration: const Duration(milliseconds: 300),
                 enableActiveFill: false,
                 onChanged: (value) {},
-                onCompleted: (value){
+                onCompleted: (value) {
                   // pushPage(context: context, page: Settings());
                 },
                 appContext: context,
@@ -127,21 +120,17 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
             _secondsRemaining > 0
                 ? Text(
               "You can ask for new verification code in $_secondsRemaining sec",
-              style: const TextStyle(fontSize: 14, color: Colors.grey),
+              style: AppTextStyles.text5_14,
             )
                 : TextButton(
               onPressed: resendCode,
-              child: const Text(
-                "Send Again",
-                style: TextStyle(
-                  color: Color(0xFF514EA1),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              child: Text("Send Again", style: AppTextStyles.text7_14),
             ),
+            const SizedBox(height: 32),
           ],
         ),
       ),
+
     );
   }
 }

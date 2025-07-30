@@ -1,9 +1,11 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/constants/strings.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/faq/filters_widget.dart';
 import 'package:base_flutter/ui/settings/custom_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FaqScreen extends StatefulWidget {
   const FaqScreen({super.key});
@@ -27,14 +29,10 @@ class _FaqScreenState extends State<FaqScreen> {
             padding: const EdgeInsets.only(left: 16),
             child: GestureDetector(
               onTap: () => Navigator.pop(context),
-              child: const CircleAvatar(
-                backgroundColor: Color(0xFFF1F1F8),
-                radius: 16,
-                child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-              ),
+              child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
             ),
           ),
-          title: TextView(text: "FAQs",size: 16,weight: FontWeight.w500,)
+          title: Text("FAQs",style: AppTextStyles.text5_16.copyWith(color: AppColors.black),)
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -49,13 +47,14 @@ class _FaqScreenState extends State<FaqScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(children: [
-                  Icon(Icons.help_outline,color: AppColors.primaryColor,),
+                  SvgPicture.asset("assets/svgIcon/help_purple.svg"),
                   SizedBox(
-                    width: 10,
+                    width: 15,
                   ),
-                  TextView(text: "Frequently Asked Questions",size: 16,weight: FontWeight.w600,color: AppColors.black33,)
+                  Text("Frequently Asked Questions",style: AppTextStyles.text5_16Semi.copyWith(color:AppColors.black33),)
                 ],),
-                TextView(text: "Find answers to common questions about features,\nusage and policies",size: 12,weight: FontWeight.w400,color: AppColors.black33,)
+                SizedBox(height: 5,),
+                Text("Find answers to common questions about features,\nusage and policies",style: AppTextStyles.text4_12,)
               ],
             ),
             ),

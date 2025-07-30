@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ChatNotificationIcon extends StatelessWidget {
   final double height;
@@ -7,6 +8,7 @@ class ChatNotificationIcon extends StatelessWidget {
   final double bubbleHeight;
   final Color color;
   final VoidCallback onTap;
+  final bool isMessage;
 
   const ChatNotificationIcon(
       {super.key,
@@ -15,6 +17,7 @@ class ChatNotificationIcon extends StatelessWidget {
         required this.color,
         required this.bubbleWidth,
         required this.bubbleHeight,
+        this.isMessage=false,
         required this.onTap});
 
   @override
@@ -34,15 +37,11 @@ class ChatNotificationIcon extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               Center(
-                child: Icon(
-                  Icons.chat_bubble_outline,
-                  size: 20,
-                  color: Colors.black,
-                ),
+                child: SvgPicture.asset("assets/svgIcon/message.svg")
               ),
-              Positioned(
-                top: 3,
-                right: 3,
+              isMessage? Positioned(
+                top: 4,
+                right: 4,
                 child: Container(
                   width: bubbleWidth,
                   height: bubbleHeight,
@@ -60,7 +59,7 @@ class ChatNotificationIcon extends StatelessWidget {
                     border: Border.all(color: Colors.white, width: 1.5),
                   ),
                 ),
-              ),
+              ):SizedBox(),
             ],
           ),
         ),

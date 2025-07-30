@@ -1,8 +1,10 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/prompt%20screen/widget/suggestion_chips.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class PromptScreen extends StatefulWidget {
   const PromptScreen({super.key});
@@ -34,17 +36,12 @@ class _PromptScreenState extends State<PromptScreen> {
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: const CircleAvatar(
-              backgroundColor: Color(0xFFF1F1F8),
-              radius: 16,
-              child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-            ),
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
           ),
         ),
-        title: TextView(
-          text: "SEND A PROMPT",
-          size: 16,
-          weight: FontWeight.w500,
+        title: Text(
+          "SEND A PROMPT",
+          style: AppTextStyles.text5_20,
         ),
       ),
       body: Padding(
@@ -56,13 +53,32 @@ class _PromptScreenState extends State<PromptScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 72,
-                  width: 72,
-                  decoration: BoxDecoration(
-                    color: AppColors.listTileColor,
-                    shape: BoxShape.circle,
-                  ),
+
+                Stack(
+
+                  children: [
+                    ClipOval(
+                      child: Image.asset(
+                        "assets/images/one.jpg",
+                        height: 72,
+                        width: 72,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    Positioned(
+                      right: 5,
+                      bottom: 7,
+                      child: Container(
+                        height: 14,
+                        width: 14,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.greenColor,
+                          border: Border.all(color: AppColors.white)
+                        ),
+                      ),
+                    )
+                  ],
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -70,19 +86,17 @@ class _PromptScreenState extends State<PromptScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextView(
-                        text: "Sophie, 24",
-                        weight: FontWeight.w700,
-                        size: 18,
+                      Text(
+                        "Sophie, 24",
+                        style: AppTextStyles.text7_18B,
                       ),
-                      TextView(
-                        text:
+                      Text(
+
                             "Ut vero cum explicabo cumque earum\nrerum. Rerum eum dignissimos et. Dolorem quas et animi quo accusantium dolores. Incidunt doloremque eos occaecati ipsam modi. Et dolorum asperiores.",
-                        weight: FontWeight.w400,
-                        size: 14,
+
                         overflow: TextOverflow.ellipsis,
                         maxLines: 2,
-                        color: AppColors.gray80,
+                        style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
                       ),
                     ],
                   ),
@@ -90,12 +104,11 @@ class _PromptScreenState extends State<PromptScreen> {
               ],
             ),
             SizedBox(
-              height: 30,
+              height: 20,
             ),
-            TextView(
-              text: "Select Prompt",
-              size: 14,
-              weight: FontWeight.w700,
+            Text(
+              "Select Prompt",
+              style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
             ),
             SizedBox(
               height: 20,

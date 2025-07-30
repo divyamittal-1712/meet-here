@@ -1,7 +1,9 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ScanQr extends StatefulWidget {
   const ScanQr({super.key});
@@ -41,21 +43,19 @@ class _ScanQrState extends State<ScanQr> {
                               ? AppColors.greenColor
                               : AppColors.errorRed,
                         ),
-                        child: Icon(
-                          isSuccess ? Icons.check : Icons.info_outline,
-                          color: Colors.white,
-                          size: 40,
-                        ),
+                        child: isSuccess ? Padding(
+                          padding: const EdgeInsets.all(17.0),
+                          child: SvgPicture.asset("assets/svgIcon/style_tick.svg"),
+                        ):SvgPicture.asset("assets/svgIcon/i2.svg"),
                       ),
                       const SizedBox(height: 20),
 
                       // Title
-                      TextView(
-                        text: isSuccess
+                      Text(
+                       isSuccess
                             ? 'Checked In\nSuccessfully!'
                             : 'Invalid QR Code',
-                        weight: FontWeight.w800,
-                        size: 24,
+                        style: AppTextStyles.text80_24,
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 12),
@@ -64,15 +64,21 @@ class _ScanQrState extends State<ScanQr> {
                       if (isSuccess)
                         Column(
                           children: [
-                            TextView(
-                              text:
-                                  'Start exploring and start connecting\nto people at Urban Loft!',
-                              color: AppColors.gray80,
+                            RichText(
                               textAlign: TextAlign.center,
-                              size: 14,
-                              weight: FontWeight.w500,
-                              typeFace: TypeFace.medium,
+                              text: TextSpan(
+                                style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
+                                children: [
+                                  const TextSpan(text: 'Start exploring and start connecting\nto people at '),
+                                  TextSpan(
+                                    text: 'Urban Loft!',
+                                    style: AppTextStyles.text5_14.copyWith(color: AppColors.gray80),
+                                  ),
+                                ],
+                              ),
                             ),
+
+
                             const SizedBox(height: 16),
                             if (isSuccess)
                               Container(
@@ -123,34 +129,30 @@ class _ScanQrState extends State<ScanQr> {
                             ),
 
                             const SizedBox(height: 12),
-                            TextView(
-                              text:
+                            Text(
+
                                   '57 people are already here—just one\n“hello” away from your next new\nfriend! Dive in and make a connection!',
                               textAlign: TextAlign.center,
-                              size: 14,
-                              color: AppColors.gray80,
-                              weight: FontWeight.w500,
-                              typeFace: TypeFace.medium,
+                              style: AppTextStyles.text5_14.copyWith(color: AppColors.gray80),
                             ),
-                            const SizedBox(height: 12),
-                            TextView(
-                              text: 'Be respectful and friendly',
+                            const SizedBox(height: 30),
+                            Text(
+                              'Be respectful and friendly',
                               textAlign: TextAlign.center,
-                              size: 12,
-                              color: AppColors.gray80,
+                              style: AppTextStyles.text4_12.copyWith(color: AppColors.gray80.withOpacity(0.75)),
                             ),
                           ],
                         )
                       else
-                        TextView(
-                          text:
+                        Text(
+
                               'Please try again or ask someone\nfor better clarity',
-                          color: AppColors.gray80,
+
                           textAlign: TextAlign.center,
-                          size: 14,
+                          style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
                         ),
 
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 14),
 
                       // Action Button
                       AppButton(
@@ -205,30 +207,29 @@ class _ScanQrState extends State<ScanQr> {
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      SizedBox(height: 20,),
                       // User avatar
-                      const CircleAvatar(
-                        radius: 28,
-                        backgroundImage: AssetImage("assets/images/one.jpg"), // Replace with your image path
+                      ClipOval(
+                        child: Image.asset(
+                          "assets/images/one.jpg",
+                          height: 36,
+                          width: 36,
+                          fit: BoxFit.cover,
+                        ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
 
                       // Message
-                      const Text.rich(
+                       Text.rich(
                         TextSpan(
                           children: [
                             TextSpan(
                               text: "Emily ",
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 14,
-                              ),
+                              style: AppTextStyles.text5_14Semi.copyWith(color: AppColors.black)
                             ),
                             TextSpan(
                               text: "sent a connection\nrequest.",
-                              style: TextStyle(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14,
-                              ),
+                              style: AppTextStyles.text4_14.copyWith(color: AppColors.black)
                             ),
                           ],
                         ),
@@ -255,6 +256,7 @@ class _ScanQrState extends State<ScanQr> {
                                 Color.fromRGBO(240, 79, 71, 1),
                               ],
                             ).createShader(Rect.fromLTWH(0.0, 0.0, 200.0, 30.0)),
+                          fontFamily: "Sf_Pro_Text_Bold",
                         ),
                       ),
 
@@ -275,12 +277,9 @@ class _ScanQrState extends State<ScanQr> {
                               side:  BorderSide(color: AppColors.listTileColor),
                             ),
                             onPressed: () {},
-                            child:  TextView(
-                              text: "VIEW PROFILE",
-                              color: AppColors.primaryColor,
-                              weight: FontWeight.w500,
-                              size: 14,
-                              typeFace: TypeFace.medium,
+                            child:  Text(
+                              "VIEW PROFILE",
+                              style: AppTextStyles.text5_14.copyWith(color: AppColors.primaryColor),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -297,14 +296,11 @@ class _ScanQrState extends State<ScanQr> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children:  [
-                                Icon(Icons.thumb_up_outlined, color: Colors.white, size: 14),
+                                SvgPicture.asset("assets/svgIcon/like.svg"),
                                 SizedBox(width: 5),
-                                TextView(
-                                  text: "ACCEPT",
-                                  color: AppColors.white,
-                                  weight: FontWeight.w700,
-                                  size: 14,
-                                  typeFace: TypeFace.bold,
+                                Text(
+                                  "ACCEPT",
+                                  style: AppTextStyles.text7_14.copyWith(color: AppColors.white),
                                 ),
                               ],
                             ),
@@ -316,13 +312,13 @@ class _ScanQrState extends State<ScanQr> {
 
                   // Close Button
                   Positioned(
-                    top: -12,
+                    top: -20,
                     right: -12,
                     child: GestureDetector(
                       onTap: () => Navigator.pop(context),
                       child: Container(
-                        height: 32,
-                        width: 32,
+                        height: 20,
+                        width: 20,
                         decoration:  BoxDecoration(
                           shape: BoxShape.circle,
                           color: AppColors.whiteE9,
@@ -344,7 +340,7 @@ class _ScanQrState extends State<ScanQr> {
       body: Center(
         child: AppButton(
           text: "Show Dialog",
-          onPressed: () => showConnectionRequestDialog(context)
+          onPressed: () => showConnectionRequestDialog(context),
         ),
       ),
     );

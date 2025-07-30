@@ -154,6 +154,12 @@ flutter:
     - family: Satisfy_Regular
       fonts:
         - asset: assets/fonts/satisfy_regular.ttf
+    - family: Satoshi_Bold
+      fonts:
+        - asset: assets/fonts/satoshi-bold.otf
+    - family: Satoshi_Medium
+      fonts:
+        - asset: assets/fonts/satoshi-medium.otf
 
   #
   # For details regarding fonts from package dependencies,

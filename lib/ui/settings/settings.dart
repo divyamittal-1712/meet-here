@@ -1,8 +1,10 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/settings/custom_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Settings extends StatefulWidget {
@@ -39,25 +41,24 @@ class _SettingsState extends State<Settings> {
                         shape: BoxShape.circle,
                         color: AppColors.currentSubsContainer, // Yellow background
                       ),
-                      child: const Icon(Icons.info_outline, color: Colors.black,size: 40,),
+                      child: SvgPicture.asset("assets/svgIcon/i.svg"),
                     ),
                     const SizedBox(height: 20),
 
                     // Title
-                     TextView(
-                      text:  'Delete Account',
-                      weight: FontWeight.w800,
-                       size: 24,
+                     Text(
+                      'Delete Account',
+                      style: AppTextStyles.text8_24,
                     ),
 
                     const SizedBox(height: 4),
 
                     // Subtitle
-                     TextView(text:
+                     Text(
                       'Are you sure you want to delete\nyour account',
-                      color: AppColors.gray80,
+                      style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
                       textAlign: TextAlign.center,
-                       size: 14,
+
                     ),
 
                     const SizedBox(height: 24),
@@ -105,14 +106,10 @@ class _SettingsState extends State<Settings> {
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: const CircleAvatar(
-              backgroundColor: Color(0xFFF1F1F8),
-              radius: 16,
-              child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-            ),
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
           ),
         ),
-        title: TextView(text: "SETTINGS",size: 16,weight: FontWeight.w500,)
+        title: Text("SETTINGS",style: AppTextStyles.text5_16.copyWith(color: AppColors.black),)
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -120,7 +117,7 @@ class _SettingsState extends State<Settings> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 30,),
-            CustomTile(leadingIcon: Icons.notifications_outlined, title: "Notification", trailing: Switch(
+            CustomTile(leading: SvgPicture.asset("assets/svgIcon/bell.svg"), title: "Notification", trailing: Switch(
               value: isNotificationSwitched,
               onChanged: (value) {
                 setState(() {
@@ -135,7 +132,7 @@ class _SettingsState extends State<Settings> {
 
             ),
             SizedBox(height: 20,),
-            CustomTile(leadingIcon: FontAwesomeIcons.locationDot, title: "Location Permission", trailing: Switch(
+            CustomTile(leading: SvgPicture.asset("assets/svgIcon/location-black.svg"), title: "Location Permission", trailing: Switch(
               value: isLocationSwitched,
               onChanged: (value) {
                 setState(() {
@@ -148,11 +145,11 @@ class _SettingsState extends State<Settings> {
               inactiveTrackColor: Colors.grey, // Track color when OFF
             ),),
             SizedBox(height: 20,),
-            CustomTile(leadingIcon: Icons.person, title: "Deactivate Account",
+            CustomTile(leading: SvgPicture.asset("assets/svgIcon/user-warning.svg"), title: "Deactivate Account",
               trailing: Icon(Icons.arrow_forward_ios,color: AppColors.black33,size: 14,),
               subtitle: "It will get temporary inactive"
             ),SizedBox(height: 20,),
-            CustomTile(leadingIcon: Icons.delete_outline, title: "Delete Account",
+            CustomTile(leading: SvgPicture.asset("assets/svgIcon/delete.svg"), title: "Delete Account",
               trailing: Icon(Icons.arrow_forward_ios,color: AppColors.black33,size: 14,),
               subtitle: "All your data will be lost",
               onTap: () => showDeleteAccountDialog(context),

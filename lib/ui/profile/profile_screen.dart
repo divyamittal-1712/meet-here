@@ -87,10 +87,9 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                       ),
                     ),
                   ),
-                  TextView(
-                    text: "MY CONTACT",
-                    size: 20,
-                    weight: FontWeight.w700,
+                  Text(
+                    "MY CONTACT",
+                    style: AppTextStyles.text7_20B.copyWith(color: AppColors.black),
                   ),
                   SizedBox(width: 24), // To balance the close icon
                 ],
@@ -101,11 +100,9 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               // Phone number label
                Align(
                 alignment: Alignment.centerLeft,
-                child: TextView(
-                  text: "Phone Number",
-                  size: 14,
-                  weight: FontWeight.w500,
-                  color: AppColors.gray80,
+                child: Text(
+                  "Phone Number",
+                  style: AppTextStyles.text5_14,
                 ),
               ),
 
@@ -125,9 +122,9 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               // ),
               Row(
                 children: [
-                  TextView(text: "+44",size: 14,weight: FontWeight.w400,),
+                  Text("+44",style: AppTextStyles.text4_14.copyWith(color: AppColors.black33),),
                   SizedBox(width: 10,),
-                  TextView(text: "4072 379 323",size: 14,weight: FontWeight.w700,),
+                  Text("4072 379 323",style: AppTextStyles.text4_14.copyWith(color: AppColors.black33),),
                 ],
               ),
 
@@ -282,7 +279,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               ProfileIntoListWidget(
                 title: "Manage Subscription",
                 subTitle: "View billing and plans",
-
+                image: SvgPicture.asset("assets/svgIcon/crown.svg"),
                 onTap: () {
                   push(widget: Subscription());
                 },
@@ -290,11 +287,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               ProfileIntoListWidget(
                 title: "Settings",
                 subTitle: "App Preferences",
-                icon: Icon(
-                  Icons.settings_outlined,
-                  color: AppColors.white,
-                  size: 20,
-                ),
+                image: SvgPicture.asset("assets/svgIcon/settings.svg"),
                 onTap: () {
                   push(widget: Settings());
                 },
@@ -302,7 +295,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               ProfileIntoListWidget(
                 title: "Legal and Info",
                 subTitle: "Help, Contact, Privacy, etc.",
-                // image: Image.asset("assets/images/shield.png"),
+                image: SvgPicture.asset("assets/svgIcon/shield.svg"),
                 onTap: () {
                   push(widget: LegalAndInfo());
                 },

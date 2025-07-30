@@ -1,3 +1,4 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:flutter/material.dart';
 
@@ -26,10 +27,11 @@ class SuggestionChip extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: TextStyle(
-            color: isSelected ? Colors.white : Colors.black,
-            fontWeight: FontWeight.w600,
-          ),
+          style: AppTextStyles.text7_16.copyWith(color: isSelected?AppColors.white:AppColors.black),
+          // style: TextStyle(
+          //   color: isSelected ? Colors.white : Colors.black,
+          //   fontWeight: FontWeight.w600,
+          // ),
         ),
       ),
     );

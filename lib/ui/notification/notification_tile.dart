@@ -1,11 +1,12 @@
-import 'package:base_flutter/ui/common/app_btn.dart';
-import 'package:flutter/material.dart';
-import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart'; // Add this
+import 'package:base_flutter/constants/colors.dart';
 
 class NotificationTile extends StatelessWidget {
   final Color color;
-  final IconData? icon;
+  final String? svgAssetPath; // SVG path instead of IconData
   final Color? iconColor;
   final Image? image;
   final String title;
@@ -17,13 +18,14 @@ class NotificationTile extends StatelessWidget {
   const NotificationTile({
     super.key,
     required this.color,
-    this.icon,
+    this.svgAssetPath,
     this.image,
     this.iconColor,
     required this.title,
     required this.subtitle,
     required this.time,
-    this.isNew = false, this.is1Week=false,
+    this.isNew = false,
+    this.is1Week = false,
   });
 
   @override
@@ -33,63 +35,80 @@ class NotificationTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        color: is1Week?AppColors.grayFA: color,
+        color: is1Week ? AppColors.grayFA : color,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Avatar or Icon
+          // Avatar / Image / SVG
+          SizedBox(height: 10,),
           CircleAvatar(
             radius: 18,
             backgroundColor: AppColors.listTileColor,
             child: image != null
-                ? ClipOval(child: image)
-                : icon != null
-                ? Icon(icon, size: 20, color: iconColor)
+                ? ClipOval(
+              child: SizedBox(
+                height: 36,
+                width: 36,
+                child: FittedBox(fit: BoxFit.cover, child: image),
+              ),
+            )
+                : svgAssetPath != null
+                ? SvgPicture.asset(
+              svgAssetPath!,
+              height: 20,
+              width: 20,
+              colorFilter: iconColor != null
+                  ? ColorFilter.mode(iconColor!, BlendMode.srcIn)
+                  : null,
+            )
                 : const SizedBox(),
           ),
-          const SizedBox(width: 15),
 
-          // Text and NEW badge
+          const SizedBox(width: 10),
+
+          // Texts and button
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextView(
-                  text: title,
-                  size: 14,
-                  weight: FontWeight.w700,
-                  color: is1Week?AppColors.gray80:Colors.black,
+                Text(
+                  title,
+                  style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
                 ),
                 const SizedBox(height: 4),
-                TextView(
-                  text: subtitle,
-                  size: 14,
-                  weight: FontWeight.w500,
-                  color: is1Week?AppColors.gray80:Colors.black,
+                Text(
+                  subtitle,
+                  style: AppTextStyles.text5_14,
                 ),
-                if (isNew) ...[
-                  const SizedBox(height: 6),
-                  Container(
-                    height: 34,
-                    width: 115,
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryColor,
-                      borderRadius: BorderRadius.circular(46),
+                if (isNew)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Container(
+                      height: 34,
+                      width: 115,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryColor,
+                        borderRadius: BorderRadius.circular(46),
+                      ),
+                      child: Center(
+                        child: TextView(
+                          text: "View Message",
+                          weight: FontWeight.w500,
+                          size: 14,
+                          color: AppColors.white,
+                        ),
+                      ),
                     ),
-                    child: Center(child: TextView(text: "View Message",weight: FontWeight.w500,size: 14,color: AppColors.white,),),
                   )
-                ],
               ],
             ),
           ),
 
-          // Time at top-right
-          TextView(
-            text: time,
-            color: AppColors.gray80,
-            size: 12,
-            weight: FontWeight.w500,
+          // Time
+          Text(
+            time,
+            style: AppTextStyles.text5_12.copyWith(color: AppColors.gray80),
           ),
         ],
       ),

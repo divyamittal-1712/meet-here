@@ -21,73 +21,57 @@ class AppButton extends StatelessWidget {
     this.iconPath,
     this.height = 46,
     this.width,
-    this.textStyle
+    this.textStyle,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-        style: AppTextStyles.btnStyle.copyWith(backgroundColor: WidgetStateProperty.all(backColor),
-        minimumSize: WidgetStateProperty.all(Size.fromHeight(height)), // ✅ height
+    final bool isEnabled = onPressed != null;
 
-      ),
-      onPressed: onPressed,
-
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (iconPath != null) ...[
-            SvgPicture.asset(iconPath!,),
-            const SizedBox(width: 8),
-          ],
-          Text(
-            text,
-            style: textStyle ?? AppTextStyles.text7_16.copyWith(color: textColor),
+    return SizedBox(
+      height: height,
+      width: width,
+      child: ElevatedButton(
+        onPressed: onPressed,
+        style: AppTextStyles.btnStyle.copyWith(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return backColor.withOpacity(0.5); // 💡 Light shade
+            }
+            return backColor;
+          }),
+          foregroundColor: WidgetStateProperty.all(Colors.transparent),
+          minimumSize: WidgetStateProperty.all(Size.fromHeight(height)),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(100),
+            ),
           ),
-        ],
-    ));
-    // final boo
-    // l isEnabled = onPressed != null;
-    //
-    // return SizedBox(
-    //   height: height,
-    //   width: width,
-    //   child: ElevatedButton(
-    //     onPressed: onPressed,
-    //     style: ElevatedButton.styleFrom(
-    //       backgroundColor: isEnabled ? backColor : const Color(0xFFF1F1F1),
-    //       foregroundColor: isEnabled ? textColor : const Color(0xFF9E9E9E),
-    //       elevation: 0,
-    //       shape: RoundedRectangleBorder(
-    //         borderRadius: BorderRadius.circular(100),
-    //       ),
-    //     ),
-    //     child: Row(
-    //       mainAxisSize: MainAxisSize.min,
-    //       mainAxisAlignment: MainAxisAlignment.center,
-    //       children: [
-    //         if (iconPath != null) ...[
-    //           SvgPicture.asset(
-    //             iconPath!,
-    //             height: 20,
-    //             width: 20,
-    //             colorFilter: ColorFilter.mode(
-    //               isEnabled ? textColor : const Color(0xFF9E9E9E),
-    //               BlendMode.srcIn,
-    //             ),
-    //           ),
-    //           const SizedBox(width: 8),
-    //         ],
-    //         Text(
-    //           text,
-    //           style: AppTextStyles.text7_16.copyWith(
-    //             color: isEnabled ? textColor : const Color(0xFF9E9E9E),
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (iconPath != null)
+              SvgPicture.asset(
+                iconPath!,
+                height: 20,
+                width: 20,
+                colorFilter: ColorFilter.mode(
+                  isEnabled ? textColor : textColor.withOpacity(0.5),
+                  BlendMode.srcIn,
+                ),
+              ),
+            if (iconPath != null) const SizedBox(width: 8),
+            Text(
+              text,
+              style: (textStyle ?? AppTextStyles.text7_16).copyWith(
+                color:  textColor ,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
-

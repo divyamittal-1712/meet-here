@@ -1,7 +1,9 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/notification/notification_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -23,17 +25,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: const CircleAvatar(
-              backgroundColor: Color(0xFFF1F1F8),
-              radius: 16,
-              child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-            ),
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
           ),
         ),
-        title: TextView(
-          text: "NOTIFICATIONS",
-          size: 20,
-          weight: FontWeight.w500,
+        title: Text(
+          "NOTIFICATIONS",
+          style: AppTextStyles.text5_20,
         ),
         actions: [
           IconButton(onPressed: () {}, icon: Icon(Icons.more_horiz)),
@@ -48,17 +45,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
               SizedBox(
                 height: 10,
               ),
-              TextView(
-                text: "Today",
-                weight: FontWeight.w700,
-                size: 14,
+              Text(
+                "Today",
+                style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
               ),
               SizedBox(
                 height: 10,
               ),
               NotificationTile(
                 color: AppColors.blueColor,
-                icon: Icons.payment,
+                svgAssetPath: 'assets/svgIcon/card.svg',
                 iconColor: AppColors.primaryColor,
                 title: "Payment Successful",
                 subtitle:
@@ -69,6 +65,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 height: 10,
               ),
               NotificationTile(
+                image: Image.asset("assets/images/one.jpg"),
                 color: AppColors.pinkColor,
                 title: "Message Received",
                 subtitle: "Sara send you a message",
@@ -78,6 +75,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 height: 10,
               ),
               NotificationTile(
+                image: Image.asset("assets/images/one.jpg"),
                 color: AppColors.yellowBD,
                 title: "Request Accepted",
                 subtitle: "Emma Rose accepted your request (Join me at dance floor)",
@@ -94,7 +92,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 is1Week: true,
               ),
               SizedBox(height:20),
-              TextView(text: "Yesterday",size: 14,color: AppColors.gray80,weight: FontWeight.w700,),
+              Text(
+                "Yesterday",
+                style: AppTextStyles.text7_14.copyWith(color: AppColors.gray80),
+              ),
               SizedBox(height:20),
               NotificationTile(
                 color: AppColors.grayFA,
@@ -111,7 +112,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 time: "21:45",
                 is1Week: true,
               ),SizedBox(height:20),
-              TextView(text: "Yesterday",size: 14,color: AppColors.gray80,weight: FontWeight.w700,),
+              Text(
+                "9 June 2025",
+                style: AppTextStyles.text7_14.copyWith(color: AppColors.gray80),
+              ),
               SizedBox(height:20),
               NotificationTile(
                 color: AppColors.grayFA,

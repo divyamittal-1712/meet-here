@@ -1,3 +1,5 @@
+import 'package:base_flutter/constants/app_text_style.dart';
+import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
 
@@ -15,7 +17,7 @@ class FilterChipButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = isSelected ? Colors.deepPurple : const Color(0xFFF1F1F8);
+    final backgroundColor = isSelected ? AppColors.primaryColor : AppColors.listTileColor;
     final textColor = isSelected ? Colors.white : Colors.black;
 
     return GestureDetector(
@@ -26,11 +28,9 @@ class FilterChipButton extends StatelessWidget {
           color: backgroundColor,
           borderRadius: BorderRadius.circular(30),
         ),
-        child: TextView(
-          text: text,
-          size: 16,
-          weight: FontWeight.w700,
-          color: textColor,
+        child: Text(
+          text,
+          style: AppTextStyles.text7_16.copyWith(color: textColor),
         ),
       ),
     );

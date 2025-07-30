@@ -1,3 +1,4 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:flutter/material.dart';
 
@@ -59,23 +60,19 @@ class PlanOptionCard extends StatelessWidget {
             child: Center(
               child: Text(
                 title,
-                style: TextStyle(
-                  color: titleTextColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+               style:  highlighted?AppTextStyles.text5_14Semi.copyWith(color: AppColors.white): AppTextStyles.text5_14Semi,
               ),
             ),
           ),
           const SizedBox(height: 20),
           Text(
             duration,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            style:  AppTextStyles.text4_14.copyWith(color: AppColors.black)
           ),
           const SizedBox(height: 5),
           Text(
             price,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            style: AppTextStyles.text5_18Semi,
           ),
         ],
       ),

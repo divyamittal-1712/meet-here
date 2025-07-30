@@ -1,9 +1,12 @@
+import 'package:base_flutter/constants/app_text_style.dart';
+import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/code_verification/code_verification_screen.dart';
-import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../common/app_input_field.dart';
+import '../common/app_btn.dart'; // <-- Make sure this is the updated version (below)
 
 class EditContactScreen extends StatefulWidget {
   const EditContactScreen({super.key});
@@ -45,26 +48,12 @@ class _EditContactScreenState extends State<EditContactScreen> {
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: Container(
-              height: 32,
-              width: 32,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color.fromRGBO(241, 241, 248, 1),
-              ),
-              child: const Center(
-                child: Icon(
-                  Icons.arrow_back_ios,
-                  size: 18,
-                ),
-              ),
-            ),
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg"),
           ),
         ),
-        title: const TextView(
-          text: "EDIT",
-          size: 16,
-          weight: FontWeight.w500,
+        title: Text(
+          "EDIT",
+          style: AppTextStyles.text5_16,
         ),
       ),
       body: Column(
@@ -80,7 +69,7 @@ class _EditContactScreenState extends State<EditContactScreen> {
                     label: 'Phone Number',
                     hint: 'Enter new phone number',
                     controller: phoneController,
-                    prefixText: '+44 |', // Fixed prefix
+                    prefixText: '+44 |',
                     isRequired: true,
                     keyboardType: TextInputType.number,
                   ),
@@ -94,10 +83,16 @@ class _EditContactScreenState extends State<EditContactScreen> {
               text: "VERIFY",
               height: 56,
               width: double.infinity,
-              onPressed: isButtonEnabled ? () {
-                // Add your verification logic here
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>CodeVerificationScreen()));
-              } : null,
+              onPressed: isButtonEnabled
+                  ? () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CodeVerificationScreen(),
+                  ),
+                );
+              }
+                  : null,
             ),
           ),
         ],

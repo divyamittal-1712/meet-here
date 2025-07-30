@@ -1,7 +1,9 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/ui/people%20at%20venue/chat_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../people at venue/people_at_venue.dart';
 
 enum MessageStatus { accepted, cancelled, pending }
@@ -14,6 +16,7 @@ class MessageCard extends StatelessWidget {
   final String seenText;
   final bool isReceived;
   final VoidCallback onPressed;
+  final bool isMessage;
 
   const MessageCard({
     super.key,
@@ -22,7 +25,7 @@ class MessageCard extends StatelessWidget {
     required this.prompt,
     required this.status,
     required this.seenText,
-    this.isReceived = false, required this.onPressed,
+    this.isReceived = false, required this.onPressed, required this.isMessage,
   });
 
   Color _getStatusColor() {
@@ -65,7 +68,7 @@ class MessageCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onPressed,
         child: Container(
-          height: 127,
+          height: 135,
           width: 370,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
@@ -77,13 +80,31 @@ class MessageCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Avatar
-                Container(
-                  height: 36,
-                  width: 36,
-                  decoration: const BoxDecoration(
-                    color: Colors.grey,
-                    shape: BoxShape.circle,
-                  ),
+                Stack(
+
+                  children: [
+                    ClipOval(
+                      child: Image.asset(
+                        "assets/images/one.jpg",
+                        height: 36,
+                        width: 36,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    Positioned(
+                      right: 4,
+                      bottom: 2,
+                      child: Container(
+                        height: 7,
+                        width: 7,
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.greenColor,
+                          border: Border.all(color: AppColors.whiteE9, width: 1),
+                        ),
+                      ),
+                    )
+                  ],
                 ),
                 const SizedBox(width: 10),
 
@@ -92,35 +113,38 @@ class MessageCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextView(
-                        text: "$name, $age",
-                        weight: FontWeight.w700,
-                        size: 16,
-                        color: isReceived ? Colors.white : AppColors.black,
+                      Text(
+                        "$name, $age",
+                        style: AppTextStyles.text7_16.copyWith(color: AppColors.black),
+                        // weight: FontWeight.w700,
+                        // size: 16,
+                        // color: isReceived ? Colors.white : AppColors.black,
                       ),
                       const SizedBox(height: 5),
                       Container(
-                        constraints: BoxConstraints(
-                          maxWidth: MediaQuery.of(context).size.width * 0.45,
-                        ),
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         height: 26,
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.of(context).size.width * 0.6, // Optional cap
+                          minWidth: 50, // Optional minimum width
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.white,
                           borderRadius: BorderRadius.circular(41),
                         ),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: TextView(
-                            text: prompt,
-                            size: 12,
-                            weight: FontWeight.w500,
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
+                        child: IntrinsicWidth(
+                          child: Center(
+                            child: Text(
+                              prompt,
+                              style: AppTextStyles.text5_12.copyWith(color: AppColors.black),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 5),
+
+                      const SizedBox(height: 10),
 
                       // Status or Cancel Button based on isReceived
                       isReceived
@@ -139,16 +163,12 @@ class MessageCard extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(22),
                               ),
                               child: Row(
-                                children: const [
-                                  Icon(Icons.thumb_up_outlined, color: Colors.white, size: 16),
+                                children:  [
+                                  SvgPicture.asset("assets/svgIcon/like.svg"),
                                   SizedBox(width: 5),
                                   Text(
                                     "ACCEPT",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                    style: AppTextStyles.text7_12
                                   ),
                                 ],
                               ),
@@ -215,14 +235,13 @@ class MessageCard extends StatelessWidget {
 
                 // Seen & Notification
                 Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    TextView(
-                      text: seenText,
-                      color: isReceived ? Colors.white : AppColors.gray80,
-                      size: 12,
-                      weight: FontWeight.w500,
+                    Text(
+                      seenText,
+                      // color: isReceived ? Colors.white : AppColors.gray80,
+                      style: AppTextStyles.text5_12.copyWith(color: isReceived?AppColors.white:AppColors.gray80),
                     ),
+                    SizedBox(height: 45,),
                     ChatNotificationIcon(
                       height: 34,
                       width: 34,
@@ -230,7 +249,9 @@ class MessageCard extends StatelessWidget {
                       bubbleHeight: 10,
                       bubbleWidth: 10,
                       onTap: (){},
+                      isMessage: isMessage,
                     ),
+
                   ],
                 )
               ],

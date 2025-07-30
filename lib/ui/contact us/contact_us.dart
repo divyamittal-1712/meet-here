@@ -1,8 +1,11 @@
+import 'package:base_flutter/constants/app_text_style.dart';
+import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/constants/strings.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/app_droup_down_field.dart';
 import 'package:base_flutter/ui/common/app_input_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../common/text_view.dart';
 
@@ -31,14 +34,10 @@ class _ContactUsState extends State<ContactUs> {
             padding: const EdgeInsets.only(left: 16),
             child: GestureDetector(
               onTap: () => Navigator.pop(context),
-              child: const CircleAvatar(
-                backgroundColor: Color(0xFFF1F1F8),
-                radius: 16,
-                child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-              ),
+              child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
             ),
           ),
-          title: TextView(text: "CONTACT ADMIN",size: 16,weight: FontWeight.w500,)
+          title: Text("CONTACT ADMIN",style: AppTextStyles.text5_16.copyWith(color: AppColors.black),)
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),

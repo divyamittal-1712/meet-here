@@ -1,3 +1,4 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/app_input_field.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
@@ -5,6 +6,7 @@ import 'package:base_flutter/ui/message/filter.dart';
 import 'package:base_flutter/ui/message/message_card.dart';
 import 'package:base_flutter/ui/people%20at%20venue/people_at_venue.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class Message extends StatefulWidget {
   const Message({super.key});
@@ -60,11 +62,9 @@ class _MessageState extends State<Message> {
                   height: 20,
                 ),
                 // Title
-                TextView(
-                  text: "SOPHIE’s CONVERSATION",
-                  size: 20,
-                  weight: FontWeight.w500,
-                  typeFace: TypeFace.medium,
+                Text(
+                  "SOPHIE’s CONVERSATION",
+                  style: AppTextStyles.text5_20,
                 ),
                 const SizedBox(height: 20),
 
@@ -74,8 +74,13 @@ class _MessageState extends State<Message> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      const CircleAvatar(
-                        radius: 12,
+                      ClipOval(
+                        child: Image.asset(
+                          "assets/images/one.jpg",
+                          height: 32,
+                          width: 32,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                       SizedBox(
                         width: 5,
@@ -87,20 +92,17 @@ class _MessageState extends State<Message> {
                           color: Colors.grey[200],
                           borderRadius: BorderRadius.circular(41),
                         ),
-                        child: TextView(
-                          text: "Meet me at the bar!",
-                          weight: FontWeight.w500,
-                          size: 16,
+                        child: Text(
+                          "Meet me at the bar!",
+                          style: AppTextStyles.text5_16Satoshi,
                         ),
                       ),
                       SizedBox(
                         width: 5,
                       ),
-                      TextView(
-                        text: "14:30",
-                        color: AppColors.gray80,
-                        weight: FontWeight.w400,
-                        size: 12,
+                      Text(
+                        "14:30",
+                        style: AppTextStyles.text4_12,
                       )
                     ],
                   ),
@@ -111,8 +113,13 @@ class _MessageState extends State<Message> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const CircleAvatar(
-                      radius: 12,
+                    ClipOval(
+                      child: Image.asset(
+                        "assets/images/one.jpg",
+                        height: 32,
+                        width: 32,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Column(
@@ -120,6 +127,8 @@ class _MessageState extends State<Message> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Container(
+                          height: 36,
+                          width: 106,
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
@@ -129,17 +138,11 @@ class _MessageState extends State<Message> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                Icons.thumb_up_outlined,
-                                color: AppColors.white,
-                                size: 14,
-                              ),
-                              TextView(
-                                text: "ACCEPTED",
-                                size: 12,
-                                weight: FontWeight.w700,
-                                typeFace: TypeFace.bold,
-                                color: AppColors.white,
+                              SvgPicture.asset("assets/svgIcon/like.svg"),
+                              SizedBox(width: 3,),
+                              Text(
+                                "ACCEPTED",
+                                style: AppTextStyles.text7_12SatoshiBold,
                               ),
                             ],
                           ),
@@ -155,40 +158,33 @@ class _MessageState extends State<Message> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 10),
-                            child: TextView(
-                              text:
+                            child: Text(
+
                                   "I can’t able to find you at the bar, where are you?\nI am right here sitting at the fourth seat from the entry of restaurant",
-                              size: 16,
-                              weight: FontWeight.w500,
-                              typeFace: TypeFace.medium,
+                              style: AppTextStyles.text5_16Satoshi,
                             ),
                           ),
                         ),
                         SizedBox(
                           height: 5,
                         ),
-                        TextView(
-                          text: "Now",
-                          size: 12,
-                          weight: FontWeight.w400,
-                          color: AppColors.gray80,
+                        Text(
+                          "Now",
+                          style: AppTextStyles.text4_12,
                         ),
                       ],
                     ),
                   ],
                 ),
                 SizedBox(
-                  height: 120,
+                  height: 110,
                 ),
-                customMessageCount>1?TextView(text: "You have consume your one message, you can not send more messages.",color: AppColors.gray80,size: 14,weight: FontWeight.w500,textAlign: TextAlign.center,): AppInputField(
+                customMessageCount>1?Text("You have consume your one message, you can not send more messages.",style: AppTextStyles.text5_14.copyWith(color: AppColors.gray83
+                ),textAlign: TextAlign.center,): AppInputField(
                   label: "",
                   hint: "Send Message",
                   controller: messageController,
-                  icon: Icon(
-                    Icons.send,
-                    color: AppColors.primaryColor,
-                    size: 16,
-                  ),
+                  suffix: SvgPicture.asset("assets/svgIcon/send.svg"),
                   suffixText: "Send",
                 )
               ],
@@ -211,18 +207,13 @@ class _MessageState extends State<Message> {
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: const CircleAvatar(
-              backgroundColor: Color(0xFFF1F1F8),
-              radius: 16,
-              child: Icon(Icons.arrow_back_ios, size: 16, color: Colors.black),
-            ),
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
           ),
         ),
-        title: TextView(
-          text: "ALL MESSAGES",
-          size: 20,
-          weight: FontWeight.w500,
-          typeFace: TypeFace.medium,
+        title: Text(
+          "ALL MESSAGES",
+          style: AppTextStyles.text5_20,
+
         ),
         actions: [IconButton(onPressed: () {}, icon: Icon(Icons.more_horiz))],
       ),
@@ -232,15 +223,14 @@ class _MessageState extends State<Message> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(height: 20,),
               SegmentedFilter(),
               SizedBox(
-                height: 10,
+                height: 15,
               ),
-              TextView(
-                text: "3 Interactions",
-                size: 14,
-                weight: FontWeight.w700,
-                typeFace: TypeFace.bold,
+              Text(
+                "3 Interactions",
+                style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
               ),
               SizedBox(
                 height: 10,
@@ -252,6 +242,7 @@ class _MessageState extends State<Message> {
                 status: MessageStatus.accepted,
                 // Change to .pending or .cancelled
                 seenText: "Seen",
+                isMessage: true,
                 onPressed: () {
                   showChatBottomSheet(context);
                 },
@@ -267,6 +258,7 @@ class _MessageState extends State<Message> {
                 // Change to .pending or .cancelled
                 seenText: "Delivered",
                 onPressed: () {},
+                isMessage: false,
               ),
               SizedBox(
                 height: 10,
@@ -279,6 +271,7 @@ class _MessageState extends State<Message> {
                 // Change to .pending or .cancelled
                 seenText: "Delivered",
                 onPressed: () {},
+                isMessage: false,
               ),
             ],
           ),

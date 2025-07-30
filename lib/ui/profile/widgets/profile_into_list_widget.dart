@@ -1,3 +1,4 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class ProfileIntoListWidget extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.listTileColor,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(4),
         ),
         child: ListTile(
           onTap: onTap,
@@ -43,23 +44,15 @@ class ProfileIntoListWidget extends StatelessWidget {
               child: icon ?? image ?? const SizedBox(),
             ),
           ),
-          title: TextView(
-            text: title,
-            size: 16,
-            weight: FontWeight.w500,
-            color: AppColors.black33,
+          title: Text(
+            title,
+            style: AppTextStyles.text5_16,
           ),
-          subtitle: TextView(
-            text: subTitle,
-            size: 12,
-            weight: FontWeight.w400,
-            color: AppColors.gray80,
+          subtitle: Text(
+            subTitle,
+            style: AppTextStyles.text4_12,
           ),
-          trailing: Icon(
-            Icons.arrow_forward_ios,
-            size: 14,
-            color: AppColors.black33,
-          ),
+          trailing: SvgPicture.asset("assets/svgIcon/forward.svg"),
         ),
       ),
     );

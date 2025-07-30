@@ -1,12 +1,14 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class Benefits extends StatelessWidget {
-  final IconData iconData;
+  final SvgPicture image;
   final String title;
   final String subtitle;
-  const Benefits({super.key, required this.iconData, required this.title, required this.subtitle});
+  const Benefits({super.key, required this.image, required this.title, required this.subtitle});
 
   @override
 
@@ -20,14 +22,17 @@ class Benefits extends StatelessWidget {
             color: AppColors.listTileColor,
             shape: BoxShape.circle,
           ),
-          child: Icon(iconData,color: AppColors.primaryColor,),
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: image,
+          ),
         ),
         SizedBox(width: 15,),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TextView(text: title,weight: FontWeight.w500,size: 16,),
-            TextView(text: subtitle,weight: FontWeight.w400,size: 14,),
+            Text(title,style: AppTextStyles.text5_16Semi.copyWith(color: AppColors.black),),
+            Text(subtitle,style: AppTextStyles.text4_14.copyWith(color: AppColors.black),),
           ],
         )
       ],

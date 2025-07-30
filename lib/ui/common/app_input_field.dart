@@ -2,8 +2,6 @@ import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../constants/colors.dart';
-
 class AppInputField extends StatelessWidget {
   final String label;
   final String hint;
@@ -11,10 +9,10 @@ class AppInputField extends StatelessWidget {
   final TextInputType keyboardType;
   final bool isRequired;
   final int? maxLines;
-  final Icon? icon;
+  final Widget? suffix; // Can be Icon, SvgPicture, etc.
   final String? prefixText;
   final TextStyle? textStyle;
-  final String?suffixText;
+  final String? suffixText;
 
   const AppInputField({
     super.key,
@@ -22,10 +20,12 @@ class AppInputField extends StatelessWidget {
     required this.hint,
     required this.controller,
     this.keyboardType = TextInputType.text,
-    this.isRequired = false, this.maxLines,
-    this.icon, this.prefixText,
+    this.isRequired = false,
+    this.maxLines,
+    this.suffix,
+    this.prefixText,
     this.textStyle,
-    this.suffixText
+    this.suffixText,
   });
 
   @override
@@ -41,48 +41,48 @@ class AppInputField extends StatelessWidget {
         TextField(
           controller: controller,
           keyboardType: keyboardType,
+          maxLines: maxLines,
           decoration: InputDecoration(
-            suffixIcon: icon != null || suffixText != null
+            suffixIcon: (suffix != null || suffixText != null)
                 ? Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (icon != null) icon!,
-                        if (suffixText != null)
-                          Padding(
-                            padding: const EdgeInsets.only(left: 4),
-                            child: Text(
-                              suffixText!,
-                              style: TextStyle(
-                                color: AppColors.primaryColor,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                      ],
+              padding: const EdgeInsets.only(right: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (suffix != null) suffix!,
+                  if (suffixText != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 4),
+                      child: Text(
+                        suffixText!,
+                        style: AppTextStyles.text5_16.copyWith(color: AppColors.primaryColor)
+                      ),
                     ),
-                  )
+                ],
+              ),
+            )
                 : null,
             prefixIcon: prefixText != null
                 ? Padding(
               padding: const EdgeInsets.only(left: 12, right: 8),
               child: Text(
                 prefixText!,
-                style: const TextStyle(
+                style:  TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
-                  color: Color(0xFF6B7280), // similar to screenshot
+                  color: Color(0xFF6B7280),
                 ),
               ),
             )
                 : null,
             prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
             hintText: hint,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16),borderSide: BorderSide(color: AppColors.whiteE9)),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(20),
+              borderSide:  BorderSide(color: AppColors.whiteE9),
+            ),
             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           ),
-          maxLines: maxLines,
         ),
         const SizedBox(height: 16),
       ],

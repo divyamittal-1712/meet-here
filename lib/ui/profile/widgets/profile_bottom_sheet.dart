@@ -1,3 +1,4 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
@@ -53,11 +54,9 @@ class ProfileBottomSheet extends StatelessWidget {
                       ),
                     ),
                   ),
-                  TextView(
-                    text: "MY PROFILE",
-                    weight: FontWeight.w700,
-                    size: 16,
-                    typeFace: TypeFace.bold,
+                  Text(
+                    "MY PROFILE",
+                    style: AppTextStyles.text7_16.copyWith(color: AppColors.black),
                   ),
                   const SizedBox(width: 24), // Space to balance close icon
                 ],
@@ -90,11 +89,9 @@ class ProfileBottomSheet extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
-                  child: TextView(
-                    text: "EDIT DETAILS",
-                    size: 16,
-                    color: AppColors.white,
-                    weight: FontWeight.w700,
+                  child: Text(
+                    "EDIT DETAILS",
+                    style: AppTextStyles.text7_16,
                   ),
                 ),
               ),
@@ -110,11 +107,9 @@ class ProfileBottomSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 16),
-        TextView(
-          text: label,
-          size: 14,
-          color: AppColors.black33,
-          typeFace: TypeFace.medium,
+        Text(
+          label,
+          style: AppTextStyles.text5_14,
         ),
         const SizedBox(height: 4),
         isLink
@@ -122,21 +117,14 @@ class ProfileBottomSheet extends StatelessWidget {
                 onTap: () {
                   // open document link
                 },
-                child: TextView(
-                  text: value,
-                  size: 14,
-                  weight: FontWeight.w700,
-                  typeFace: TypeFace.bold,
-                  color: AppColors.primaryColor,
-                  style: TextDecoration.underline,
+                child: Text(
+                   value,
+                  style: AppTextStyles.text4_14U,
                 ),
               )
             : Text(
                 value,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: AppTextStyles.text7_14.copyWith(color: AppColors.black33)
               ),
         const Divider(height: 20),
       ],

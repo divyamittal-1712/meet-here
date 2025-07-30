@@ -1,9 +1,11 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 
 class CustomTile extends StatelessWidget {
-  final IconData? leadingIcon;
+  final Widget? leading; // ✅ Updated: accept any widget (Icon, Svg, Image, etc.)
   final String title;
   final String? subtitle;
   final Widget trailing;
@@ -12,9 +14,12 @@ class CustomTile extends StatelessWidget {
 
   const CustomTile({
     super.key,
-    this.leadingIcon,
+    this.leading,
     required this.title,
-    required this.trailing, this.subtitle,this.onTap, this.size=16,
+    required this.trailing,
+    this.subtitle,
+    this.onTap,
+    this.size = 16,
   });
 
   @override
@@ -27,19 +32,21 @@ class CustomTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: ListTile(
-          leading: leadingIcon!=null? Icon(leadingIcon, size: 20):null,
-          title: TextView(
-            text: title,
-            size: size,
-            color: AppColors.black33,
-            weight: FontWeight.w500,
+          leading: leading != null
+              ? SizedBox(
+            height: 24,
+            width: 24,
+            child: Center(child: leading),
+          )
+              : null,
+          title: Text(
+             title,
+            style: AppTextStyles.text5_16,
           ),
           subtitle: subtitle != null
-              ? TextView(
-            text: subtitle!,
-            weight: FontWeight.w400,
-            size: 12,
-            color: AppColors.black33,
+              ? Text(
+             subtitle!,
+            style: AppTextStyles.text4_12.copyWith(color:AppColors.black33),
           )
               : null,
           trailing: trailing,
@@ -48,3 +55,4 @@ class CustomTile extends StatelessWidget {
     );
   }
 }
+
