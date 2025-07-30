@@ -15,6 +15,7 @@ import 'package:base_flutter/ui/profile/widgets/profile_into_list_widget.dart';
 import 'package:base_flutter/ui/settings/settings.dart';
 import 'package:base_flutter/ui/subscription/subscription.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'edit_profile_screen.dart';
 import 'navigator/profile_navigator.dart';
@@ -202,27 +203,22 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TextView(
-                          text: "Michelle Marsh",
-                          weight: FontWeight.w700,
-                          size: 22,
+                        Text(
+                          "Michelle Marsh",
+                          style: AppTextStyles.text7_22,
                         ),
                         Row(
                           children: [
-                            TextView(
-                              text: "+44",
-                              weight: FontWeight.w400,
-                              size: 14,
-                              color: AppColors.primaryColor,
+                            Text(
+                              "+44",
+                              style: AppTextStyles.text4_14,
                             ),
                             SizedBox(
                               width: MediaQuery.of(context).size.width / 60,
                             ),
-                            TextView(
-                              text: "4072 379 323",
-                              weight: FontWeight.w700,
-                              size: 14,
-                              color: AppColors.primaryColor,
+                            Text(
+                              "4072 379 323",
+                              style: AppTextStyles.text7_14,
                             ),
                           ],
                         ),
@@ -252,22 +248,15 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               ),
               Padding(
                 padding: const EdgeInsets.only(left: 16),
-                child: TextView(
-                  text: "Quick Links",
-                  color: AppColors.gray80,
-                  weight: FontWeight.w500,
-                  typeFace: TypeFace.medium,
-                  size: 14,
+                child: Text(
+                  "Quick Links",
+                  style: AppTextStyles.text5_14,
                 ),
               ),
               ProfileIntoListWidget(
                 title: "My Profile",
                 subTitle: "View and Edit Profile",
-                icon: Icon(
-                  Icons.person_outline,
-                  size: 20,
-                  color: AppColors.white,
-                ),
+                image: SvgPicture.asset("assets/svgIcon/user.svg"),
                 onTap: () {
                   showModalBottomSheet(
                     context: context,
@@ -285,11 +274,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               ProfileIntoListWidget(
                 title: "My Contact",
                 subTitle: "Manage your contact detail",
-                icon: Icon(
-                  Icons.call_outlined,
-                  size: 20,
-                  color: AppColors.white,
-                ),
+                image: SvgPicture.asset("assets/svgIcon/phone.svg"),
                 onTap: () {
                   showContactBottomSheet(context);
                 },
@@ -297,7 +282,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               ProfileIntoListWidget(
                 title: "Manage Subscription",
                 subTitle: "View billing and plans",
-                image: Image.asset("assets/images/crown.png"),
+
                 onTap: () {
                   push(widget: Subscription());
                 },
@@ -317,7 +302,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               ProfileIntoListWidget(
                 title: "Legal and Info",
                 subTitle: "Help, Contact, Privacy, etc.",
-                image: Image.asset("assets/images/shield.png"),
+                // image: Image.asset("assets/images/shield.png"),
                 onTap: () {
                   push(widget: LegalAndInfo());
                 },

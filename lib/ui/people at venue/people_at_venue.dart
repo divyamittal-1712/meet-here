@@ -393,7 +393,6 @@ class _PeopleAtVenueState extends State<PeopleAtVenue> {
                   ? "CHECK MORE VENUES NEARBY"
                   : "CHECK SUBSCRIPTION PLANS",
               height: 56,
-              width: 282,
               onPressed: () {
                 // Add your verification logic here
               }),

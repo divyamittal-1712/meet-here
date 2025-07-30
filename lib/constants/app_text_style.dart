@@ -10,11 +10,22 @@ class AppTextStyles {
     fontFamily: "Sf_Pro_Text_Bold",
     color: AppColors.white,
   );
+  static TextStyle text7_22 = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.w700,
+    fontFamily: "Sf_Pro_Text_Bold",
+    color: AppColors.black33,
+  );
   static TextStyle text7_16 = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w700,
     fontFamily: "Sf_Pro_Text_Bold",
     color: AppColors.white,
+  );static TextStyle text7_14 = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    fontFamily: "Sf_Pro_Text_Bold",
+    color: AppColors.primaryColor,
   );
   static TextStyle text7_40 = TextStyle(
     fontSize: 40,
@@ -57,6 +68,11 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     fontFamily: "Sf_Pro_Text_Regular",
     color: AppColors.gray80,
+  );static TextStyle text4_14 = TextStyle(
+    fontSize: 13,
+    fontWeight: FontWeight.w400,
+    fontFamily: "Sf_Pro_Text_Regular",
+    color: AppColors.primaryColor,
   );
   static TextStyle text4_16 = TextStyle(
     fontSize: 16,
