@@ -22,11 +22,23 @@ class AppTextStyles {
     fontFamily: "Sf_Pro_Text_Bold",
     color: AppColors.white,
   );
+  static TextStyle text7_14 = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    fontFamily: "Sf_Pro_Text_Bold",
+    color: AppColors.black,
+  );
   static TextStyle text7_18 = TextStyle(
     fontSize: 18,
     fontWeight: FontWeight.w500,
     fontFamily: "Sf_Pro_Text_Medium",
     color: AppColors.white,
+  );
+  static TextStyle text7_20 = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w500,
+    fontFamily: "Sf_Pro_Text_Medium",
+    color: AppColors.black,
   );
   static TextStyle text5_12 = TextStyle(
     fontSize: 12,
@@ -63,6 +75,54 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     fontFamily: "Sf_Pro_Text_Regular",
     color: AppColors.grayAF,
+  );
+  static TextStyle text6_16 = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    fontFamily: "DMSans_Bold",
+    color: AppColors.black,
+  );
+  static TextStyle text9_26 = TextStyle(
+    fontSize: 26,
+    fontWeight: FontWeight.w900,
+    fontFamily: "DMSans_Bold",
+    color: AppColors.primaryColor,
+  );
+  static TextStyle textDm7_18 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    fontFamily: "DMSans_Bold",
+    color: AppColors.black,
+  );
+  static TextStyle text7_12 = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w700,
+    fontFamily: "DMSans_Semi_Bold",
+    color: AppColors.primaryColor,
+  );
+  static TextStyle textDm_5_12 = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    fontFamily: "DMSans_Medium",
+    color: AppColors.pink7A,
+  );
+  static TextStyle textDm_5_14 = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    fontFamily: "DMSans_Medium",
+    color: AppColors.primaryColor,
+  );
+  static TextStyle textDm_4_14 = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    fontFamily: "DMSans_Regular",
+    color: AppColors.gray80,
+  );
+  static TextStyle textSatisfy_4_24 = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.w400,
+    fontFamily: "Satisfy_Regular",
+    color: AppColors.black,
   );
 
   static ButtonStyle btnStyle = ElevatedButton.styleFrom(

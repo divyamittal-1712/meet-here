@@ -5,5 +5,7 @@ enum PageIdentifier {
   dashboard,
   moversPackers,
   moversPackersInfo,
-  home
+  home,
+  venueList,
+  venueDetail,
 }
