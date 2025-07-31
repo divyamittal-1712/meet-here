@@ -36,7 +36,7 @@ class AppButton extends StatelessWidget {
         style: AppTextStyles.btnStyle.copyWith(
           backgroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {
-              return backColor.withOpacity(0.5); // 💡 Light shade
+              return backColor.withOpacity(0.3); // 💡 Light shade
             }
             return backColor;
           }),
@@ -55,12 +55,12 @@ class AppButton extends StatelessWidget {
             if (iconPath != null)
               SvgPicture.asset(
                 iconPath!,
-                height: 20,
-                width: 20,
-                colorFilter: ColorFilter.mode(
-                  isEnabled ? textColor : textColor.withOpacity(0.5),
-                  BlendMode.srcIn,
-                ),
+                // height: 20,
+                // width: 20,
+                // colorFilter: ColorFilter.mode(
+                //   isEnabled ? textColor : textColor.withOpacity(0.5),
+                //   BlendMode.srcIn,
+                // ),
               ),
             if (iconPath != null) const SizedBox(width: 8),
             Text(

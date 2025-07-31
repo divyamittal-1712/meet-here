@@ -5,3 +5,4 @@ import '../navigator/profile_navigator.dart';
 class ProfileViewModel extends BaseViewModel<ProfileNavigator>{
 
 }
+class EditProfileViewModel extends BaseViewModel<EditProfileNavigator>{}

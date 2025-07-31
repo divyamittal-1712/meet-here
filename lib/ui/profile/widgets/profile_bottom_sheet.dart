@@ -73,7 +73,9 @@ class ProfileBottomSheet extends StatelessWidget {
                   "Labore quaerat molestiae suscipit numquam enim quas quia maiores alias."),
               _buildField("KYC Verify", "Passport_michelle.pdf", isLink: true),
 
-              const SizedBox(height: 70),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.07, // roughly 70 on 800px screen
+              ),
 
               // Edit Details Button
               SizedBox(

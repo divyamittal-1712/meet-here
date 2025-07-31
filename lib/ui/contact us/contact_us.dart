@@ -39,60 +39,63 @@ class _ContactUsState extends State<ContactUs> {
           ),
           title: Text("CONTACT ADMIN",style: AppTextStyles.text5_16.copyWith(color: AppColors.black),)
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: 30,
-            ),
-            AppInputField(
-              label: 'Full Name',
-              hint: 'Enter First Name',
-              controller: fullNameController,
-              isRequired: true,
-            ),SizedBox(
-              height: 10,
-            ),
-            AppInputField(
-              label: 'Email Address',
-              hint: 'Enter email address',
-              controller: emailController,
-              isRequired: true,
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            AppDropdownField(
-              label: 'Subject',
-              hint: 'Select Subject',
-              items: preferenceOptions,
-              value: selectedPreference,
-              onChanged: (val) => setState(() => selectedPreference = val),
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            AppInputField(
-              label: 'Message',
-              hint: 'Enter message',
-              controller: messageController,
-              isRequired: true,
-              maxLines: 4,
-            ),
-            SizedBox(
-              height: 200,
-            ),
-            AppButton(
-              text: "SEND MESSAGE",
-              height: 56,
-              width: double.infinity,
-              onPressed:  () {
-                // Add your verification logic here
-              } ,
-            ),
-          ],
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 30,
+              ),
+              AppInputField(
+                label: 'Full Name',
+                hint: 'Enter First Name',
+                controller: fullNameController,
+                isRequired: true,
+              ),SizedBox(
+                height: 10,
+              ),
+              AppInputField(
+                label: 'Email Address',
+                hint: 'Enter email address',
+                controller: emailController,
+                isRequired: true,
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              AppDropdownField(
+                label: 'Subject',
+                iconPath: "assets/svgIcon/drop_down_icon.svg",
+                hint: 'Select Subject',
+                items: preferenceOptions,
+                value: selectedPreference,
+                onChanged: (val) => setState(() => selectedPreference = val),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              AppInputField(
+                label: 'Message',
+                hint: 'Enter message',
+                controller: messageController,
+                isRequired: true,
+                maxLines: 4,
+              ),
+              SizedBox(
+                height: 180,
+              ),
+              AppButton(
+                text: "SEND MESSAGE",
+                height: 56,
+                width: double.infinity,
+                onPressed:  () {
+                  // Add your verification logic here
+                } ,
+              ),
+            ],
+          ),
         ),
       ),
     );

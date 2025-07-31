@@ -146,10 +146,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
 
               // Edit Details Button
               AppButton(text: "EDIT DETAILS",onPressed: (){
-                pop();
-                Future.delayed(const Duration(milliseconds: 500),(){
-                  push(widget: EditContactScreen());
-                });
+                push(widget: EditContactScreen());
               },height: 56,width: 370,)
             ],
           ),

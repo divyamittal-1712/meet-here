@@ -340,7 +340,8 @@ class _ScanQrState extends State<ScanQr> {
       body: Center(
         child: AppButton(
           text: "Show Dialog",
-          onPressed: () => showConnectionRequestDialog(context),
+          onPressed: () => showQrDialog(context,isSuccess: false
+          ),
         ),
       ),
     );

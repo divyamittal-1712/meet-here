@@ -1,9 +1,15 @@
+import 'package:base_flutter/base/base_navigator.dart';
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/payment/widget/benefits.dart';
 import 'package:base_flutter/ui/payment/widget/subscription_card.dart';
+import 'package:base_flutter/ui/subscription/navigator/subscription_navigator.dart';
+import 'package:base_flutter/ui/subscription/vm/subscription_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -15,12 +21,16 @@ class Subscription extends StatefulWidget {
   State<Subscription> createState() => _SubscriptionState();
 }
 
-class _SubscriptionState extends State<Subscription> {
-  bool isOpted = true;
+class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> implements SubscriptionNavigator {
+  @override
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
+  bool isOpted = false;
   bool isUpgradable=true;
   int selectedPlanIndex = 0;
   @override
-  Widget build(BuildContext context) {
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -91,7 +101,9 @@ class _SubscriptionState extends State<Subscription> {
                                 ),
                               ],
                             ),
-                            SizedBox(width: 40,),
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.075, // 7.5% of screen width
+                            ),
                             Container(
                               height: 20,
                               width: 53.52,
@@ -214,7 +226,7 @@ class _SubscriptionState extends State<Subscription> {
               SizedBox(
                 height: 15,
               ),
-              (isOpted&&isUpgradable)? Text(
+              (isOpted||isUpgradable)? Text(
                     "You will be charged, your subscription will auto-renew for the\nsame price and package length until you cancel via App store\nsettings, and you agree to our Terms.",
                 style: AppTextStyles.text5_12.copyWith(color: AppColors.gray80),
                 textAlign: TextAlign.center,
@@ -222,7 +234,7 @@ class _SubscriptionState extends State<Subscription> {
               SizedBox(
                 height: 10,
               ),
-              (isOpted&&isUpgradable)? AppButton(
+              (isOpted||isUpgradable)? AppButton(
                 text: isUpgradable
                     ? "Upgrade Plan for \$50.49"
                     : "GET 1 MONTH FOR \$35.49",
@@ -238,5 +250,20 @@ class _SubscriptionState extends State<Subscription> {
         ),
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.subscription;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

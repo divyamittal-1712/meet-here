@@ -1,5 +1,7 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../constants/colors.dart';
 import '../../common/app_btn.dart';
@@ -20,7 +22,7 @@ void showFilterBottomSheet(BuildContext context) {
         builder: (context, setModalState) => Padding(
           padding: MediaQuery.of(context).viewInsets,
           child: Container(
-            height: MediaQuery.of(context).size.height * 0.8,
+            height: MediaQuery.of(context).size.height * 0.9,
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
@@ -63,20 +65,16 @@ void showFilterBottomSheet(BuildContext context) {
                         ),
                       ),
                     ),
-                    TextView(
-                      text: "FILTERS",
-                      weight: FontWeight.w500,
-                      size: 20,
-                      typeFace: TypeFace.medium,
+                    SizedBox(width: 2,),
+                    Text(
+                      "FILTERS",
+                      style: AppTextStyles.text5_20,
                     ),
                     TextButton(
                       onPressed: () {},
-                      child: TextView(
-                        text: "Clear all",
-                        weight: FontWeight.w500,
-                        size: 16,
-                        typeFace: TypeFace.medium,
-                        color: AppColors.primaryColor,
+                      child: Text(
+                        "Clear all",
+                        style: AppTextStyles.text5_16.copyWith(color: AppColors.primaryColor),
                       ),
                     ),
                   ],
@@ -84,94 +82,106 @@ void showFilterBottomSheet(BuildContext context) {
                 SizedBox(
                   height: 30,
                 ),
-                TextView(
-                  text: "I'm interested in",
-                  size: 16,
-                  weight: FontWeight.w500,
-                  typeFace: TypeFace.medium,
+                Text(
+                  "I'm interested in",
+                  style: AppTextStyles.text5_16,
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 Center(
-                  child: ToggleButtons(
-                    borderRadius: BorderRadius.circular(12),
-                    isSelected: _selections,
-                    onPressed: (index) {
-                      setModalState(() {
-                        for (int i = 0; i < _selections.length; i++) {
-                          _selections[i] = i == index;
-                        }
-                      });
-                    },
-                    selectedColor: Colors.white,
-                    fillColor: AppColors.primaryColor,
-                    color: Colors.black,
-                    constraints:
-                    const BoxConstraints(minHeight: 40, minWidth: 100),
-                    children: const [
-                      Text("Men"),
-                      Text("Women"),
-                      Text("Other"),
-                    ],
+                  child: Container(
+                    width: 362,
+                    child: ToggleButtons(
+                      borderRadius: BorderRadius.circular(12),
+                      isSelected: _selections,
+                      onPressed: (index) {
+                        setModalState(() {
+                          for (int i = 0; i < _selections.length; i++) {
+                            _selections[i] = i == index;
+                          }
+                        });
+                      },
+                      selectedColor: Colors.white,
+                      fillColor: AppColors.primaryColor,
+                      color: AppColors.primaryColor,
+                      constraints: const BoxConstraints(minHeight: 40, minWidth: 0),
+                      children: const [
+                        SizedBox(
+                          width: 118, // Reduced from 120
+                          child: Center(child: Text("Men")),
+                        ),
+                        SizedBox(
+                          width: 118,
+                          child: Center(child: Text("Women")),
+                        ),
+                        SizedBox(
+                          width: 118,
+                          child: Center(child: Text("Other")),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
+
                 const SizedBox(height: 24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    TextView(
-                      text: "Age range",
-                      size: 16,
-                      weight: FontWeight.w500,
-                      typeFace: TypeFace.medium,
+                    Text(
+                      "Age range",
+                      style: AppTextStyles.text5_16,
                     ),
-                    TextView(
-                      text:
+                    Text(
+
                       "${_currentRange.start.toInt()} - ${_currentRange.end.toInt()}",
-                      color: AppColors.primaryColor,
-                      size: 20,
-                      weight: FontWeight.w700,
+                      style: AppTextStyles.text7_20B.copyWith(color: AppColors.primaryColor),
                     ),
                   ],
                 ),
-                RangeSlider(
-                  values: _currentRange,
-                  min: 18,
-                  max: 60,
-                  divisions: 42,
-                  activeColor: AppColors.primaryColor,
-                  inactiveColor: AppColors.lineColor,
-                  onChanged: (RangeValues values) {
-                    setModalState(() {
-                      _currentRange = values;
-                    });
-                  },
+                SizedBox(height: 30,),
+                SliderTheme(
+                  data: SliderTheme.of(context).copyWith(
+                    trackHeight: 2, // 👈 Decrease this for thinner line
+                    activeTrackColor: AppColors.primaryColor,
+                    inactiveTrackColor: AppColors.lineColor,
+
+                    overlayShape: SliderComponentShape.noOverlay,
+                    tickMarkShape: SliderTickMarkShape.noTickMark, // 👈 Hides dots if you had divisions
+                  ),
+                  child: RangeSlider(
+                    values: _currentRange,
+                    min: 18,
+                    max: 60,
+                    onChanged: (RangeValues values) {
+                      setModalState(() {
+                        _currentRange = values;
+                      });
+                    },
+                  ),
                 ),
+
                 SizedBox(
-                  height: 40,
+                  height: 30,
                 ),
-                TextView(
-                  text: "Here for",
-                  size: 16,
-                  weight: FontWeight.w500,
-                  typeFace: TypeFace.medium,
+                Text(
+                  "Here for",
+                  style: AppTextStyles.text5_16,
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 Center(
                   child: Wrap(
-                    spacing: 16,
-                    runSpacing: 16,
+                    spacing: 14,
+                    runSpacing: 14,
                     children: [
                       _buildHereForTile(
                         title: "Business",
-                        icon: Icons.mark_email_read,
+                        selectedSvgPath: "assets/svgIcon/business_bold.svg",
+                        unselectedSvgPath: "assets/svgIcon/business_light.svg",
                         defaultColor: AppColors.blueColor,
-                        iconColor: AppColors.primaryColor,
                         selectedColor: AppColors.darkBlueColor,
-                        selectedIconColor: Colors.white,
                         selectedTextColor: Colors.white,
                         selectedHereFor: _selectedHereFor,
                         onTap: (title) => setModalState(() {
@@ -180,11 +190,10 @@ void showFilterBottomSheet(BuildContext context) {
                       ),
                       _buildHereForTile(
                         title: "Dating",
-                        icon: Icons.favorite,
-                        defaultColor: AppColors.pinkF6,
-                        iconColor: AppColors.white,
+                        selectedSvgPath: "assets/svgIcon/heart-bold.svg",
+                        unselectedSvgPath: "assets/svgIcon/heart-light.svg",
+                        defaultColor: AppColors.lightPink,
                         selectedColor: AppColors.pink7A,
-                        selectedIconColor: Colors.white,
                         selectedTextColor: Colors.white,
                         selectedHereFor: _selectedHereFor,
                         onTap: (title) => setModalState(() {
@@ -193,30 +202,28 @@ void showFilterBottomSheet(BuildContext context) {
                       ),
                       _buildHereForTile(
                         title: "Networking",
-                        icon: Icons.language,
-                        defaultColor: AppColors.pinkF6,
-                        iconColor: AppColors.primaryColor,
-                        selectedColor: AppColors.pink8A,
-                        selectedIconColor: Colors.white,
+                        selectedSvgPath: "assets/svgIcon/global-bold.svg",
+                        unselectedSvgPath: "assets/svgIcon/global-light.svg",
+                        defaultColor: AppColors.lightPink,
+                        selectedColor: AppColors.pink7A,
                         selectedTextColor: Colors.white,
                         selectedHereFor: _selectedHereFor,
                         onTap: (title) => setModalState(() {
                           _selectedHereFor = title;
                         }),
-                      ),
-                      _buildHereForTile(
+                      ),_buildHereForTile(
                         title: "Friendship",
-                        icon: Icons.person_outline,
+                        selectedSvgPath: "assets/svgIcon/user-bold.svg",
+                        unselectedSvgPath: "assets/svgIcon/user-light.svg",
                         defaultColor: AppColors.yellowBD,
-                        iconColor: AppColors.primaryColor,
                         selectedColor: AppColors.mustardColor,
-                        selectedIconColor: Colors.white,
                         selectedTextColor: Colors.white,
                         selectedHereFor: _selectedHereFor,
                         onTap: (title) => setModalState(() {
                           _selectedHereFor = title;
                         }),
                       ),
+
                     ],
                   ),
                 ),
@@ -239,13 +246,14 @@ void showFilterBottomSheet(BuildContext context) {
   );
 
 }
+
+
 Widget _buildHereForTile({
   required String title,
-  required IconData icon,
+  required String selectedSvgPath,
+  required String unselectedSvgPath,
   required Color defaultColor,
-  required Color iconColor,
   required Color selectedColor,
-  required Color selectedIconColor,
   required Color selectedTextColor,
   required String selectedHereFor,
   required void Function(String title) onTap,
@@ -255,8 +263,8 @@ Widget _buildHereForTile({
   return GestureDetector(
     onTap: () => onTap(title),
     child: Container(
-      height: 84,
-      width: 150,
+      height: 131,
+      width: 171,
       decoration: BoxDecoration(
         color: isSelected ? selectedColor : defaultColor,
         borderRadius: BorderRadius.circular(12),
@@ -264,16 +272,16 @@ Widget _buildHereForTile({
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            icon,
-            color: isSelected ? selectedIconColor : iconColor,
+          SvgPicture.asset(
+            isSelected ? selectedSvgPath : unselectedSvgPath,
+            height: 43,
+            width: 43,
           ),
           const SizedBox(height: 8),
           Text(
             title,
-            style: TextStyle(
-              fontWeight: FontWeight.w500,
-              color: isSelected ? selectedTextColor : iconColor,
+            style: AppTextStyles.text7_16.copyWith(
+              color: isSelected ? selectedTextColor : AppColors.primaryColor,
             ),
           ),
         ],

@@ -64,6 +64,7 @@ class AppColors {
   static Color gradient47 = hexToColor('#F04F47');
   static Color black16 = hexToColor('#161616');
   static Color gray9B = hexToColor('#9B9B9B');
+  static Color lightPink=hexToColor("#FFDDED");
 }
 
 Color hexToColor(String hex) {
