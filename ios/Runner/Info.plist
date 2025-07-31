@@ -49,5 +49,11 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<true/>
+		<key>GMSApiKey</key>
+        <string>AIzaSyAcPE5Twfg5-As2dPsjzuGPCduqA4-y_jo</string>
+        <key>NSLocationWhenInUseUsageDescription</key>
+        <string>This app needs location access.</string>
+        <key>NSLocationAlwaysUsageDescription</key>
+        <string>This app needs background location access.</string>
 	</dict>
 </plist>

@@ -1,3 +1,4 @@
+import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/dashboard/home_screen.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,23 +14,27 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingObserver {
+class _DashboardScreenState extends State<DashboardScreen>
+    with WidgetsBindingObserver {
   int currentIndex = 0;
   final List<Widget> _pages = [
     const HomeScreen(),
     // const QRPage(),
     const ProfileScreen(),
   ];
+
   void _onTabSelected(int index) {
     setState(() {
       currentIndex = index;
     });
   }
+
   void _onTabTapped(int index) {
     setState(() {
       currentIndex = index;
     });
   }
+
   bool _keyboardVisible = false;
 
   @override
@@ -43,6 +48,7 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
+
   @override
   void didChangeMetrics() {
     final bottomInset = WidgetsBinding.instance.window.viewInsets.bottom;
@@ -53,21 +59,18 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false, // Prevents layout jump
+      resizeToAvoidBottomInset: false,
+      // Prevents layout jump
       extendBody: true,
       body: _pages[currentIndex],
-
-
 
       floatingActionButton: AnimatedPadding(
         duration: const Duration(milliseconds: 300),
         padding: EdgeInsets.only(bottom: _keyboardVisible ? 100 : 0),
         child: SvgPicture.asset(
           'assets/svgIcon/scanner_icon.svg', // Replace with your icon
-
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -78,16 +81,27 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
-            _buildNavItem(icon: Icons.home, label: 'Home', index: 0),
-            _buildNavItem(icon: Icons.person, label: 'Profile', index: 1),
+            _buildNavItem(
+                selectedIcon: 'assets/svgIcon/home_icon.svg',
+                unselectedIcon: 'assets/svgIcon/home_gray_icon.svg',
+                label: 'Home',
+                index: 0),
+            _buildNavItem(
+                selectedIcon: 'assets/svgIcon/profile_icon.svg',
+                unselectedIcon: 'assets/svgIcon/profile_gray_icon.svg',
+                label: 'Profile',
+                index: 1),
           ],
         ),
       ),
-
     );
   }
 
-  Widget _buildNavItem({required IconData icon, required String label, required int index}) {
+  Widget _buildNavItem(
+      {required String selectedIcon,
+      required String unselectedIcon,
+      required String label,
+      required int index}) {
     final isSelected = currentIndex == index;
     return GestureDetector(
       onTap: () => _onTabTapped(index),
@@ -95,13 +109,15 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(height: 10),
-          Icon(icon, color: isSelected ? Colors.black : Colors.grey),
+          // Icon(icon, color: isSelected ? Colors.black : Colors.grey),
+          // SvgPicture.asset(icon,color: isSelected ? Colors.black : Colors.grey,),
+          SvgPicture.asset(
+            isSelected ? selectedIcon : unselectedIcon,
+          ),
           Text(
             label,
-            style: TextStyle(
-              fontSize: 12,
-              color: isSelected ? Colors.black : Colors.grey,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+            style: AppTextStyles.textDm_5_12.copyWith(
+              color: isSelected ? AppColors.black16 : AppColors.gray9B,
             ),
           ),
         ],
