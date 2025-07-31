@@ -53,7 +53,7 @@ class _EditContactScreenState extends State<EditContactScreen> {
         ),
         title: Text(
           "EDIT",
-          style: AppTextStyles.text5_16,
+          style: AppTextStyles.text5_16.copyWith(color: AppColors.black),
         ),
       ),
       body: Column(
