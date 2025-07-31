@@ -29,7 +29,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   AppBarWidget? buildAppBar() {
     return null;
   }
-
+  late GoogleMapController mapController;
   @override
   Widget buildBody() {
     return SafeArea(
@@ -60,10 +60,11 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                     ),
                     const Spacer(),
                     InkWell(
-                        onTap: (){
+                        onTap: () {
                           push(widget: NotificationScreen());
                         },
-                        child: SvgPicture.asset('assets/svgIcon/notification_icon.svg')),
+                        child: SvgPicture.asset(
+                            'assets/svgIcon/notification_icon.svg')),
                     const SizedBox(width: 12),
                     CircleAvatar(
                       radius: 16,
@@ -142,11 +143,11 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
             ),
           ),
 
-          // viewModel.permissionGranted
-          //     ? _buildMap(viewModel.currentLocation!)
-          //     : _buildPermissionPrompt(context),
+          viewModel.permissionGranted
+              ? _buildMap(viewModel.currentLocation ?? LatLng(37.7749, -122.4194))
+              : _buildPermissionPrompt(context),
           // Enable location section
-          _buildMap(/*viewModel.currentLocation!*/)
+          // _buildMap(/*viewModel.currentLocation!*/)
         ],
       ),
     );
@@ -185,16 +186,27 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
     );
   }
 
-  Widget _buildMap(/*LatLng? location*/) {
+  Widget _buildMap(LatLng? location) {
     return Expanded(
         child: Stack(children: [
-      GoogleMap(
+          location == null
+              ? const Center(child: CircularProgressIndicator())
+              : GoogleMap(
         initialCameraPosition: CameraPosition(
           target: LatLng(37.7749, -122.4194), // Sample
-          zoom: 12,
+          zoom: 14,
         ),
         // markers: {...}, // Your custom markers
+        onMapCreated: (GoogleMapController controller) {
+          if (mounted) {
+            setState(() {
+              mapController = controller;
+            });
+          }
+        },
         myLocationEnabled: true,
+        myLocationButtonEnabled: true,
+        zoomControlsEnabled: false,
       ),
 
       /// Bottom carousel over map
@@ -212,7 +224,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                 children: [
                   Text("Nearby Venues", style: AppTextStyles.text7_14),
                   InkWell(
-                    onTap: (){
+                    onTap: () {
                       push(widget: VenueListScreen());
                     },
                     child: Text("See All",
@@ -240,8 +252,14 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
 
   Widget _venueCard(int index) {
     return InkWell(
-      onTap: (){
-        showVenueDialog(context, Venue(name: 'The Urban Loft Studio', imageUrl: 'assets/images/img1.png', checkInCount: 57, distance: '4 miles away'));
+      onTap: () {
+        showVenueDialog(
+            context,
+            Venue(
+                name: 'The Urban Loft Studio',
+                imageUrl: 'assets/images/img1.png',
+                checkInCount: 57,
+                distance: '4 miles away'));
       },
       child: Container(
         width: 180,
@@ -258,21 +276,29 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
             Row(
               children: [
                 SvgPicture.asset('assets/svgIcon/venue_location_icon.svg'),
-                SizedBox(width: 6,),
+                SizedBox(
+                  width: 6,
+                ),
                 Text("The Rooftop Bar",
-                    style: AppTextStyles.text6_14.copyWith(color: AppColors.black37)),
+                    style: AppTextStyles.text6_14
+                        .copyWith(color: AppColors.black37)),
               ],
             ),
-            SizedBox(height: 13,),
+            SizedBox(
+              height: 13,
+            ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 5.0),
-                  child: SvgPicture.asset('assets/svgIcon/venue_person_icon.svg'),
+                  child:
+                      SvgPicture.asset('assets/svgIcon/venue_person_icon.svg'),
                 ),
-                SizedBox(width: 6,),
+                SizedBox(
+                  width: 6,
+                ),
                 Flexible(child: Text("154 checked-in · 0.8mi")),
               ],
             ),

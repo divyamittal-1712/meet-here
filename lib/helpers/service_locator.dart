@@ -12,6 +12,7 @@ import 'package:base_flutter/ui/profile/vm/profile_view_model.dart';
 import 'package:base_flutter/ui/prompt%20screen/vm/prompt_screen_view_model.dart';
 import 'package:base_flutter/ui/scan%20qr/vm/scanqr_view_model.dart';
 import 'package:base_flutter/ui/subscription/vm/subscription_view_model.dart';
+import 'package:base_flutter/ui/user_profiles/vm/user_profile_view_model.dart';
 import 'package:base_flutter/ui/venue_list/vm/venue_list_view_model.dart';
 import 'package:get_it/get_it.dart';
 
@@ -35,5 +36,6 @@ void setupServices() {
   serviceLocator.registerFactory<MessageViewModel>(() => MessageViewModel());
   serviceLocator.registerFactory<NotificationViewModel>(() => NotificationViewModel());
   serviceLocator.registerFactory<ScanQrViewModel>(() => ScanQrViewModel());
+  serviceLocator.registerFactory<UserProfileViewModel>(() => UserProfileViewModel());
 
 }

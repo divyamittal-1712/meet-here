@@ -11,6 +11,7 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../constants/app_text_style.dart';
 import '../../constants/colors.dart';
+import '../user_profiles/user_profiles_screen.dart';
 
 class VenueDetailScreen extends StatefulWidget {
   const VenueDetailScreen({super.key});
@@ -207,6 +208,9 @@ class _VenueDetailScreenState
             text: 'START CONNECTING',
             iconPath: 'assets/svgIcon/start_connecting_icon.svg',
             textStyle: AppTextStyles.text7_14.copyWith(color: AppColors.white),
+            onPressed: (){
+              push(widget: UserProfilesScreen());
+            },
           ),
         ),
       ),

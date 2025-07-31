@@ -1,5 +1,6 @@
 import 'package:base_flutter/helpers/app_state.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
+import 'package:base_flutter/ui/dashboard/dashboard_screen.dart';
 import 'package:base_flutter/ui/introduction_screen/intro_first_screen.dart';
 import 'package:base_flutter/ui/message/message.dart';
 import 'package:base_flutter/ui/notification/notification.dart';
@@ -51,9 +52,9 @@ class _BaseAppState extends State<BaseApp> {
         color: Colors.white,
       );
     } else {
-      return OnboardingScreen();
+      return DashboardScreen();
       // return ProfileScreen();
-      // return Message();
+      // return ScanQr();
     }
   }
 }
