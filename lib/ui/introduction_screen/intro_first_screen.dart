@@ -50,6 +50,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _skip() {
     // Navigate to home or login
+    pushReplacementPage(context: context, page: LoginScreen());
   }
 
   @override
@@ -85,10 +86,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     children: [
                       Align(
                         alignment: Alignment.topRight,
-                        child: TextButton(
+                        child: _currentPage != onboardingData.length - 1
+                            ? TextButton(
                           onPressed: _skip,
-                          child: Text("SKIP", style: AppTextStyles.text7_18,),
-                        ),
+                          child: Text("SKIP", style: AppTextStyles.text7_18),
+                        )
+                            : const SizedBox.shrink(), // Empty widget on last page
                       ),
                       const Spacer(),
                       Text(

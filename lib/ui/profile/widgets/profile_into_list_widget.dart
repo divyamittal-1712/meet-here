@@ -29,7 +29,7 @@ class ProfileIntoListWidget extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.listTileColor,
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: ListTile(
           onTap: onTap,

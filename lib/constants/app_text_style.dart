@@ -98,7 +98,7 @@ class AppTextStyles {
     color: AppColors.white,
   );
   static TextStyle text5_20 = TextStyle(
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: FontWeight.w500,
     fontFamily: "Sf_Pro_Text_Medium",
     color: AppColors.black,

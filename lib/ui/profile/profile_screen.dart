@@ -57,10 +57,10 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
             children: [
               // Drag indicator
               Container(
-                width: 40,
-                height: 4,
+                width: 66,
+                height: 5,
                 decoration: BoxDecoration(
-                  color: Colors.grey[300],
+                  color: AppColors.listTileColor,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -83,6 +83,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                         child: Icon(
                           Icons.close,
                           color: AppColors.white,
+                          size: 20,
                         ),
                       ),
                     ),
@@ -101,7 +102,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Phone Number",
+                  "Phone Number*",
                   style: AppTextStyles.text5_14,
                 ),
               ),
@@ -120,22 +121,32 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               //     ),
               //   ),
               // ),
-              Row(
-                children: [
-                  Text("+44",style: AppTextStyles.text4_14.copyWith(color: AppColors.black33),),
-                  SizedBox(width: 10,),
-                  Text("4072 379 323",style: AppTextStyles.text4_14.copyWith(color: AppColors.black33),),
-                ],
+              Align(
+                alignment: Alignment.topLeft,
+                child: RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '+44 ',
+                        style: AppTextStyles.text4_14.copyWith(
+                          color: AppColors.black33,
+
+                        ),
+                      ),
+                      TextSpan(
+                        text: '4072 379 323',
+                        style: AppTextStyles.text7_14.copyWith(color: AppColors.black33)
+                      ),
+                    ],
+                  ),
+                ),
               ),
 
               const SizedBox(height: 40),
 
               // Edit Details Button
-              AppButton(text: "Edit Details",onPressed: (){
-                pop();
-                Future.delayed(const Duration(milliseconds: 500),(){
-                  push(widget: EditContactScreen());
-                });
+              AppButton(text: "EDIT DETAILS",onPressed: (){
+                push(widget: EditContactScreen());
               },height: 56,width: 370,)
             ],
           ),
@@ -184,12 +195,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                             color: AppColors.white,
                           ),
                           child: Center(
-                            child: Icon(
-                              Icons.edit,
-                              color: AppColors.primaryColor,
-                              size: editIconSize *
-                                  0.5, // icon size ~50% of container
-                            ),
+                            child: SvgPicture.asset("assets/svgIcon/pencil.svg")
                           ),
                         )
                       ],

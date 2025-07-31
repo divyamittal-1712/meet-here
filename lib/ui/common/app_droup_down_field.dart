@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class AppDropdownField extends StatelessWidget {
   final String label;
@@ -6,6 +7,7 @@ class AppDropdownField extends StatelessWidget {
   final List<String> items;
   final String? value;
   final Function(String?) onChanged;
+  final String? iconPath;
 
   const AppDropdownField({
     super.key,
@@ -13,7 +15,7 @@ class AppDropdownField extends StatelessWidget {
     required this.hint,
     required this.items,
     required this.value,
-    required this.onChanged,
+    required this.onChanged, this.iconPath,
   });
 
   @override
@@ -26,6 +28,13 @@ class AppDropdownField extends StatelessWidget {
         DropdownButtonFormField<String>(
           value: value,
           hint: Text(hint),
+          icon: iconPath != null
+              ? SvgPicture.asset(
+            iconPath!,
+            height: 6,
+            width: 6,
+          )
+              : const Icon(Icons.arrow_drop_down),
           items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
           onChanged: onChanged,
           decoration: InputDecoration(

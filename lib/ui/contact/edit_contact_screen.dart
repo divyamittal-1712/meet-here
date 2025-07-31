@@ -1,7 +1,13 @@
+import 'package:base_flutter/base/base_navigator.dart';
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/code_verification/code_verification_screen.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:base_flutter/ui/contact/navigator/contact_navigator.dart';
+import 'package:base_flutter/ui/contact/vm/contact_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -15,7 +21,11 @@ class EditContactScreen extends StatefulWidget {
   State<EditContactScreen> createState() => _EditContactScreenState();
 }
 
-class _EditContactScreenState extends State<EditContactScreen> {
+class _EditContactScreenState extends BaseState<EditContactScreen,EditContactViewModel> implements EditContactNavigator{
+  @override
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
   final phoneController = TextEditingController();
   bool isButtonEnabled = false;
 
@@ -38,7 +48,7 @@ class _EditContactScreenState extends State<EditContactScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -53,7 +63,7 @@ class _EditContactScreenState extends State<EditContactScreen> {
         ),
         title: Text(
           "EDIT",
-          style: AppTextStyles.text5_16,
+          style: AppTextStyles.text5_16.copyWith(color: AppColors.black),
         ),
       ),
       body: Column(
@@ -64,7 +74,7 @@ class _EditContactScreenState extends State<EditContactScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 14),
                   AppInputField(
                     label: 'Phone Number',
                     hint: 'Enter new phone number',
@@ -98,5 +108,20 @@ class _EditContactScreenState extends State<EditContactScreen> {
         ],
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.editContact;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

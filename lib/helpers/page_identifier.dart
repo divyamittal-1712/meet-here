@@ -8,5 +8,8 @@ enum PageIdentifier {
   home,
   venueList,
   venueDetail,
-  userProfiles
+  userProfiles,
+  editProfile,
+  editContact,
+  subscription
 }

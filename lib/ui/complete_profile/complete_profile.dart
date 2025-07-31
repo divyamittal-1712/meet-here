@@ -44,6 +44,7 @@ class _CompleteProfileState extends BaseState<CompleteProfile,CompleteProfileVie
     final preferenceOptions = ['Friendship', 'Dating', 'Networking'];
     return Scaffold(
       backgroundColor: Colors.white,
+      extendBodyBehindAppBar: false,
       appBar: AppBar(
         backgroundColor: Colors.white,
         leading: Padding(
@@ -65,71 +66,75 @@ class _CompleteProfileState extends BaseState<CompleteProfile,CompleteProfileVie
           )
         ]:null,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            if (!widget.isEditMode)
-              GestureDetector(
-                onTap: () {}, // image picker
-                child: CircleAvatar(
-                  radius: 45,
-                  backgroundColor: Colors.purple[100],
-                  child: const Icon(Icons.camera_alt, size: 30),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              if (!widget.isEditMode)
+                GestureDetector(
+                  onTap: () {}, // image picker
+                  child: CircleAvatar(
+                    radius: 45,
+                    backgroundColor: Colors.purple[100],
+                    child: const Icon(Icons.camera_alt, size: 30),
+                  ),
                 ),
+              if (!widget.isEditMode) const SizedBox(height: 24),
+        
+              AppInputField(
+                label: 'First Name',
+                hint: 'Enter First Name',
+                controller: firstNameController,
+                isRequired: true,
               ),
-            if (!widget.isEditMode) const SizedBox(height: 24),
-
-            const SizedBox(height: 24),
-            AppInputField(
-              label: 'First Name',
-              hint: 'Enter First Name',
-              controller: firstNameController,
-              isRequired: true,
-            ),
-            AppInputField(
-              label: 'Last Name',
-              hint: 'Enter Last Name',
-              controller: lastNameController,
-              isRequired: true,
-            ),
-            AppDropdownField(
-              label: 'Age',
-              hint: 'Select Age',
-              items: ageOptions,
-              value: selectedAge,
-              onChanged: (val) => setState(() => selectedAge = val),
-            ),
-            AppDropdownField(
-              label: 'Gender',
-              hint: 'Select Gender',
-              items: genderOptions,
-              value: selectedGender,
-              onChanged: (val) => setState(() => selectedGender = val),
-            ),
-            AppDropdownField(
-              label: 'Here For',
-              hint: 'Select Preference',
-              items: preferenceOptions,
-              value: selectedPreference,
-              onChanged: (val) => setState(() => selectedPreference = val),
-            ),
-            AppInputField(
-              label: 'Short Bio',
-              hint: 'Enter short bio about yourself',
-              controller: shortBioController,
-              maxLines: 4,
-            ),
-            AppInputField(
-              label: 'Short Bio',
-              hint: 'Enter short bio about yourself',
-              controller: shortBioController,
-              suffix: GestureDetector(onTap: (){
-                debugPrint("File upload button tap");
-              }, child: SvgPicture.asset("assets/svgIcon/file-upload.svg")),
-            ),
-            AppButton(height:56,width: 370, text: 'Submit', onPressed: () {}),
-          ],
+              AppInputField(
+                label: 'Last Name',
+                hint: 'Enter Last Name',
+                controller: lastNameController,
+                isRequired: true,
+              ),
+              AppDropdownField(
+                label: 'Age',
+                hint: 'Select Age',
+                items: ageOptions,
+                value: selectedAge,
+                iconPath: "assets/svgIcon/drop_down_icon.svg",
+                onChanged: (val) => setState(() => selectedAge = val),
+              ),
+              AppDropdownField(
+                label: 'Gender',
+                hint: 'Select Gender',
+                items: genderOptions,
+                value: selectedGender,
+                iconPath: "assets/svgIcon/drop_down_icon.svg",
+                onChanged: (val) => setState(() => selectedGender = val),
+              ),
+              AppDropdownField(
+                label: 'Here For',
+                hint: 'Select Preference',
+                items: preferenceOptions,
+                value: selectedPreference,
+                iconPath: "assets/svgIcon/drop_down_icon.svg",
+                onChanged: (val) => setState(() => selectedPreference = val),
+              ),
+              AppInputField(
+                label: 'Short Bio',
+                hint: 'Enter short bio about yourself',
+                controller: shortBioController,
+                maxLines: 4,
+              ),
+              AppInputField(
+                label: 'Short Bio',
+                hint: 'Enter short bio about yourself',
+                controller: shortBioController,
+                suffix: GestureDetector(onTap: (){
+                  debugPrint("File upload button tap");
+                }, child: SvgPicture.asset("assets/svgIcon/file-upload.svg")),
+              ),
+              AppButton(height:56,width: 370, text: 'Submit', onPressed: () {}),
+            ],
+          ),
         ),
       ),
     );

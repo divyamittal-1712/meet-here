@@ -9,6 +9,7 @@ import 'package:base_flutter/ui/people%20at%20venue/people_at_venue.dart';
 import 'package:base_flutter/ui/profile/profile_screen.dart';
 import 'package:base_flutter/ui/prompt%20screen/prompt_screen.dart';
 import 'package:base_flutter/ui/scan%20qr/scanqr.dart';
+import 'package:base_flutter/ui/splash/splash_screen.dart';
 import 'package:base_flutter/ui/subscription/subscription.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +20,7 @@ void main() {
 }
 
 class BaseApp extends StatefulWidget {
-  const BaseApp({Key? key}) : super(key: key);
+  const BaseApp({super.key});
 
   @override
   State<BaseApp> createState() => _BaseAppState();
@@ -31,30 +32,31 @@ class _BaseAppState extends State<BaseApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: FutureBuilder(
-          future: _appState.checkForLoginCredentials(),
-          builder: (BuildContext context, AsyncSnapshot<List<bool>> snapshot) {
-            return (snapshot.connectionState == ConnectionState.done)
-                ? _getLauncherScreen(snapshot.data)
-                : Container();
-          },
-        ));
+      debugShowCheckedModeBanner: false,
+      home: FutureBuilder(
+        future: _appState.checkForLoginCredentials(),
+        builder: (BuildContext context, AsyncSnapshot<List<bool>> snapshot) {
+          return (snapshot.connectionState == ConnectionState.done)
+              ? _getLauncherScreen(snapshot.data)
+              : Container();
+        },
+      ),
+    );
   }
 
   //Returns the Starting Screen of Application based on the application journey
   //of the User.
   Widget _getLauncherScreen(List<bool>? data) {
-    if(data == null) return Container();
+    if (data == null) return Container();
 
-    if(data[0]) {
+    if (data[0]) {
       return Container(
         color: Colors.white,
       );
     } else {
-      return DashboardScreen();
+      // return SplashScreen();
       // return ProfileScreen();
-      // return ScanQr();
+      return SplashScreen();
     }
   }
 }

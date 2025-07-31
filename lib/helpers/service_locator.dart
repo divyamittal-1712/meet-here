@@ -2,6 +2,7 @@
 import 'package:base_flutter/data/network/api/web_impl.dart';
 import 'package:base_flutter/data/network/http/http_service.dart';
 import 'package:base_flutter/ui/complete_profile/vm/complete_profile_view_model.dart';
+import 'package:base_flutter/ui/contact/vm/contact_view_model.dart';
 import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
 import 'package:base_flutter/ui/login/vm/login_view_model.dart';
 import 'package:base_flutter/ui/message/vm/message_view_model.dart';
@@ -37,5 +38,6 @@ void setupServices() {
   serviceLocator.registerFactory<NotificationViewModel>(() => NotificationViewModel());
   serviceLocator.registerFactory<ScanQrViewModel>(() => ScanQrViewModel());
   serviceLocator.registerFactory<UserProfileViewModel>(() => UserProfileViewModel());
+  serviceLocator.registerFactory<EditContactViewModel>(() => EditContactViewModel());
 
 }
