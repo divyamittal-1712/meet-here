@@ -17,6 +17,8 @@ const colorFD = Color(0xFFFDFDFD);
 const colorF7 = Color(0xFFF7F7F7);
 const colorF8 = Color(0x6B7280C4);
 const redF6 = Color(0x99F9E5EF);
+const green03 = Color(0x9916A803);
+const red03 = Color(0x99A80303);
 
 
 class AppColors {
@@ -60,6 +62,8 @@ class AppColors {
   static Color gradient64 = hexToColor('#EE2964');
   static Color gradient55 = hexToColor('#EE3A55');
   static Color gradient47 = hexToColor('#F04F47');
+  static Color black16 = hexToColor('#161616');
+  static Color gray9B = hexToColor('#9B9B9B');
 }
 
 Color hexToColor(String hex) {
