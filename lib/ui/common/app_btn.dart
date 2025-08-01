@@ -65,7 +65,7 @@ class AppButton extends StatelessWidget {
             if (iconPath != null) const SizedBox(width: 8),
             Text(
               text,
-              style: (textStyle ?? AppTextStyles.text7_16).copyWith(
+              style: textStyle ?? AppTextStyles.text7_16.copyWith(
                 color:  textColor ,
               ),
             ),

@@ -23,4 +23,6 @@ enum PageIdentifier {
   prompt,
   scanQr,
   settings
+  subscription,
+  otpVerify,
 }

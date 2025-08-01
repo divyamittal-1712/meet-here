@@ -1,8 +1,11 @@
+import 'package:base_flutter/data/models/login/login_request.dart';
 import 'package:base_flutter/data/models/movies/MoviesMain.dart';
-abstract class WebApi {
-  Future<MoviesMain> getList();
+import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
+import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
 
+abstract class WebApi {
   //Login
-  // Future<LoginResponse> login(String request);
+  Future<String> login(LoginRequest request);
+  Future<OTPVerifyResponse> otpVerify(OTPVerifyRequest request);
 
 }
