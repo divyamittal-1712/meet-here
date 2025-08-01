@@ -52,7 +52,7 @@ class _BaseAppState extends State<BaseApp> {
         color: Colors.white,
       );
     } else {
-      return DashboardScreen();
+      return OnboardingScreen();
       // return ProfileScreen();
       // return ScanQr();
     }

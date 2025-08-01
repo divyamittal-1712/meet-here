@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 import 'dart:developer';
 
@@ -10,9 +11,12 @@ import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/drawer/app_drawer_widget.dart';
+import 'package:base_flutter/ui/login/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:provider/provider.dart';
+
+import '../helpers/snack_bar_helper.dart';
 
 abstract class BaseState<W extends StatefulWidget, VM extends BaseViewModel>
     extends State<W> with AuthMixin implements BaseNavigator {
@@ -116,8 +120,24 @@ abstract class BaseState<W extends StatefulWidget, VM extends BaseViewModel>
 
   @override
   void onError(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    if (message.contains("401")) {
+      sessionTimedOut();
+      return;
+    }
+    SnackBarHelper.showNewErrorMessageDialog(context, message);
+    print("error msg $message");
+  }
+
+  void sessionTimedOut() {
+    clearData();
+    // clearUserProfile();
+    Timer(const Duration(seconds: 1), () {
+      pushReplace(widget: const LoginScreen());
+    });
+  }
+
+  clearData() {
+    clearToken();
   }
 
   // Future<Map<String?, String?>?> fetchLocation()  async {

@@ -64,6 +64,10 @@ class AppColors {
   static Color gradient47 = hexToColor('#F04F47');
   static Color black16 = hexToColor('#161616');
   static Color gray9B = hexToColor('#9B9B9B');
+  static Color errorBackgroundColor = hexToColor('#F9E4E5');
+  static Color successBackgroundColor = hexToColor('#DCF6DC');
+  static Color errorMessageColor = hexToColor('#E60606');
+  static Color successMessageColor = hexToColor('#008B06');
 }
 
 Color hexToColor(String hex) {

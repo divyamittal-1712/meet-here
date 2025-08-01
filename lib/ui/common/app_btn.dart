@@ -55,17 +55,17 @@ class AppButton extends StatelessWidget {
             if (iconPath != null)
               SvgPicture.asset(
                 iconPath!,
-                height: 20,
-                width: 20,
-                colorFilter: ColorFilter.mode(
-                  isEnabled ? textColor : textColor.withOpacity(0.5),
-                  BlendMode.srcIn,
-                ),
+                // height: 20,
+                // width: 20,
+                // colorFilter: ColorFilter.mode(
+                //   isEnabled ? textColor : textColor.withOpacity(0.5),
+                //   BlendMode.srcIn,
+                // ),
               ),
             if (iconPath != null) const SizedBox(width: 8),
             Text(
               text,
-              style: (textStyle ?? AppTextStyles.text7_16).copyWith(
+              style: textStyle ?? AppTextStyles.text7_16.copyWith(
                 color:  textColor ,
               ),
             ),
