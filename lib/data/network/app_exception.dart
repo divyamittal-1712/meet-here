@@ -5,7 +5,8 @@ class AppException implements Exception {
   AppException([this._message, this._prefix]);
 
   String toString() {
-    return "$_prefix$_message";
+    // return "$_prefix$_message";
+    return "$_message";
   }
 }
 
@@ -24,4 +25,8 @@ class UnauthorisedException extends AppException {
 
 class InvalidInputException extends AppException {
   InvalidInputException([String? message]) : super(message, "Invalid Input: ");
+}
+
+class ApiException extends AppException {
+  ApiException([String? message]) : super(message);
 }

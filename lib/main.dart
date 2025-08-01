@@ -20,7 +20,7 @@ void main() {
 }
 
 class BaseApp extends StatefulWidget {
-  const BaseApp({super.key});
+  const BaseApp({Key? key}) : super(key: key);
 
   @override
   State<BaseApp> createState() => _BaseAppState();
@@ -56,7 +56,7 @@ class _BaseAppState extends State<BaseApp> {
     } else {
       // return SplashScreen();
       // return ProfileScreen();
-      return SplashScreen();
+      return DashboardScreen();
     }
   }
 }

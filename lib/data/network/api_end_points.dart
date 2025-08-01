@@ -1,11 +1,10 @@
 class ApiEndPoints {
-  static const String getMovies = "movies_list";
-  static const String login = "auth/login";
-  static const String verifyCode = "auth/verify";
-  static const String updateName = "customer/profile";
-  static const String dashboard = "customer/profile/dashboard";
-  static const String moversPackers = "customer/moversAndPackers/request";
-  static const String addresses = "customer/profile/address";
-  static const String recordOrder = "customer/within/record";
-  static const String withinCityPricing = "customer/within/pricing";
+
+  static const String baseUrl = "demo3.newmediaguru.co:8442";
+  static const String appUrl = "/MeetHere-api-dev/api/v1/";
+
+  // End point url
+  static const String login = "login-register";
+  static const String otpVerify = "verify-otp";
+
 }

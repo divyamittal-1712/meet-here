@@ -98,7 +98,7 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const CodeVerificationScreen(),
+                    builder: (context) => const CodeVerificationScreen(type: "edit",phoneNumber: "",),
                   ),
                 );
               }

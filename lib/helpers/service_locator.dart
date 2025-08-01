@@ -1,6 +1,5 @@
 
 import 'package:base_flutter/data/network/api/web_impl.dart';
-import 'package:base_flutter/data/network/http/http_service.dart';
 import 'package:base_flutter/ui/complete_profile/vm/complete_profile_view_model.dart';
 import 'package:base_flutter/ui/contact/vm/contact_view_model.dart';
 import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
@@ -17,12 +16,12 @@ import 'package:base_flutter/ui/user_profiles/vm/user_profile_view_model.dart';
 import 'package:base_flutter/ui/venue_list/vm/venue_list_view_model.dart';
 import 'package:get_it/get_it.dart';
 
+import '../ui/code_verification/vm/code_veification_view_model.dart';
 import '../ui/venue_details/vm/venue_detail_view_model.dart';
 
 final serviceLocator = GetIt.instance;
 
 void setupServices() {
-  serviceLocator.registerFactory(() => Http());
   serviceLocator.registerLazySingleton<WebApiImpl>(() => WebApiImpl());
   serviceLocator.registerFactory<LoginViewModel>(() => LoginViewModel());
   serviceLocator.registerFactory<CompleteProfileViewModel>(() => CompleteProfileViewModel());
@@ -38,6 +37,7 @@ void setupServices() {
   serviceLocator.registerFactory<NotificationViewModel>(() => NotificationViewModel());
   serviceLocator.registerFactory<ScanQrViewModel>(() => ScanQrViewModel());
   serviceLocator.registerFactory<UserProfileViewModel>(() => UserProfileViewModel());
+  serviceLocator.registerFactory<CodeVerificationViewModel>(() => CodeVerificationViewModel());
   serviceLocator.registerFactory<EditContactViewModel>(() => EditContactViewModel());
 
 }

@@ -11,5 +11,6 @@ enum PageIdentifier {
   userProfiles,
   editProfile,
   editContact,
-  subscription
+  subscription,
+  otpVerify,
 }
