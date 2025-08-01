@@ -1,8 +1,13 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/constants/strings.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/faq/filters_widget.dart';
+import 'package:base_flutter/ui/faq/navigator/faq_navigator.dart';
+import 'package:base_flutter/ui/faq/vm/faq_view_model.dart';
 import 'package:base_flutter/ui/settings/custom_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -14,11 +19,15 @@ class FaqScreen extends StatefulWidget {
   State<FaqScreen> createState() => _FaqScreenState();
 }
 
-class _FaqScreenState extends State<FaqScreen> {
+class _FaqScreenState extends BaseState<FaqScreen,FaqViewModel> implements FAQNavigator {
   int selectedIndex=0;
   final List<String> filters = ['All', 'Account', 'Payment','Subscription'];
   @override
-  Widget build(BuildContext context) {
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
+  @override
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -138,5 +147,20 @@ class _FaqScreenState extends State<FaqScreen> {
         ),
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.faq;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

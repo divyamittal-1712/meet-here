@@ -1,9 +1,14 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/Legal%20and%20Info/navigator/legal_and_info_navigator.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/common/utils.dart';
 import 'package:base_flutter/ui/contact%20us/contact_us.dart';
 import 'package:base_flutter/ui/faq/faq_screen.dart';
+import 'package:base_flutter/ui/legal%20and%20info/vm/legal_and_info_view_model.dart';
 import 'package:base_flutter/ui/settings/custom_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -16,9 +21,13 @@ class LegalAndInfo extends StatefulWidget {
   State<LegalAndInfo> createState() => _LegalAndInfo();
 }
 
-class _LegalAndInfo extends State<LegalAndInfo> {
+class _LegalAndInfo extends BaseState<LegalAndInfo,LegalAndInfoViewModel> implements LegalAndInfoNavigator {
   @override
-  Widget build(BuildContext context) {
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
+  @override
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -65,5 +74,20 @@ class _LegalAndInfo extends State<LegalAndInfo> {
         ),
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.legalAndInfo;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

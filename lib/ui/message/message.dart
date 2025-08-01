@@ -1,9 +1,14 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_input_field.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/message/filter.dart';
 import 'package:base_flutter/ui/message/message_card.dart';
+import 'package:base_flutter/ui/message/navigator/message_navigator.dart';
+import 'package:base_flutter/ui/message/vm/message_view_model.dart';
 import 'package:base_flutter/ui/people%20at%20venue/people_at_venue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -15,7 +20,7 @@ class Message extends StatefulWidget {
   State<Message> createState() => _MessageState();
 }
 
-class _MessageState extends State<Message> {
+class _MessageState extends BaseState<Message,MessageViewModel> implements MessageNavigator {
   int selectedTab = 0;
   int customMessageCount=2;
   Color _getCardBackground(int tabIndex) {
@@ -194,9 +199,12 @@ class _MessageState extends State<Message> {
       },
     );
   }
-
   @override
-  Widget build(BuildContext context) {
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
+  @override
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -278,5 +286,20 @@ class _MessageState extends State<Message> {
         ),
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.message;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

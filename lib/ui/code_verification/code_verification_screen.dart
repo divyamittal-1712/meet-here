@@ -1,7 +1,13 @@
 import 'dart:async';
 
+import 'package:base_flutter/base/base_navigator.dart';
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/code_verification/navigator/code_verification_navigator.dart';
+import 'package:base_flutter/ui/code_verification/vm/code_veification_view_model.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/settings/settings.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +23,11 @@ class CodeVerificationScreen extends StatefulWidget {
   State<CodeVerificationScreen> createState() => _CodeVerificationScreenState();
 }
 
-class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
+class _CodeVerificationScreenState extends BaseState<CodeVerificationScreen,CodeVerificationViewModel> implements CodeVerificationNavigator {
+  @override
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
   TextEditingController otpController = TextEditingController();
   int _secondsRemaining = 30;
   Timer? _timer;
@@ -54,7 +64,7 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
     // TODO: trigger resend logic here
   }
   @override
-  Widget build(BuildContext context) {
+  Widget buildBody( ) {
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: true,
@@ -132,5 +142,20 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
       ),
 
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.codeVerification;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

@@ -1,7 +1,12 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/people%20at%20venue/chat_icon.dart';
+import 'package:base_flutter/ui/people%20at%20venue/navigator/people_at_venue_navigator.dart';
+import 'package:base_flutter/ui/people%20at%20venue/vm/people_at_venue_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -15,17 +20,16 @@ class PeopleAtVenue extends StatefulWidget {
   State<PeopleAtVenue> createState() => _PeopleAtVenueState();
 }
 
-class _PeopleAtVenueState extends State<PeopleAtVenue> {
+class _PeopleAtVenueState extends BaseState<PeopleAtVenue,PeopleAtVenueViewModel> implements PeopleAtVenueNavigator {
   bool isFreeValid = false;
-
+  @override
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
 
   // Initialize as empty or a default value
-
-
-
-
   @override
-  Widget build(BuildContext context) {
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -113,6 +117,21 @@ class _PeopleAtVenueState extends State<PeopleAtVenue> {
         ],
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.peopleAtVenue;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }
 

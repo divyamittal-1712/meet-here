@@ -1,8 +1,13 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/settings/custom_tile.dart';
+import 'package:base_flutter/ui/settings/navigator/settings_navigator.dart';
+import 'package:base_flutter/ui/settings/vm/settings_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -14,7 +19,11 @@ class Settings extends StatefulWidget {
   State<Settings> createState() => _SettingsState();
 }
 
-class _SettingsState extends State<Settings> {
+class _SettingsState extends BaseState<Settings,SettingsViewModel> implements SettingsNavigator {
+  @override
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
   bool isNotificationSwitched=false;
   bool isLocationSwitched=false;
   void showDeleteAccountDialog(BuildContext context) {
@@ -95,7 +104,7 @@ class _SettingsState extends State<Settings> {
     );
   }
   @override
-  Widget build(BuildContext context) {
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -158,5 +167,20 @@ class _SettingsState extends State<Settings> {
         ),
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.settings;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

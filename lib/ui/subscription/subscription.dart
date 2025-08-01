@@ -6,6 +6,7 @@ import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:base_flutter/ui/payment/payment.dart';
 import 'package:base_flutter/ui/payment/widget/benefits.dart';
 import 'package:base_flutter/ui/payment/widget/subscription_card.dart';
 import 'package:base_flutter/ui/subscription/navigator/subscription_navigator.dart';
@@ -29,6 +30,7 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
   bool isOpted = false;
   bool isUpgradable=true;
   int selectedPlanIndex = 0;
+  bool isSuccess=true;
   @override
   Widget buildBody() {
     return Scaffold(
@@ -240,7 +242,9 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
                     : "GET 1 MONTH FOR \$35.49",
                 height: 56,
                 width: 370,
-                onPressed: () {},
+                onPressed: () {
+                  push(widget: PaymentScreen(isSuccess: isSuccess,),);
+                },
               ):SizedBox(),
               SizedBox(
                 height: 40,

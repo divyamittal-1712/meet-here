@@ -11,5 +11,16 @@ enum PageIdentifier {
   userProfiles,
   editProfile,
   editContact,
-  subscription
+  subscription,
+  codeVerification,
+  contactUs,
+  faq,
+  legalAndInfo,
+  message,
+  notification,
+  payment,
+  peopleAtVenue,
+  prompt,
+  scanQr,
+  settings
 }
