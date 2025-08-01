@@ -56,7 +56,7 @@ class _BaseAppState extends State<BaseApp> {
     } else {
       // return SplashScreen();
       // return ProfileScreen();
-      return DashboardScreen();
+      return SplashScreen();
     }
   }
 }

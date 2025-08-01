@@ -6,5 +6,7 @@ class ApiEndPoints {
   // End point url
   static const String login = "login-register";
   static const String otpVerify = "verify-otp";
-
+  static const String faq="app/faq";
+  static const String deactivate="app/account-status";
+  static const String contactus="app/contact-admin";
 }

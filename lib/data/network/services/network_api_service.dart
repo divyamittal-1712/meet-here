@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,23 +9,22 @@ import 'package:http/http.dart' as http;
 
 import '../app_exception.dart';
 
-class NetworkApiService extends BaseApiService with AuthMixin{
-
+class NetworkApiService extends BaseApiService with AuthMixin {
   @override
-  Future getResponse(String endPoint, {Map<String, String>? queryString}) async {
+  Future getResponse(String endPoint,
+      {Map<String, String>? queryString}) async {
     dynamic responseJson;
     var token = await getAuthToken() ?? "";
-
-    print(" Token:: $token");
-    var url = Uri.https(ApiEndPoints.baseUrl,endPoint, queryString);
+    var url = Uri.https(
+        ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint");
     try {
       final response = await http.get(
-          url,
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "Authorization": "Bearer ${token ?? ""}"
-          }
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Authorization": "Bearer $token"
+        },
       );
       responseJson = returnResponse(response);
     } on SocketException {
@@ -42,7 +40,8 @@ class NetworkApiService extends BaseApiService with AuthMixin{
     ApiResponse responseJson;
     print("Request :: ${jsonEncode(params)} Token:: $token");
 
-    var url = Uri.https(ApiEndPoints.baseUrl,"${ApiEndPoints.appUrl}$endPoint");
+    var url = Uri.https(
+        ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint");
     print("url generate $url");
 
     try {
@@ -62,24 +61,39 @@ class NetworkApiService extends BaseApiService with AuthMixin{
     return responseJson;
   }
 
-  dynamic returnResponse(http.Response response) {
-    switch (response.statusCode) {
+  dynamic returnResponse(http.Response httpResponse) {
+    print("statusCode ${httpResponse.statusCode}");
+    switch (httpResponse.statusCode) {
       case 200:
-        dynamic responseJson = jsonDecode(response.body);
+        dynamic responseJson = jsonDecode(httpResponse.body);
         print("Response: $responseJson");
+        var response = ApiResponse.fromJson(responseJson);
+
+        if (response.code != 200) {
+          throw ApiException(response.message);
+        }
         return ApiResponse.fromJson(responseJson);
       case 400:
-        throw BadRequestException(response.body.toString());
+        dynamic responseJson = jsonDecode(httpResponse.body);
+
+        var response = ApiResponse.fromJson(responseJson);
+
+        if (response.code != 200) {
+          throw ApiException(response.message);
+        }
+        return ApiResponse.fromJson(responseJson);
+      case 400:
+        throw BadRequestException(httpResponse.body.toString());
       case 401:
       case 403:
-        throw UnauthorisedException(response.body.toString());
+        throw UnauthorisedException(httpResponse.body.toString());
       case 404:
-        throw UnauthorisedException(response.body.toString());
+        throw UnauthorisedException(httpResponse.body.toString());
       case 500:
       default:
         throw FetchDataException(
             'Error occured while communication with server' +
-                ' with status code : ${response.statusCode}');
+                ' with status code : ${httpResponse.statusCode}');
     }
   }
 }

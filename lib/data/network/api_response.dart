@@ -1,10 +1,10 @@
-
 import 'package:base_flutter/data/network/status.dart';
 
 class ApiResponse<T> {
 
   Status? status;
   T? data;
+  int? code;
   String? message;
 
   ApiResponse(this.status,this.data,this.message);
@@ -18,17 +18,19 @@ class ApiResponse<T> {
 
   @override
   String toString() {
-    return "Status : $status \n Message : $message \n Data : $data";
+    return "Status : $status \n Code : $code \n Message : $message \n Data : $data";
   }
 
   ApiResponse.fromJson(Map<String, dynamic> json) {
     print("JSON: $json");
+    code = json['code'];
     message = json['message'];
     data = json['data'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['code'] = code;
     data['message'] = message;
     data['data'] = data;
     return data;

@@ -22,7 +22,6 @@ enum PageIdentifier {
   peopleAtVenue,
   prompt,
   scanQr,
-  settings
-  subscription,
+  settings,
   otpVerify,
 }
