@@ -1,7 +1,12 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:base_flutter/ui/notification/navigator/notification_navigator.dart';
 import 'package:base_flutter/ui/notification/notification_tile.dart';
+import 'package:base_flutter/ui/notification/vm/notification_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -12,9 +17,13 @@ class NotificationScreen extends StatefulWidget {
   State<NotificationScreen> createState() => _NotificationScreenState();
 }
 
-class _NotificationScreenState extends State<NotificationScreen> {
+class _NotificationScreenState extends BaseState<NotificationScreen, NotificationViewModel> implements NotificationNavigator {
   @override
-  Widget build(BuildContext context) {
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
+  @override
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -138,5 +147,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ),
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.notification;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

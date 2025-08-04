@@ -9,4 +9,7 @@ class ApiEndPoints {
   static const String userProfile_POST = "app/user-basic-profile";
   static const String userProfile_GET = "app/user-basic-profile";
 
+  static const String faq="app/faq";
+  static const String deactivate="app/account-status";
+  static const String contactus="app/contact-admin";
 }

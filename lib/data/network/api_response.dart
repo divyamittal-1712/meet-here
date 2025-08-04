@@ -1,4 +1,3 @@
-
 import 'package:base_flutter/data/network/status.dart';
 
 class ApiResponse<T> {

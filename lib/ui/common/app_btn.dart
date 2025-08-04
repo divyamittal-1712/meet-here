@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -65,9 +67,10 @@ class AppButton extends StatelessWidget {
             if (iconPath != null) const SizedBox(width: 8),
             Text(
               text,
-              style: textStyle ?? AppTextStyles.text7_16.copyWith(
-                color:  textColor ,
-              ),
+              style: textStyle ??
+                  AppTextStyles.text7_16.copyWith(
+                    color: textColor,
+                  ),
             ),
           ],
         ),

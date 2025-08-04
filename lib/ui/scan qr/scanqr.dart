@@ -1,7 +1,12 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:base_flutter/ui/scan%20qr/navigator/scanqr_navigator.dart';
+import 'package:base_flutter/ui/scan%20qr/vm/scanqr_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -12,9 +17,13 @@ class ScanQr extends StatefulWidget {
   State<ScanQr> createState() => _ScanQrState();
 }
 
-class _ScanQrState extends State<ScanQr> {
+class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNavigator {
   @override
-  Widget build(BuildContext context) {
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
+  @override
+  Widget buildBody() {
     void showQrDialog(BuildContext context, {required bool isSuccess}) {
       showDialog(
         context: context,
@@ -345,5 +354,20 @@ class _ScanQrState extends State<ScanQr> {
         ),
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.scanQr;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

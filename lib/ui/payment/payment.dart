@@ -1,22 +1,31 @@
+import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:base_flutter/ui/payment/navigator/payment_navigator.dart';
+import 'package:base_flutter/ui/payment/vm/payment_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class PaymentScreen extends StatefulWidget {
-  const PaymentScreen({super.key});
+  final bool isSuccess;
+  const PaymentScreen({super.key, required this.isSuccess});
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
 }
 
-class _PaymentScreenState extends State<PaymentScreen> {
-  bool isSuccess = false;
+class _PaymentScreenState extends BaseState<PaymentScreen,PaymentViewModel> implements PaymentNavigator {
 
   @override
-  Widget build(BuildContext context) {
+  AppBarWidget? buildAppBar() {
+    return null;
+  }
+  @override
+  Widget buildBody() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -40,7 +49,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           Center(
             child: SizedBox(
               height: 168,
-              child: isSuccess
+              child: widget.isSuccess
                   ? Image.asset(
                       "assets/images/payment_successful.png",
                       fit: BoxFit.cover,
@@ -55,15 +64,15 @@ class _PaymentScreenState extends State<PaymentScreen> {
             height: 15,
           ),
           Text(
-            isSuccess ? "Payment Successful!" : "Something went wrong!",
+            widget.isSuccess ? "Payment Successful!" : "Something went wrong!",
             style: AppTextStyles.text7_26.copyWith(
-                color: isSuccess ? AppColors.greenColor : AppColors.redColor),
+                color: widget.isSuccess ? AppColors.greenColor : AppColors.redColor),
           ),
           SizedBox(
             height: 10,
           ),
           Text(
-            isSuccess
+            widget.isSuccess
                 ? "Your premium subscription has been activated\nsuccessfully. Welcome to MeetHere+!"
                 : "Your premium subscription has been not\ncompleted due to some issue.",
             style: AppTextStyles.text5_12.copyWith(
@@ -127,7 +136,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             .copyWith(color: AppColors.black),
                       ),
                       Text(
-                        isSuccess ? "\$35.49" : "Pending",
+                        widget.isSuccess ? "\$35.49" : "Pending",
                         style: AppTextStyles.text7_14,
                       )
                     ],
@@ -137,7 +146,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     color: AppColors.whiteE9,
                   ),
                   SizedBox(height: 5),
-                  isSuccess
+                  widget.isSuccess
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -163,7 +172,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             height: 170,
           ),
           AppButton(
-              text: isSuccess ? "CONTINUE CONNECTING" : "TRY AGAIN",
+              text: widget.isSuccess ? "CONTINUE CONNECTING" : "TRY AGAIN",
               height: 56,
               width: 370,
               onPressed: () {
@@ -172,5 +181,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
         ],
       ),
     );
+  }
+  @override
+  getNavigator() {
+    return this;
+  }
+
+  @override
+  PageIdentifier getPageIdentifier() => PageIdentifier.payment;
+
+  @override
+  void loadPageData({value}) {}
+
+  @override
+  Future<bool> provideOnWillPopScopeCallBack() {
+    throw UnimplementedError();
   }
 }

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
-import 'package:base_flutter/helpers/mixin/auth_mixin.dart';
 import 'package:base_flutter/ui/code_verification/navigator/code_verification_navigator.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -19,7 +18,6 @@ class CodeVerificationViewModel
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
-
 
   void startCountdown() {
     secondsRemaining = 30;
@@ -43,6 +41,7 @@ class CodeVerificationViewModel
   void resendCode() {
     startCountdown();
   }
+
   bool isOtpValid = false;
   void validateOtpLength(String value) {
     if (value.length == 4) {

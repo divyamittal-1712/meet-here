@@ -10,10 +10,10 @@ import 'package:http/http.dart' as http;
 
 import '../app_exception.dart';
 
-class NetworkApiService extends BaseApiService with AuthMixin{
-
+class NetworkApiService extends BaseApiService with AuthMixin {
   @override
-  Future getResponse(String endPoint, {Map<String, String>? queryString}) async {
+  Future getResponse(String endPoint,
+      {Map<String, String>? queryString}) async {
     dynamic responseJson;
     var token = await getAuthToken() ?? "";
 
@@ -42,7 +42,8 @@ class NetworkApiService extends BaseApiService with AuthMixin{
     ApiResponse responseJson;
     print("Request :: ${jsonEncode(params)} Token:: $token");
 
-    var url = Uri.https(ApiEndPoints.baseUrl,"${ApiEndPoints.appUrl}$endPoint");
+    var url = Uri.https(
+        ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint");
     print("url generate $url");
 
     try {
@@ -59,7 +60,6 @@ class NetworkApiService extends BaseApiService with AuthMixin{
     } on ApiException {
       rethrow;
     }
-    print("resopnse $responseJson");
     return responseJson;
   }
 

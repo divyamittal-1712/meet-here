@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'colors.dart';
-import 'dimens.dart';
 
 class AppTextStyles {
   static TextStyle text7_24 = TextStyle(
@@ -9,7 +8,8 @@ class AppTextStyles {
     fontWeight: FontWeight.w700,
     fontFamily: "Sf_Pro_Text_Bold",
     color: AppColors.white,
-  );static TextStyle text7_26 = TextStyle(
+  );
+  static TextStyle text7_26 = TextStyle(
     fontSize: 26,
     fontWeight: FontWeight.w700,
     fontFamily: "Sf_Pro_Text_Bold",
@@ -56,7 +56,8 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: "Sf_Pro_Text_Medium",
     color: AppColors.white,
-  );static TextStyle text7_18B = TextStyle(
+  );
+  static TextStyle text7_18B = TextStyle(
     fontSize: 18,
     fontWeight: FontWeight.w500,
     fontFamily: "Sf_Pro_Text_Bold",
@@ -73,7 +74,8 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     fontFamily: "Sf_Pro_Text_Medium",
     color: AppColors.grayAF,
-  );static TextStyle text5_16 = TextStyle(
+  );
+  static TextStyle text5_16 = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w500,
     fontFamily: "Sf_Pro_Text_Medium",
@@ -140,12 +142,11 @@ class AppTextStyles {
     color: AppColors.primaryColor,
   );
   static TextStyle text4_14U = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.w400,
-    fontFamily: "Sf_Pro_Text_Regular",
-    color: AppColors.primaryColor,
-    decoration: TextDecoration.underline
-  );
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      fontFamily: "Sf_Pro_Text_Regular",
+      color: AppColors.primaryColor,
+      decoration: TextDecoration.underline);
   static TextStyle text4_12 = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w400,
@@ -218,13 +219,13 @@ class AppTextStyles {
     fontFamily: "Satisfy_Regular",
     color: AppColors.black,
   );
-  static TextStyle text5_16Satoshi=TextStyle(
+  static TextStyle text5_16Satoshi = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w500,
     fontFamily: "Satoshi_Medium",
     color: AppColors.black,
   );
-  static TextStyle text7_12SatoshiBold=TextStyle(
+  static TextStyle text7_12SatoshiBold = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w700,
     fontFamily: "Satoshi_Bold",

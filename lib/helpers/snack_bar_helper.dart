@@ -1,5 +1,4 @@
 import 'package:base_flutter/constants/colors.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
 
 class SnackBarHelper {
@@ -60,7 +59,8 @@ class SnackBarHelper {
               borderRadius: BorderRadius.all(Radius.circular(10.0)),
               color: AppColors.errorBackgroundColor,
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
                 child: Row(
                   children: [
                     // Red vertical line (accent)
@@ -108,9 +108,7 @@ class SnackBarHelper {
                   ],
                 ),
               ),
-            )
-        )
-    );
+            )));
     overlay.insert(overlayEntry);
 
     // Auto dismiss after 3 seconds
@@ -119,7 +117,8 @@ class SnackBarHelper {
     });
   }
 
-  static void showNewSuccessMessageDialog(BuildContext context, String message) {
+  static void showNewSuccessMessageDialog(
+      BuildContext context, String message) {
     final overlay = Overlay.of(context);
     final overlayEntry = OverlayEntry(
         builder: (context) => Positioned(
@@ -130,7 +129,8 @@ class SnackBarHelper {
               borderRadius: BorderRadius.all(Radius.circular(10.0)),
               color: AppColors.successBackgroundColor,
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
                 child: Row(
                   children: [
                     // Red vertical line (accent)
@@ -178,9 +178,7 @@ class SnackBarHelper {
                   ],
                 ),
               ),
-            )
-        )
-    );
+            )));
     overlay.insert(overlayEntry);
 
     // Auto dismiss after 3 seconds
@@ -188,6 +186,4 @@ class SnackBarHelper {
       overlayEntry.remove();
     });
   }
-
 }
-

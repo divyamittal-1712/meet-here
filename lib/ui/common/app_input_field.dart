@@ -9,10 +9,11 @@ class AppInputField extends StatelessWidget {
   final TextInputType keyboardType;
   final bool isRequired;
   final int? maxLines;
-  final Widget? suffix; // Can be Icon, SvgPicture, etc.
+  final Widget? suffix;
   final String? prefixText;
   final TextStyle? textStyle;
   final String? suffixText;
+  final String? Function(String?)? validator; // ✅ added validator
 
   const AppInputField({
     super.key,
@@ -26,6 +27,7 @@ class AppInputField extends StatelessWidget {
     this.prefixText,
     this.textStyle,
     this.suffixText,
+    this.validator, // ✅ added
   });
 
   @override
@@ -38,10 +40,11 @@ class AppInputField extends StatelessWidget {
           style: textStyle ?? AppTextStyles.text5_14,
         ),
         const SizedBox(height: 4),
-        TextField(
+        TextFormField(
           controller: controller,
           keyboardType: keyboardType,
-          maxLines: maxLines,
+          maxLines: maxLines ?? 1,
+          validator: validator, // ✅ used here
           decoration: InputDecoration(
             suffixIcon: (suffix != null || suffixText != null)
                 ? Padding(
@@ -55,7 +58,8 @@ class AppInputField extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 4),
                       child: Text(
                         suffixText!,
-                        style: AppTextStyles.text5_16.copyWith(color: AppColors.primaryColor)
+                        style: AppTextStyles.text5_16.copyWith(
+                            color: AppColors.primaryColor),
                       ),
                     ),
                 ],
@@ -67,7 +71,7 @@ class AppInputField extends StatelessWidget {
               padding: const EdgeInsets.only(left: 12, right: 8),
               child: Text(
                 prefixText!,
-                style:  TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
                   color: Color(0xFF6B7280),
@@ -75,13 +79,15 @@ class AppInputField extends StatelessWidget {
               ),
             )
                 : null,
-            prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+            prefixIconConstraints:
+            const BoxConstraints(minWidth: 0, minHeight: 0),
             hintText: hint,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20),
-              borderSide:  BorderSide(color: AppColors.whiteE9),
+              borderSide: BorderSide(color: AppColors.whiteE9),
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+            contentPadding:
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           ),
         ),
         const SizedBox(height: 16),
@@ -89,3 +95,4 @@ class AppInputField extends StatelessWidget {
     );
   }
 }
+
