@@ -2,13 +2,16 @@ import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/helpers/snack_bar_helper.dart';
 import 'package:base_flutter/ui/Legal%20and%20Info/legal_and_info.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/button.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:base_flutter/ui/common/utils.dart';
 import 'package:base_flutter/ui/complete_profile/complete_profile.dart';
 import 'package:base_flutter/ui/contact/edit_contact_screen.dart';
+import 'package:base_flutter/ui/login/login_screen.dart';
 import 'package:base_flutter/ui/profile/vm/profile_view_model.dart';
 import 'package:base_flutter/ui/profile/widgets/profile_bottom_sheet.dart';
 import 'package:base_flutter/ui/profile/widgets/profile_into_list_widget.dart';
@@ -16,6 +19,7 @@ import 'package:base_flutter/ui/settings/settings.dart';
 import 'package:base_flutter/ui/subscription/subscription.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import 'edit_profile_screen.dart';
@@ -35,10 +39,13 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
     return AppBarWidget(
       scaffoldKey,
       title: "PROFILE",
+      onTap: (){
+        viewModel.callLogoutApi();
+      },
     );
   }
 
-  void showContactBottomSheet(BuildContext context) {
+  void showContactBottomSheet(BuildContext context, String phoneNumber) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -136,7 +143,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                         ),
                       ),
                       TextSpan(
-                          text: '4072 379 323',
+                          text: phoneNumber,
                           style: AppTextStyles.text7_14
                               .copyWith(color: AppColors.black33)),
                     ],
@@ -161,7 +168,41 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
       },
     );
   }
+  Future<void> showImageSourcePicker(BuildContext context, ProfileViewModel viewModel) async {
+    final ImageSource? source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) => SizedBox(
+        height: 200,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text("Select Image",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text("Take Photo"),
+              onTap: () => Navigator.pop(context, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text("Choose from Gallery"),
+              onTap: () => Navigator.pop(context, ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
 
+    if (source != null) {
+      // await viewModel.pickAndUploadProfileImage(source);
+    }
+  }
   @override
   Widget buildBody() {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -170,7 +211,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
     final editIconSize = screenWidth * 0.1;
     return Consumer<ProfileViewModel>(builder: (context, viewModel, _) {
       return LayoutBuilder(
-        builder: (context, constraints) => Container(
+        builder: (context, constraints) => SizedBox(
           width: constraints.maxWidth,
           height: constraints.maxHeight,
           child: SingleChildScrollView(
@@ -192,20 +233,47 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                               shape: BoxShape.circle,
                             ),
                             child: Center(
-                              child:
-                                  Image.asset("assets/images/user_image.png"),
+                              child: viewModel.profileImage.isNotEmpty
+                                  ? ClipOval(
+                                child: Image.network(
+                                  viewModel.profileImage,
+                                  width: 80,
+                                  height: 80,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Image.asset(
+                                      "assets/images/user_image.png",
+                                      width: outerCircleSize,
+                                      height: outerCircleSize,
+                                      fit: BoxFit.cover,
+                                    );
+                                  },
+                                ),
+                              )
+                                  : Image.asset(
+                                "assets/images/user_image.png",
+                                width: outerCircleSize,
+                                height: outerCircleSize,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
-                          Container(
-                            height: editIconSize,
-                            width: editIconSize,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: AppColors.white,
+
+                          GestureDetector(
+                            onTap: (){
+                              showImageSourcePicker(context,viewModel);
+                            },
+                            child: Container(
+                              height: editIconSize,
+                              width: editIconSize,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.white,
+                              ),
+                              child: Center(
+                                  child: SvgPicture.asset(
+                                      "assets/svgIcon/pencil.svg")),
                             ),
-                            child: Center(
-                                child: SvgPicture.asset(
-                                    "assets/svgIcon/pencil.svg")),
                           )
                         ],
                       ),
@@ -229,7 +297,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                                 width: MediaQuery.of(context).size.width / 60,
                               ),
                               Text(
-                                "4072 379 323",
+                                viewModel.phoneNumber,
                                 style: AppTextStyles.text7_14,
                               ),
                             ],
@@ -299,7 +367,8 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                   subTitle: "Manage your contact detail",
                   image: SvgPicture.asset("assets/svgIcon/phone.svg"),
                   onTap: () {
-                    showContactBottomSheet(context);
+                    final viewModel = Provider.of<ProfileViewModel>(context, listen: false);
+                    showContactBottomSheet(context, viewModel.phoneNumber);
                   },
                 ),
                 ProfileIntoListWidget(
@@ -352,5 +421,23 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
     var list = <Widget>[];
 
     return list;
+  }
+
+  @override
+  void onLogoutSuccess(String message) {
+    SnackBarHelper.showNewSuccessMessageDialog(context, message);
+  }
+  @override
+  void onError(String message) {
+    SnackBarHelper.showNewErrorMessageDialog(context, message);
+  }
+  @override
+  void navigateToLogin() {
+    pushReplace(widget: LoginScreen());
+  }
+
+  @override
+  void onImageUpdate(String message) {
+    SnackBarHelper.showNewSuccessMessageDialog(context, message);
   }
 }

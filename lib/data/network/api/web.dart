@@ -20,5 +20,6 @@ abstract class WebApi {
   Future<String> contactUs(ContactUsRequest request);
   Future<String> addUserProfile(UserProfileRequest request);
   Future<UserProfileResponse> getUserProfile();
+  Future<String> logout();
 
 }

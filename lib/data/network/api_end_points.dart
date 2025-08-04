@@ -5,6 +5,7 @@ class ApiEndPoints {
 
   // End point url
   static const String login = "login-register";
+  static const String logout="app/logout";
   static const String otpVerify = "verify-otp";
   static const String userProfile_POST = "app/user-basic-profile";
   static const String userProfile_GET = "app/user-basic-profile";
@@ -14,4 +15,5 @@ class ApiEndPoints {
   static const String contactus="app/contact-admin";
   static const String prompt="app/prompts-categories";
   static const String notification="app/toggle-notification";
+  static const String editUserImage="app/profile/update-profile-image";
 }

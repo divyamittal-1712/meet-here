@@ -1,4 +1,4 @@
-import 'dart:convert';
+import 'dart:io';
 
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
@@ -15,7 +15,8 @@ import 'package:base_flutter/data/network/api_end_points.dart';
 import 'package:base_flutter/data/network/services/base_api_service.dart';
 import 'package:base_flutter/data/network/services/network_api_service.dart';
 import 'package:flutter/material.dart';
-
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import '../api_response.dart';
 
 class WebApiImpl implements WebApi {
@@ -157,6 +158,17 @@ class WebApiImpl implements WebApi {
       dynamic response =
       await _apiService.getResponse(ApiEndPoints.userProfile_GET);
       final jsonData = UserProfileResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<String> logout() async {
+    try {
+      dynamic response =
+      await _apiService.sendRequest(ApiEndPoints.logout,{});
+      final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
       rethrow;

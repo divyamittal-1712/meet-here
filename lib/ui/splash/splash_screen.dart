@@ -16,6 +16,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  final _authHelper = AuthHelper();
   @override
   void initState() {
     if (Platform.isAndroid) {
@@ -47,12 +48,17 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> checkNavigation(BuildContext context) async {
     final onboarding = await AuthMixin.getOnboarding();
     final completeProfile = await AuthMixin.getCompeteProfile();
+    final token = await _authHelper.getAuthToken();
 
-    print("getData $onboarding");
+    print("Onboarding: $onboarding, CompleteProfile: $completeProfile, Token: $token");
 
     if (onboarding == true) {
-      if (completeProfile == true) {
-        pushReplacementPage(context: context, page: DashboardScreen());
+      if (token != null && token.isNotEmpty) {
+        if (completeProfile == true) {
+          pushReplacementPage(context: context, page: DashboardScreen());
+        } else {
+          pushReplacementPage(context: context, page: LoginScreen());
+        }
       } else {
         pushReplacementPage(context: context, page: LoginScreen());
       }
@@ -61,3 +67,4 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }
 }
+class AuthHelper with AuthMixin {}
