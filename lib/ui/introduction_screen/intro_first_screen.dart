@@ -1,4 +1,5 @@
 import 'package:base_flutter/constants/app_text_style.dart';
+import 'package:base_flutter/helpers/mixin/auth_mixin.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/complete_profile/complete_profile.dart';
 import 'package:base_flutter/ui/login/login_screen.dart';
@@ -13,7 +14,7 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin{
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
@@ -35,21 +36,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     },
   ];
 
-  void _nextPage() {
+  void _nextPage() async {
     if (_currentPage < onboardingData.length - 1) {
       _pageController.nextPage(
           duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
       // Navigate to home or login
-      pushPage(
+      await saveOnboarding(true);
+      pushReplacementPage(
         context: context,
         page: LoginScreen(),
       );
     }
   }
 
-  void _skip() {
+  void _skip() async{
     // Navigate to home or login
+    await saveOnboarding(true);
     pushReplacementPage(context: context, page: LoginScreen());
   }
 

@@ -18,7 +18,7 @@ class NetworkApiService extends BaseApiService with AuthMixin{
     var token = await getAuthToken() ?? "";
 
     print(" Token:: $token");
-    var url = Uri.https(ApiEndPoints.baseUrl,endPoint, queryString);
+    var url = Uri.https(ApiEndPoints.baseUrl,"${ApiEndPoints.appUrl}$endPoint", queryString);
     try {
       final response = await http.get(
           url,
@@ -59,27 +59,46 @@ class NetworkApiService extends BaseApiService with AuthMixin{
     } on ApiException {
       rethrow;
     }
+    print("resopnse $responseJson");
     return responseJson;
   }
 
-  dynamic returnResponse(http.Response response) {
-    switch (response.statusCode) {
+  dynamic returnResponse(http.Response httpResponse) {
+    print("statusCode ${httpResponse.statusCode}");
+    dynamic responseJson = jsonDecode(httpResponse.body);
+    var response = ApiResponse.fromJson(responseJson);
+    switch (httpResponse.statusCode) {
       case 200:
-        dynamic responseJson = jsonDecode(response.body);
+        dynamic responseJson = jsonDecode(httpResponse.body);
         print("Response: $responseJson");
+        var response = ApiResponse.fromJson(responseJson);
+
+        if (response.code != 200) {
+          throw ApiException(response.message);
+        }
         return ApiResponse.fromJson(responseJson);
       case 400:
-        throw BadRequestException(response.body.toString());
+        dynamic responseJson = jsonDecode(httpResponse.body);
+
+        var response = ApiResponse.fromJson(responseJson);
+
+        if (response.code != 200) {
+          throw ApiException(response.message);
+        }
+        return ApiResponse.fromJson(responseJson);
       case 401:
+        throw UnauthorisedException(httpResponse.statusCode.toString());
+      case 422:
+        throw ApiException(response.message);
       case 403:
-        throw UnauthorisedException(response.body.toString());
+        throw UnauthorisedException(httpResponse.body.toString());
       case 404:
-        throw UnauthorisedException(response.body.toString());
+        throw UnauthorisedException(httpResponse.body.toString());
       case 500:
       default:
         throw FetchDataException(
             'Error occured while communication with server' +
-                ' with status code : ${response.statusCode}');
+                ' with status code : ${httpResponse.statusCode}');
     }
   }
 }

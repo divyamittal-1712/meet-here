@@ -1,14 +1,19 @@
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
 
 class ProfileBottomSheet extends StatelessWidget {
   final VoidCallback onTap;
-  const ProfileBottomSheet({super.key, required this.onTap});
+  final UserProfileResponse? response;
+  const ProfileBottomSheet({super.key, required this.onTap,required this.response});
 
   @override
   Widget build(BuildContext context) {
+    print("profileDaat $response");
+    if (response == null) return SizedBox.shrink();
+
     final screenHeight = MediaQuery.of(context).size.height;
     return SizedBox(
       height: screenHeight * 0.9,
@@ -64,14 +69,13 @@ class ProfileBottomSheet extends StatelessWidget {
               const SizedBox(height: 20),
 
               // Profile fields
-              _buildField("First Name*", "Michelle"),
-              _buildField("Last Name*", "Marsh"),
-              _buildField("Age*", "26"),
-              _buildField("Gender*", "Male"),
-              _buildField("Here For*", "Dating"),
-              _buildField("Short Bio",
-                  "Labore quaerat molestiae suscipit numquam enim quas quia maiores alias."),
-              _buildField("KYC Verify", "Passport_michelle.pdf", isLink: true),
+              _buildField("First Name*", response?.firstName ?? ''),
+              _buildField("Last Name*", response?.lastName ?? ''),
+              _buildField("Age*", response?.age.toString() ?? ''),
+              _buildField("Gender*", response?.gender ?? ""),
+              _buildField("Here For*", response?.promtName ?? ""),
+              _buildField("Short Bio", response?.shortBio ?? ""),
+              _buildField("KYC Verify", response?.kycFile ?? "", isLink: true),
 
               SizedBox(
                 height: MediaQuery.of(context).size.height * 0.07, // roughly 70 on 800px screen

@@ -29,6 +29,12 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   AppBarWidget? buildAppBar() {
     return null;
   }
+  @override
+  void initState() {
+    super.initState();
+    viewModel.checkPermissionAndFetchLocation();
+  }
+
   late GoogleMapController mapController;
   @override
   Widget buildBody() {
@@ -144,7 +150,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
           ),
 
           viewModel.permissionGranted
-              ? _buildMap(viewModel.currentLocation ?? LatLng(37.7749, -122.4194))
+              ? _buildMap(viewModel.currentLocation ?? LatLng(0,0))
               : _buildPermissionPrompt(context),
           // Enable location section
           // _buildMap(/*viewModel.currentLocation!*/)
@@ -193,7 +199,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
               ? const Center(child: CircularProgressIndicator())
               : GoogleMap(
         initialCameraPosition: CameraPosition(
-          target: LatLng(37.7749, -122.4194), // Sample
+          target: viewModel.currentLocation ?? const LatLng(0, 0),
           zoom: 14,
         ),
         // markers: {...}, // Your custom markers
