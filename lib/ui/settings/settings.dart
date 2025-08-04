@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
@@ -28,6 +31,11 @@ class _SettingsState extends BaseState<Settings,SettingsViewModel> implements Se
   }
   bool isNotificationSwitched=false;
   bool isLocationSwitched=false;
+  @override
+  void initState() {
+    viewModel.getNotificationStatus();
+    super.initState();
+  }
   void showDeleteAccountDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -210,18 +218,30 @@ class _SettingsState extends BaseState<Settings,SettingsViewModel> implements Se
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 30,),
-            CustomTile(leading: SvgPicture.asset("assets/svgIcon/bell.svg"), title: "Notification", trailing: Switch(
-              value: isNotificationSwitched,
-              onChanged: (value) {
-                setState(() {
-                  isNotificationSwitched = value;
-                });
+        CustomTile(
+          leading: SvgPicture.asset("assets/svgIcon/bell.svg"),
+          title: "Notification",
+          trailing: Consumer<SettingsViewModel>(
+            builder: (_, vm, __) => Switch(
+              value: vm.isNotificationEnabled,
+              onChanged: (value) async {
+                print("Switch toggled: $value");
+
+                await vm.callNotificationToggleApi();
+
+                final response = vm.notificationToggleResponse;
+                if (response.status == Status.ERROR) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Error: ${response.message}")),
+                  );
+                }
               },
-              activeColor: Colors.white, // Thumb color when ON
-              activeTrackColor: AppColors.primaryColor, // Track color when ON
-              inactiveThumbColor: Colors.white, // Thumb color when OFF
-              inactiveTrackColor: Colors.grey, // Track color when OFF
+              activeColor: Colors.white,
+              activeTrackColor: AppColors.primaryColor,
+              inactiveThumbColor: Colors.white,
+              inactiveTrackColor: Colors.grey,
             ),
+          ),
 
             ),
             SizedBox(height: 20,),

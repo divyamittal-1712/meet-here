@@ -4,8 +4,10 @@ import 'package:base_flutter/data/models/account_status/account_status_request.d
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
 import 'package:base_flutter/data/models/login/login_request.dart';
+import 'package:base_flutter/data/models/notification/notification_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
+import 'package:base_flutter/data/models/prompt/propmt_response.dart';
 import 'package:base_flutter/data/network/api/web.dart';
 import 'package:base_flutter/data/network/api_end_points.dart';
 import 'package:base_flutter/data/network/services/base_api_service.dart';
@@ -85,6 +87,49 @@ class WebApiImpl implements WebApi {
     try {
       dynamic response =
       await _apiService.sendRequest(ApiEndPoints.contactus, request);
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<PromptResponse> getPrompts() async {
+    try {
+      // Raw response from API
+      final rawResponse = await _apiService.getResponse(ApiEndPoints.prompt);
+
+      print("Raw API Response: $rawResponse");
+
+      if (rawResponse is Map<String, dynamic>) {
+        // Parse response directly
+        final parsedResponse = PromptResponse.fromJson(rawResponse);
+        print("Parsed PromptResponse: ${parsedResponse.toJson()}");
+        return parsedResponse;
+      } else if (rawResponse is ApiResponse) {
+        final map = rawResponse.data;
+
+        if (map is Map<String, dynamic>) {
+          final parsedResponse = PromptResponse.fromJson(map);
+          print("Parsed PromptResponse from ApiResponse: ${parsedResponse.toJson()}");
+          return parsedResponse;
+        } else {
+          throw Exception("ApiResponse data is not a Map<String, dynamic>");
+        }
+      } else {
+        throw Exception("Unexpected response format: ${rawResponse.runtimeType}");
+      }
+    } catch (e) {
+      print("Error while fetching prompts: $e");
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> notificationRequest(NotificationRequest request) async {
+    try {
+      dynamic response =
+      await _apiService.sendRequest(ApiEndPoints.notification, request);
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {

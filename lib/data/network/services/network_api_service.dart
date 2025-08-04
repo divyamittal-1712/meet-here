@@ -17,6 +17,8 @@ class NetworkApiService extends BaseApiService with AuthMixin {
     var token = await getAuthToken() ?? "";
     var url = Uri.https(
         ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint");
+    print("🔍 Final URL: $url");
+    print("Token is: $token");
     try {
       final response = await http.get(
         url,

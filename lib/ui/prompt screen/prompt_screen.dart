@@ -1,6 +1,7 @@
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
@@ -18,20 +19,19 @@ class PromptScreen extends StatefulWidget {
   State<PromptScreen> createState() => _PromptScreenState();
 }
 
-class _PromptScreenState extends BaseState<PromptScreen,PromptScreenViewModel> implements PromptScreenNavigator {
-  @override
-  AppBarWidget? buildAppBar() {
-    return null;
-  }
-  List<String> suggestions = [
-    "Meet me at dance floor!",
-    "Buy me a drink!",
-    "Let's Dance",
-    "Want to have a dinner?",
-    "Feeling Bored, let’s go out!",
-  ];
-
+class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
+    implements PromptScreenNavigator {
   int? selectedIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel.setNavigator(this);
+    viewModel.callGetPrompts();
+  }
+
+  @override
+  AppBarWidget? buildAppBar() => null;
 
   @override
   Widget buildBody() {
@@ -45,13 +45,10 @@ class _PromptScreenState extends BaseState<PromptScreen,PromptScreenViewModel> i
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
+            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg"),
           ),
         ),
-        title: Text(
-          "SEND A PROMPT",
-          style: AppTextStyles.text5_20,
-        ),
+        title: Text("SEND A PROMPT", style: AppTextStyles.text5_20),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -59,12 +56,12 @@ class _PromptScreenState extends BaseState<PromptScreen,PromptScreenViewModel> i
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 20),
+
+            /// User info preview
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 Stack(
-
                   children: [
                     ClipOval(
                       child: Image.asset(
@@ -83,82 +80,107 @@ class _PromptScreenState extends BaseState<PromptScreen,PromptScreenViewModel> i
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: AppColors.greenColor,
-                          border: Border.all(color: AppColors.white)
+                          border: Border.all(color: AppColors.white),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  // ✅ Added to avoid overflow
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text("Sophie, 24", style: AppTextStyles.text7_18B),
                       Text(
-                        "Sophie, 24",
-                        style: AppTextStyles.text7_18B,
-                      ),
-                      Text(
-
-                            "Ut vero cum explicabo cumque earum\nrerum. Rerum eum dignissimos et. Dolorem quas et animi quo accusantium dolores. Incidunt doloremque eos occaecati ipsam modi. Et dolorum asperiores.",
-
+                        "Ut vero cum explicabo cumque earum\nrerum. Rerum eum dignissimos...",
                         overflow: TextOverflow.ellipsis,
                         maxLines: 2,
-                        style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
+                        style: AppTextStyles.text4_14.copyWith(
+                          color: AppColors.gray80,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ],
             ),
-            SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
+
+            /// Section title
             Text(
               "Select Prompt",
               style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
             ),
-            SizedBox(
-              height: 20,
+            const SizedBox(height: 20),
+
+            /// Prompt chip builder
+            Builder(
+              builder: (context) {
+                final status = viewModel.promptResponse.status;
+
+                switch (status) {
+                  case Status.LOADING:
+                    return const Center(child: CircularProgressIndicator());
+                  case Status.ERROR:
+                    return Text(
+                      "Failed to load prompts.",
+                      style: AppTextStyles.text4_14.copyWith(color: Colors.red),
+                    );
+                  case Status.COMPLETED:
+                    if (viewModel.promptData.isEmpty) {
+                      return const Text("No prompts available.");
+                    }
+
+                    return Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: List.generate(viewModel.promptData.length, (index) {
+                        final prompt = viewModel.promptData[index];
+                        return SuggestionChip(
+                          text: prompt.categoryName ?? "",
+                          isSelected: selectedIndex == index,
+                          onTap: () {
+                            setState(() {
+                              selectedIndex = index;
+                            });
+                          },
+                        );
+                      }),
+                    );
+
+                  default:
+                    return const SizedBox(); // Initial state
+                }
+              },
             ),
-            Wrap(
-              children: List.generate(suggestions.length, (index) {
-                return SuggestionChip(
-                  text: suggestions[index],
-                  isSelected: selectedIndex == index,
-                  onTap: () {
-                    setState(() {
-                      setState(() {
-                        selectedIndex = index;
-                      });
-                    });
-                  },
-                );
-              }),
-            ),
-            Spacer(),
+
+            const Spacer(),
+
+            /// Send prompt button
             if (selectedIndex != null)
               Center(
                 child: AppButton(
                   text: "SEND A PROMPT MESSAGE",
                   onPressed: () {
-                    // handle send
+                    final selectedPrompt = viewModel.promptData[selectedIndex!];
+                    print("Sending prompt: ${selectedPrompt.categoryName}");
+                    // TODO: Implement actual sending logic
                   },
                   height: 56,
                   width: 370,
                 ),
               ),
+
             const SizedBox(height: 40),
           ],
         ),
       ),
     );
   }
+
   @override
-  getNavigator() {
-    return this;
-  }
+  getNavigator() => this;
 
   @override
   PageIdentifier getPageIdentifier() => PageIdentifier.prompt;
@@ -167,7 +189,5 @@ class _PromptScreenState extends BaseState<PromptScreen,PromptScreenViewModel> i
   void loadPageData({value}) {}
 
   @override
-  Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
-  }
+  Future<bool> provideOnWillPopScopeCallBack() async => true;
 }

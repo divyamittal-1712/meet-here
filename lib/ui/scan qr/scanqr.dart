@@ -5,6 +5,7 @@ import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
+import 'package:base_flutter/ui/prompt%20screen/prompt_screen.dart';
 import 'package:base_flutter/ui/scan%20qr/navigator/scanqr_navigator.dart';
 import 'package:base_flutter/ui/scan%20qr/vm/scanqr_view_model.dart';
 import 'package:flutter/material.dart';
@@ -294,24 +295,27 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                           const SizedBox(width: 12),
 
                           // Accept Button
-                          Container(
-                            height: 52,
-                            width: 130,
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            decoration: BoxDecoration(
-                              color: AppColors.greenColor,
-                              borderRadius: BorderRadius.circular(43),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children:  [
-                                SvgPicture.asset("assets/svgIcon/like.svg"),
-                                SizedBox(width: 5),
-                                Text(
-                                  "ACCEPT",
-                                  style: AppTextStyles.text7_14.copyWith(color: AppColors.white),
-                                ),
-                              ],
+                          GestureDetector(
+                            onTap: ()=>push(widget: PromptScreen()),
+                            child: Container(
+                              height: 52,
+                              width: 130,
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              decoration: BoxDecoration(
+                                color: AppColors.greenColor,
+                                borderRadius: BorderRadius.circular(43),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children:  [
+                                  SvgPicture.asset("assets/svgIcon/like.svg"),
+                                  SizedBox(width: 5),
+                                  Text(
+                                    "ACCEPT",
+                                    style: AppTextStyles.text7_14.copyWith(color: AppColors.white),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -349,7 +353,7 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
       body: Center(
         child: AppButton(
           text: "Show Dialog",
-          onPressed: () => showQrDialog(context,isSuccess: false
+          onPressed: () => showConnectionRequestDialog(context,
           ),
         ),
       ),

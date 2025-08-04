@@ -9,4 +9,6 @@ class ApiEndPoints {
   static const String faq="app/faq";
   static const String deactivate="app/account-status";
   static const String contactus="app/contact-admin";
+  static const String prompt="app/prompts-categories";
+  static const String notification="app/toggle-notification";
 }
