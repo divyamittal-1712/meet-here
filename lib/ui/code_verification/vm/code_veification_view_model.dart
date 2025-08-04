@@ -70,6 +70,7 @@ class CodeVerificationViewModel
 
   onOTPSuccess(OTPVerifyResponse response) async {
     saveAuthToken(response.token?.accessToken ?? "");
+    saveCompleteProfile(response.profileCompleted ?? false);
     print("isCom ${response.profileCompleted}");
     print("isCom ${response}");
     getNavigator().navigateToPage(response.profileCompleted ?? false);

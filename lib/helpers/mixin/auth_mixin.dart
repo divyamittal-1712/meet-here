@@ -8,6 +8,8 @@ mixin AuthMixin {
   static const String USER = "user";
   static const String TOKEN = "access_token";
   static const String AWS_DATA = "aws_data";
+  static const String COMPLETE_PROFILE = "complete_profile";
+  static const String ONBOARDING = "onboarding";
 
 
   Future<void> saveAuthToken(String authToken) async {
@@ -41,5 +43,25 @@ mixin AuthMixin {
     jsonDecode(jsonString) as Map<String, dynamic>;
 
     return Aws.fromJson(json);
+  }
+
+  Future<void> saveCompleteProfile(bool isComplete) async {
+    var prefs = await SharedPreferences.getInstance();
+    prefs.setBool(COMPLETE_PROFILE, isComplete);
+  }
+
+  static Future<bool?> getCompeteProfile() async {
+    var prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(COMPLETE_PROFILE);
+  }
+
+  Future<void> saveOnboarding(bool isBoarding) async {
+    var prefs = await SharedPreferences.getInstance();
+    prefs.setBool(ONBOARDING, isBoarding);
+  }
+
+  static Future<bool?> getOnboarding() async {
+    var prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(ONBOARDING);
   }
 }

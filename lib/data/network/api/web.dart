@@ -5,7 +5,9 @@ import 'package:base_flutter/data/models/login/login_request.dart';
 import 'package:base_flutter/data/models/notification/notification_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
-import 'package:base_flutter/data/models/prompt/propmt_response.dart';
+import 'package:base_flutter/data/models/prompt/prompt_response.dart';
+import 'package:base_flutter/data/models/userProfile/user_profile_request.dart';
+import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 
 abstract class WebApi {
   //Login
@@ -16,4 +18,7 @@ abstract class WebApi {
   Future<String> deactivateAccount(AccountStatusRequest request);
   Future<String> notificationRequest(NotificationRequest request);
   Future<String> contactUs(ContactUsRequest request);
+  Future<String> addUserProfile(UserProfileRequest request);
+  Future<UserProfileResponse> getUserProfile();
+
 }

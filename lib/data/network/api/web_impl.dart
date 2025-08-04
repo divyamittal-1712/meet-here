@@ -7,7 +7,9 @@ import 'package:base_flutter/data/models/login/login_request.dart';
 import 'package:base_flutter/data/models/notification/notification_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
-import 'package:base_flutter/data/models/prompt/propmt_response.dart';
+import 'package:base_flutter/data/models/prompt/prompt_response.dart';
+import 'package:base_flutter/data/models/userProfile/user_profile_request.dart';
+import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 import 'package:base_flutter/data/network/api/web.dart';
 import 'package:base_flutter/data/network/api_end_points.dart';
 import 'package:base_flutter/data/network/services/base_api_service.dart';
@@ -131,6 +133,30 @@ class WebApiImpl implements WebApi {
       dynamic response =
       await _apiService.sendRequest(ApiEndPoints.notification, request);
       final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> addUserProfile(UserProfileRequest request) async {
+    try {
+      dynamic response =
+          await _apiService.sendRequest(ApiEndPoints.userProfile_POST, request);
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<UserProfileResponse> getUserProfile() async {
+    try {
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.userProfile_GET);
+      final jsonData = UserProfileResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;

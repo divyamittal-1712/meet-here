@@ -69,6 +69,7 @@ class AppColors {
   static Color errorMessageColor = hexToColor('#E60606');
   static Color successMessageColor = hexToColor('#008B06');
   static Color lightPink=hexToColor("#FFDDED");
+  static Color errorColor = hexToColor('#E60606');
 }
 
 Color hexToColor(String hex) {

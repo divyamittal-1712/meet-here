@@ -47,16 +47,17 @@ class _BaseAppState extends State<BaseApp> {
   //Returns the Starting Screen of Application based on the application journey
   //of the User.
   Widget _getLauncherScreen(List<bool>? data) {
-    if (data == null) return Container();
-
-    if (data[0]) {
-      return Container(
-        color: Colors.white,
-      );
-    } else {
-      // return SplashScreen();
-      // return ProfileScreen();
-      return SplashScreen();
-    }
+    // if (data == null) return Container();
+    //
+    // if (data[0]) {
+    //   return Container(
+    //     color: Colors.white,
+    //   );
+    // } else {
+    //   // return SplashScreen();
+    //   return ProfileScreen();
+    //   // return DashboardScreen();
+    // }
+    return SplashScreen();
   }
 }

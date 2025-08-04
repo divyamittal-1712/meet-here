@@ -15,18 +15,17 @@ class NetworkApiService extends BaseApiService with AuthMixin {
       {Map<String, String>? queryString}) async {
     dynamic responseJson;
     var token = await getAuthToken() ?? "";
-    var url = Uri.https(
-        ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint");
-    print("🔍 Final URL: $url");
-    print("Token is: $token");
+
+    print(" Token:: $token");
+    var url = Uri.https(ApiEndPoints.baseUrl,"${ApiEndPoints.appUrl}$endPoint", queryString);
     try {
       final response = await http.get(
-        url,
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-          "Authorization": "Bearer $token"
-        },
+          url,
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": "Bearer ${token ?? ""}"
+          }
       );
       responseJson = returnResponse(response);
     } on SocketException {
@@ -65,6 +64,8 @@ class NetworkApiService extends BaseApiService with AuthMixin {
 
   dynamic returnResponse(http.Response httpResponse) {
     print("statusCode ${httpResponse.statusCode}");
+    dynamic responseJson = jsonDecode(httpResponse.body);
+    var response = ApiResponse.fromJson(responseJson);
     switch (httpResponse.statusCode) {
       case 200:
         dynamic responseJson = jsonDecode(httpResponse.body);
@@ -84,9 +85,10 @@ class NetworkApiService extends BaseApiService with AuthMixin {
           throw ApiException(response.message);
         }
         return ApiResponse.fromJson(responseJson);
-      case 400:
-        throw BadRequestException(httpResponse.body.toString());
       case 401:
+        throw UnauthorisedException(httpResponse.statusCode.toString());
+      case 422:
+        throw ApiException(response.message);
       case 403:
         throw UnauthorisedException(httpResponse.body.toString());
       case 404:

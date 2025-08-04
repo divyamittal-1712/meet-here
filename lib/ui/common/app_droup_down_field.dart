@@ -1,5 +1,8 @@
+import 'package:base_flutter/ui/common/input_error.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:base_flutter/constants/colors.dart';
 
 class AppDropdownField extends StatelessWidget {
   final String label;
@@ -15,31 +18,66 @@ class AppDropdownField extends StatelessWidget {
     required this.hint,
     required this.items,
     required this.value,
-    required this.onChanged, this.iconPath,
+    required this.onChanged,
+    this.iconPath,
   });
+
+  DropdownStyleData dropdownStyleData() {
+    return DropdownStyleData(
+      maxHeight: 200,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.whiteE9),
+      ),
+      elevation: 2,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("$label*", style: const TextStyle(fontWeight: FontWeight.w500)),
+        Text(
+          "$label*",
+          style: const TextStyle(fontWeight: FontWeight.w500),
+        ),
         const SizedBox(height: 4),
-        DropdownButtonFormField<String>(
+        DropdownButtonFormField2<String>(
           value: value,
-          hint: Text(hint),
-          icon: iconPath != null
-              ? SvgPicture.asset(
-            iconPath!,
-            height: 6,
-            width: 6,
-          )
-              : const Icon(Icons.arrow_drop_down),
-          items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
+          isExpanded: true,
+          decoration: commonInputDecoration(
+            hintText: hint,
+            // contentPadding: EdgeInsets.symmetric(
+            //     vertical: 16, horizontal: 16),
+          ),
+          hint: Text(
+            hint,
+
+          ),
+          items: items
+              .map((item) => DropdownMenuItem<String>(
+            value: item,
+            child: Text(item, style: const TextStyle(fontSize: 14)),
+          ))
+              .toList(),
           onChanged: onChanged,
-          decoration: InputDecoration(
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          dropdownStyleData: dropdownStyleData(),
+
+          // Set button height and padding
+          buttonStyleData: const ButtonStyleData(
+            // height: 48,
+            // padding: EdgeInsets.symmetric(horizontal: 12),
+          ),
+
+          // Use custom icon if provided
+          iconStyleData: IconStyleData(
+            icon: iconPath != null
+                ? SvgPicture.asset(iconPath!, height: 6, width: 6)
+                : const Icon(Icons.arrow_drop_down),
+            iconSize: 20,
+            iconEnabledColor: Colors.black,
           ),
         ),
         const SizedBox(height: 16),

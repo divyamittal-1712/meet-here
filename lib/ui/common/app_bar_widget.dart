@@ -25,16 +25,16 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     return SafeArea(
       child: Row(
         children: [
-          IconButton(
-              onPressed: () {
-                widget.isDashboard
-                    ? widget.scaffoldKey.currentState!.openDrawer()
-                    : Navigator.pop(context);
-              },
-              icon: Icon(
-                widget.isDashboard ? Icons.menu : Icons.arrow_back_rounded,
-                color: Colors.black,
-              )),
+          // IconButton(
+          //     onPressed: () {
+          //       widget.isDashboard
+          //           ? widget.scaffoldKey.currentState!.openDrawer()
+          //           : Navigator.pop(context);
+          //     },
+          //     icon: Icon(
+          //       widget.isDashboard ? Icons.menu : Icons.arrow_back_rounded,
+          //       color: Colors.black,
+          //     )),
           Expanded(
               child: Padding(
             padding: const EdgeInsets.only(right: 16.0),

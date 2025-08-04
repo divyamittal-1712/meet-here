@@ -9,6 +9,7 @@ import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/login/login_screen.dart';
+import 'package:base_flutter/ui/scan%20qr/scanqr.dart';
 import 'package:base_flutter/ui/settings/custom_tile.dart';
 import 'package:base_flutter/ui/settings/navigator/settings_navigator.dart';
 import 'package:base_flutter/ui/settings/vm/settings_view_model.dart';

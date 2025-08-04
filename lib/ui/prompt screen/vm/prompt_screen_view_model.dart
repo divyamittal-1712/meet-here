@@ -1,5 +1,5 @@
 import 'package:base_flutter/base/base_view_model.dart';
-import 'package:base_flutter/data/models/prompt/propmt_response.dart';
+import 'package:base_flutter/data/models/prompt/prompt_response.dart';
 import 'package:base_flutter/data/network/api_response.dart';
 import 'package:base_flutter/helpers/device_type.dart';
 
