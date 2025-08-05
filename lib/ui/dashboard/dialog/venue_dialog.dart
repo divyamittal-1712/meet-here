@@ -1,4 +1,5 @@
 import 'package:base_flutter/ui/common/utils.dart';
+import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -9,7 +10,7 @@ import '../../../data/models/dashboard/dashboard_response.dart';
 import '../../venue_details/venue_detail_screen.dart';
 import '../../venue_list/vm/venue_list_view_model.dart';
 
-void showVenueDialog(BuildContext context, VenueList venue) {
+void showVenueDialog(BuildContext context, VenueList venue,HomeViewModel viewModel) {
   showDialog(
     context: context,
     barrierDismissible: true,
@@ -25,6 +26,7 @@ void showVenueDialog(BuildContext context, VenueList venue) {
             child: InkWell(
               onTap: (){
                 pushPage(context: context, page: VenueDetailScreen(venueId: venue.id,));
+                // viewModel.callUserCheckInOut(venue.id);
               },
               child: Container(
                 width: double.infinity,

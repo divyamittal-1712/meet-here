@@ -11,7 +11,7 @@ class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
   int? venueId;
   bool isLoading = false;
   ApiResponse<VenueDetailResponse> dashboardResponse = ApiResponse.stopped();
-  ApiResponse<String> userCheckInOutResponse = ApiResponse.stopped();
+
 
   Future<void> callVenueDetailApi() async {
     _setVenueDetailResponse(ApiResponse.loading());
@@ -31,29 +31,8 @@ class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
   onVenueDetailSuccess(VenueDetailResponse response) async {
     isLoading = false;
     venueDetail = response.venueDetail;
-    print("viewDetail $venueDetail");
     _setVenueDetailResponse(ApiResponse.completed(response));
   }
-
-  Future<void> callUserCheckInOut() async {
-    _setCheckInOutResponse(ApiResponse.loading());
-    isLoading = true;
-    notifyListeners();
-    webApi
-        .userCheckInOut(UserCheckInOutRequest(venueId: venueId, type: 1))
-        .then((value) => onCheckInOutSuccess(value))
-        .onError((error, stackTrace) => onError(error.toString()));
-  }
-  _setCheckInOutResponse(ApiResponse<String> response) {
-    userCheckInOutResponse = response;
-    notifyListeners();
-  }
-
-  onCheckInOutSuccess(String response) async {
-    _setCheckInOutResponse(ApiResponse.completed(response));
-    getNavigator().navigateToPage();
-  }
-
 
   onError(String message) {
     _setVenueDetailResponse(ApiResponse.error(message));
