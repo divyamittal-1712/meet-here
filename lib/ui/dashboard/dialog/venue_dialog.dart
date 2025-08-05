@@ -24,7 +24,7 @@ void showVenueDialog(BuildContext context, VenueList venue) {
           child: SingleChildScrollView(
             child: InkWell(
               onTap: (){
-                pushPage(context: context, page: VenueDetailScreen());
+                pushPage(context: context, page: VenueDetailScreen(venueId: venue.id,));
               },
               child: Container(
                 width: double.infinity,

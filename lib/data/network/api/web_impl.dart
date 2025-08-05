@@ -19,6 +19,9 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/dashboard/dashboard_response.dart';
+import '../../models/start_connection/start_user_connection_response.dart';
+import '../../models/user_check_in_out/user_check_in_out_request.dart';
+import '../../models/venue_details/venue_detail_response.dart';
 import '../api_response.dart';
 
 class WebApiImpl implements WebApi {
@@ -183,6 +186,41 @@ class WebApiImpl implements WebApi {
       dynamic response =
       await _apiService.getResponse(ApiEndPoints.dashboard,queryString: queryData);
       final jsonData = DashboardResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<VenueDetailResponse> getVenueDetails({Map<String, dynamic>? queryData}) async {
+    try {
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.venueDetails,queryString: queryData);
+      final jsonData = VenueDetailResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> userCheckInOut(UserCheckInOutRequest request) async {
+    try {
+      dynamic response =
+      await _apiService.sendRequest(ApiEndPoints.checkInOutVenue, request);
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<StartUserConnectionResponse> startConnection({Map<String, dynamic>? queryData}) async {
+    try {
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.startConnecting,queryString: queryData);
+      final jsonData = StartUserConnectionResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;

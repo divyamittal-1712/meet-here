@@ -1,53 +1,63 @@
 import 'package:base_flutter/base/base_view_model.dart';
+import 'package:base_flutter/data/models/venue_details/venue_detail_response.dart';
 import 'package:base_flutter/ui/venue_details/navigator/venue_detail_navigator.dart';
 
-class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator>{
-  VenueDetail? _venueDetail;
+import '../../../data/models/start_connection/start_user_connection_response.dart';
+import '../../../data/models/user_check_in_out/user_check_in_out_request.dart';
+import '../../../data/network/api_response.dart';
 
-  VenueDetail? get venueDetail => _venueDetail;
+class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
+  VenueDetail? venueDetail;
+  int? venueId;
+  bool isLoading = false;
+  ApiResponse<VenueDetailResponse> dashboardResponse = ApiResponse.stopped();
+  ApiResponse<String> userCheckInOutResponse = ApiResponse.stopped();
 
-  void loadVenueDetails() {
-    // Replace this with API or DB data
-    _venueDetail = VenueDetail(
-      name: "The Urban Loft",
-      address: "123 Main St, Midtown",
-      distance: "13 miles away",
-      images: [
-        'assets/images/img1.png',
-        'assets/images/img1.png',
-        'assets/images/img1.png',
-      ],
-      description: "Urban Loft party & chill lounge",
-      checkInCount: 57,
-      recentCheckIns: 23,
-      userAvatars: [
-        'assets/images/img1.png',
-        'assets/images/img1.png',
-        'assets/images/img1.png',
-      ],
-    );
+  Future<void> callVenueDetailApi() async {
+    _setVenueDetailResponse(ApiResponse.loading());
+    isLoading = true;
+    notifyListeners();
+    webApi
+        .getVenueDetails(queryData: {"venue_id": venueId})
+        .then((value) => onVenueDetailSuccess(value))
+        .onError((error, stackTrace) => onError(error.toString()));
+  }
+
+  _setVenueDetailResponse(ApiResponse<VenueDetailResponse> response) {
+    dashboardResponse = response;
     notifyListeners();
   }
-}
 
-class VenueDetail {
-  final String name;
-  final String address;
-  final String distance;
-  final List<String> images;
-  final String description;
-  final int checkInCount;
-  final int recentCheckIns;
-  final List<String> userAvatars;
+  onVenueDetailSuccess(VenueDetailResponse response) async {
+    isLoading = false;
+    venueDetail = response.venueDetail;
+    print("viewDetail $venueDetail");
+    _setVenueDetailResponse(ApiResponse.completed(response));
+  }
 
-  VenueDetail({
-    required this.name,
-    required this.address,
-    required this.distance,
-    required this.images,
-    required this.description,
-    required this.checkInCount,
-    required this.recentCheckIns,
-    required this.userAvatars,
-  });
+  Future<void> callUserCheckInOut() async {
+    _setCheckInOutResponse(ApiResponse.loading());
+    isLoading = true;
+    notifyListeners();
+    webApi
+        .userCheckInOut(UserCheckInOutRequest(venueId: venueId, type: 1))
+        .then((value) => onCheckInOutSuccess(value))
+        .onError((error, stackTrace) => onError(error.toString()));
+  }
+  _setCheckInOutResponse(ApiResponse<String> response) {
+    userCheckInOutResponse = response;
+    notifyListeners();
+  }
+
+  onCheckInOutSuccess(String response) async {
+    _setCheckInOutResponse(ApiResponse.completed(response));
+    getNavigator().navigateToPage();
+  }
+
+
+  onError(String message) {
+    _setVenueDetailResponse(ApiResponse.error(message));
+    getNavigator().onError(message);
+    notifyListeners();
+  }
 }
