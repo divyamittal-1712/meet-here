@@ -31,7 +31,8 @@ class Requests {
   dynamic age; // Can be null or int
   int? userId;
   String? userName;
-  String? userProfileImage; // Changed from Null? to String?
+  String? userProfileImage;
+  String? interactionPrompt;
 
   Requests({
     this.id,
@@ -40,7 +41,8 @@ class Requests {
     this.age,
     this.userId,
     this.userName,
-    this.userProfileImage
+    this.userProfileImage,
+    this.interactionPrompt
   });
 
   Requests.fromJson(Map<String, dynamic> json) {
@@ -50,7 +52,8 @@ class Requests {
     age = json['age'];
     userId = json['user_id'];
     userName = json['user_name'];
-    userProfileImage = json['user_profile_image']; // Now can handle string URLs
+    userProfileImage = json['user_profile_image'];
+    interactionPrompt=json['interaction_prompt'];
   }
 
   Map<String, dynamic> toJson() {
@@ -62,6 +65,7 @@ class Requests {
     data['user_id'] = userId;
     data['user_name'] = userName;
     data['user_profile_image'] = userProfileImage;
+    data['interaction_prompt']=interactionPrompt;
     return data;
   }
 }
