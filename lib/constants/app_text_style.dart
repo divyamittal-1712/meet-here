@@ -147,6 +147,7 @@ class AppTextStyles {
       fontFamily: "Sf_Pro_Text_Regular",
       color: AppColors.primaryColor,
       decoration: TextDecoration.underline);
+
   static TextStyle text4_12 = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w400,

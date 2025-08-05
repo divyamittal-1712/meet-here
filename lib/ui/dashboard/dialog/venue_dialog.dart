@@ -5,10 +5,11 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../constants/app_text_style.dart';
 import '../../../constants/colors.dart';
+import '../../../data/models/dashboard/dashboard_response.dart';
 import '../../venue_details/venue_detail_screen.dart';
 import '../../venue_list/vm/venue_list_view_model.dart';
 
-void showVenueDialog(BuildContext context, Venue venue) {
+void showVenueDialog(BuildContext context, VenueList venue) {
   showDialog(
     context: context,
     barrierDismissible: true,
@@ -56,7 +57,7 @@ void showVenueDialog(BuildContext context, Venue venue) {
                                 ),
                                 Flexible(
                                   child: Text(
-                                    "${venue.checkInCount} CHECKED IN",
+                                    "${venue.totalCheckedInUsers} CHECKED IN",
                                     style: AppTextStyles.text7_12,
                                   ),
                                 ),
@@ -65,7 +66,7 @@ void showVenueDialog(BuildContext context, Venue venue) {
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            venue.name,
+                            venue.venueName ?? "",
                             style: AppTextStyles.text6_16,
                           ),
                           const SizedBox(height: 12),
@@ -84,7 +85,7 @@ void showVenueDialog(BuildContext context, Venue venue) {
                                 const SizedBox(width: 4),
                                 Flexible(
                                   child: Text(
-                                    venue.distance,
+                                   "${ venue.distanceInMiles} miles away",
                                     style: AppTextStyles.textDm_5_12,
                                   ),
                                 ),
@@ -96,15 +97,25 @@ void showVenueDialog(BuildContext context, Venue venue) {
                     ),
                     const SizedBox(height: 8),
                     const SizedBox(height: 16),
-
+                    venue.images?.isNotEmpty == true ?
                     Stack(children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          venue.imageUrl,
-                          height: 120,
-                          width: 140,
-                          fit: BoxFit.cover,
+                      Container(
+                        height: 120,
+                        width: 140,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: AppColors.whiteEB, // 🔹 Your desired border color
+                            width: 1,          // 🔹 Border thickness
+                          ),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.network(venue.images!.first,
+                            height: 120,
+                            width: 140,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                       Positioned(
@@ -114,7 +125,7 @@ void showVenueDialog(BuildContext context, Venue venue) {
                         onTap: () => Navigator.pop(context),
                         child: SvgPicture.asset('assets/svgIcon/close_circle_icon.svg'),
                       ),)
-                    ]),
+                    ]):SizedBox.shrink(),
 
                   ],
                 ),

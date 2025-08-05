@@ -8,6 +8,7 @@ class ApiEndPoints {
   static const String otpVerify = "verify-otp";
   static const String userProfile_POST = "app/user-basic-profile";
   static const String userProfile_GET = "app/user-basic-profile";
+  static const String dashboard = "app/dashboard";
 
   static const String faq="app/faq";
   static const String deactivate="app/account-status";

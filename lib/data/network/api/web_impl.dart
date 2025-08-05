@@ -14,6 +14,7 @@ import 'package:base_flutter/data/network/services/base_api_service.dart';
 import 'package:base_flutter/data/network/services/network_api_service.dart';
 import 'package:flutter/material.dart';
 
+import '../../models/dashboard/dashboard_response.dart';
 import '../api_response.dart';
 
 class WebApiImpl implements WebApi {
@@ -112,6 +113,18 @@ class WebApiImpl implements WebApi {
       dynamic response =
       await _apiService.getResponse(ApiEndPoints.userProfile_GET);
       final jsonData = UserProfileResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<DashboardResponse> getDashboard({Map<String, dynamic>? queryData}) async {
+    try {
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.dashboard,queryString: queryData);
+      final jsonData = DashboardResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;

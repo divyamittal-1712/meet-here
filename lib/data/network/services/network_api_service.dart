@@ -13,12 +13,16 @@ import '../app_exception.dart';
 class NetworkApiService extends BaseApiService with AuthMixin {
   @override
   Future getResponse(String endPoint,
-      {Map<String, String>? queryString}) async {
+      {Map<String, dynamic>? queryString}) async {
     dynamic responseJson;
     var token = await getAuthToken() ?? "";
 
-    print(" Token:: $token");
-    var url = Uri.https(ApiEndPoints.baseUrl,"${ApiEndPoints.appUrl}$endPoint", queryString);
+    // Convert queryString values to strings
+    final queryParameters = queryString?.map((key, value) => MapEntry(key, value.toString()));
+
+    print(" Token:: $token, query $queryString , baseurl ${ApiEndPoints.baseUrl}, appUrl ${ApiEndPoints.appUrl}$endPoint}");
+    var url = Uri.https(ApiEndPoints.baseUrl,"${ApiEndPoints.appUrl}$endPoint", queryParameters);
+    print("url generate $url");
     try {
       final response = await http.get(
           url,
