@@ -211,7 +211,10 @@ class _CompleteProfileState
                 items: genderOptions,
                 value: selectedGender,
                 iconPath: "assets/svgIcon/drop_down_icon.svg",
-                onChanged: (val) => setState(() => selectedGender = val),
+                onChanged: (val) => setState(() {
+                  selectedGender = val;
+                  viewModel.updateGender(val ?? ''); // ✅ This was missing!
+                }),
               ),
               Builder(
                 builder: (_) {
@@ -296,12 +299,18 @@ class _CompleteProfileState
                 ),
               ),
               AppButton(
-                  height: 56,
-                  width: 370,
-                  text: 'Submit',
-                  onPressed: () {
-                    viewModel.callAddUserProfileApi();
-                  },),
+                height: 56,
+                width: 370,
+                text: 'Submit',
+                onPressed: () {
+                  print("Submitting with gender: '${viewModel.gender}'");
+                  if (viewModel.gender.isEmpty) {
+                    print("❌ Gender is still empty!");
+                    return;
+                  }
+                  viewModel.callAddUserProfileApi();
+                },
+              ),
             ],
           ),
         ),

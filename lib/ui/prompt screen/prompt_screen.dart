@@ -1,6 +1,7 @@
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
+import 'package:base_flutter/data/models/connect_request/connect_request.dart';
 import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/helpers/snack_bar_helper.dart';
@@ -231,10 +232,39 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
             Center(
               child: AppButton(
                 text: "SEND A PROMPT MESSAGE",
-                onPressed: () {
+                onPressed: () async{
                   final selectedPrompt = _localPrompts[selectedIndex!];
                   print("Sending prompt: ${selectedPrompt.messageText}");
+                  try{
+                    showDialog(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (context) => const Center(
+                        child: Card(
+                          child: Padding(
+                            padding: EdgeInsets.all(20.0),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                CircularProgressIndicator(),
+                                SizedBox(height: 16),
+                                Text("Sending prompt..."),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                    final connectRequest=ConnectRequest(venueId: 23, toUserId: 30, swipe: 1, interactionPromptId: selectedPrompt.id??1);
+                    final response=await viewModel.sendConnectRequest(connectRequest);
+                    print("Send Response is: $response");
+                    pop();
 
+                  }catch(e){
+                    print("Error is: $e");
+                        pop();
+                        SnackBarHelper.showNewErrorMessageDialog(context, "Error: $e");
+                  }
                   // Show success message
                   // ScaffoldMessenger.of(context).showSnackBar(
                   //   SnackBar(
@@ -242,7 +272,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                   //     backgroundColor: AppColors.greenColor,
                   //   ),
                   // );
-                  SnackBarHelper.showNewSuccessMessageDialog(context, "Prompt Sent successfully!");
                 },
                 height: 56,
                 width: double.infinity,

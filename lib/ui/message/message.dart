@@ -307,6 +307,7 @@ import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/helpers/snack_bar_helper.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_input_field.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
@@ -328,22 +329,37 @@ class Message extends StatefulWidget {
 class _MessageState extends BaseState<Message,MessageViewModel> implements MessageNavigator {
   int selectedTab = 0; // 0 for SEND, 1 for RECEIVED
   int customMessageCount=2;
-
-  Color _getCardBackground(int tabIndex) {
-    return tabIndex == 0
-        ? AppColors.whiteE9
-        : AppColors.primaryColor.withOpacity(0.1);
-  }
+  final int venueId = 34;
+  // Color _getCardBackground(int tabIndex) {
+  //   return tabIndex == 0
+  //       ? AppColors.whiteE9
+  //       : AppColors.primaryColor.withOpacity(0.1);
+  // }
 
   final messageController = TextEditingController();
+  @override
+  void initState(){
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      _loadMessages();
+    });
+    super.initState();
+  }
+  void _loadMessages() {
+    int type = selectedTab == 0 ? 1 : 2; // 1 for sent, 2 for received
+    viewModel.callGetConnectionRequests(queryData: {
+      'venue_id': 34, // Replace with actual venue ID
+      'type': type
+    });
+  }
 
   // Custom Segmented Filter Widget
   Widget buildSegmentedFilter() {
     return Container(
-      height: 44,
+      height: 48,
+      width: 370,
       decoration: BoxDecoration(
-        color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(22),
+        color: AppColors.whiteE9,
+        borderRadius: BorderRadius.circular(38),
       ),
       child: Row(
         children: [
@@ -353,19 +369,23 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
                 setState(() {
                   selectedTab = 0;
                 });
+                _loadMessages();
               },
-              child: Container(
-                height: 44,
-                decoration: BoxDecoration(
-                  color: selectedTab == 0 ? AppColors.primaryColor : Colors.transparent,
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Center(
-                  child: Text(
-                    "SEND",
-                    style: AppTextStyles.text7_14.copyWith(
-                      color: selectedTab == 0 ? Colors.white : Colors.grey[600],
-                      fontWeight: FontWeight.w600,
+              child: Padding(
+                padding: const EdgeInsets.all(6.0),
+                child: Container(
+                  height: 36,
+                  width: 171,
+                  decoration: BoxDecoration(
+                    color: selectedTab == 0 ? AppColors.primaryColor : Colors.transparent,
+                    borderRadius: BorderRadius.circular(38),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "SEND",
+                      style: AppTextStyles.text7_14.copyWith(
+                        color: selectedTab == 0 ? Colors.white : AppColors.gray80,
+                      ),
                     ),
                   ),
                 ),
@@ -378,19 +398,23 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
                 setState(() {
                   selectedTab = 1;
                 });
+                _loadMessages();
               },
-              child: Container(
-                height: 44,
-                decoration: BoxDecoration(
-                  color: selectedTab == 1 ? AppColors.primaryColor : Colors.transparent,
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Center(
-                  child: Text(
-                    "RECEIVED",
-                    style: AppTextStyles.text7_14.copyWith(
-                      color: selectedTab == 1 ? Colors.white : Colors.grey[600],
-                      fontWeight: FontWeight.w600,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Container(
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: selectedTab == 1 ? AppColors.primaryColor : Colors.transparent,
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "RECEIVED",
+                      style: AppTextStyles.text7_14.copyWith(
+                        color: selectedTab == 1 ? Colors.white : AppColors.gray80,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
@@ -569,6 +593,32 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
       },
     );
   }
+  MessageStatus _getMessageStatus(int? status) {
+    switch (status) {
+      case 0:
+        return MessageStatus.pending;
+      case 1:
+        return MessageStatus.accepted;
+      case 2:
+        return MessageStatus.cancelled;
+      default:
+        return MessageStatus.pending;
+    }
+  }
+
+  // MessageStatus _getMessageStatus(int? status) {
+  //   switch (status) {
+  //     case 0:
+  //       return MessageStatus.pending;
+  //     case 1:
+  //       return MessageStatus.accepted;
+  //     case 2:
+  //       return MessageStatus.cancelled;
+  //     default:
+  //       return MessageStatus.pending;
+  //   }
+  // }
+
 
   @override
   AppBarWidget? buildAppBar() {
@@ -608,62 +658,83 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
                 height: 15,
               ),
               Text(
-                "3 Interactions",
+                "${viewModel.requestResponse.data?.totalInteractions??0} Interactions",
                 style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
               ),
+              // Container(
+              //   padding: EdgeInsets.all(8),
+              //   color: Colors.red.withOpacity(0.1),
+              //   child: Column(
+              //     crossAxisAlignment: CrossAxisAlignment.start,
+              //     children: [
+              //       Text("🐛 DEBUG INFO:", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
+              //       Text("isLoading: ${viewModel.isLoading}", style: TextStyle(color: Colors.red)),
+              //       Text("requestData length: ${viewModel.requestData.length}", style: TextStyle(color: Colors.red)),
+              //       Text("requestData isEmpty: ${viewModel.requestData.isEmpty}", style: TextStyle(color: Colors.red)),
+              //       Text("API Response Status: ${viewModel.requestResponse.status}", style: TextStyle(color: Colors.red)),
+              //       Text("Response Data: ${viewModel.requestResponse.data?.toJson()}", style: TextStyle(color: Colors.red, fontSize: 10)),
+              //     ],
+              //   ),
+              // ),
               SizedBox(
                 height: 10,
               ),
-              // Sophie's message card - changes based on tab
-              MessageCard(
-                name: "Sophie",
-                age: 24,
-                prompt: "Meet me at the bar!",
-                status: selectedTab == 0 ? MessageStatus.accepted : MessageStatus.pending,
-                seenText: "Seen",
-                isMessage: selectedTab == 0 ? true : false,
-                showActionButtons: selectedTab == 1, // Show ACCEPT/CANCEL buttons on RECEIVED tab
-                onPressed: () {
-                  if (selectedTab == 0) {
-                    showChatBottomSheet(context);
+              Builder(
+                  builder: (context) {
+                    print("🔍 Builder called - isLoading: ${viewModel.isLoading}, requestData.length: ${viewModel.requestData.length}");
+
+                    if (viewModel.isLoading) {
+                      return Center(child: CircularProgressIndicator());
+                    }
+
+                    if (viewModel.requestData.isEmpty) {
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Text(
+                            selectedTab == 0 ? "No sent messages found" : "No received messages found",
+                            style: AppTextStyles.text5_16Satoshi,
+                          ),
+                        ),
+                      );
+                    }
+
+                    return ListView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: viewModel.requestData.length,
+                      itemBuilder: (context, index) {
+                        final request = viewModel.requestData[index];
+                        print("🔧 Building card for: ${request.userName}");
+
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: MessageCard(
+                            name: request.userName ?? "Unknown User",
+                            age: request.age ?? 0,
+                            prompt:  "Meet me at the bar!",
+                            status: _getMessageStatus(request.status),
+                            seenText: request.isRead == 1 ? "Seen" : "Delivered",
+                            isMessage: request.status == 1,
+                            showActionButtons: selectedTab == 1 && request.status == 0,
+                            onPressed: () {
+                              if (request.status == 1) {
+                                showChatBottomSheet(context);
+                              }
+                            },
+                            onAccept: () {
+                              print("Accepted ${request.userName}'s message");
+                              viewModel.acceptRequest(request.id!, venueId);
+                            },
+                            onCancel: () {
+                              print("Cancelled ${request.userName}'s message");
+                              viewModel.rejectRequest(request.id!, venueId);
+                            },
+                          ),
+                        );
+                      },
+                    );
                   }
-                },
-                onAccept: () {
-                  // Handle accept action
-                  print("Accepted Sophie's message");
-                },
-                onCancel: () {
-                  // Handle cancel action
-                  print("Cancelled Sophie's message");
-                },
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              // Marie's message card - changes based on tab
-              MessageCard(
-                name: "Marie Thomas",
-                age: 26,
-                prompt: "Meet me at dance floor!",
-                status: selectedTab == 0 ? MessageStatus.pending : MessageStatus.accepted,
-                seenText: "Delivered",
-                onPressed: () {},
-                isMessage: false,
-                showActionButtons: false,
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              // Emily's message card - same on both tabs
-              MessageCard(
-                name: "Emily Red",
-                age: 23,
-                prompt: "Can i buy you the drink!",
-                status: MessageStatus.cancelled,
-                seenText: selectedTab == 1 ? "Seen" : "Delivered",
-                onPressed: () {},
-                isMessage: false,
-                showActionButtons: false,
               ),
             ],
           ),
@@ -686,5 +757,28 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
     throw UnimplementedError();
+  }
+  @override
+  void onError(String message) {
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   SnackBar(
+    //     content: Text(message),
+    //     backgroundColor: Colors.red,
+    //     duration: Duration(seconds: 3),
+    //   ),
+    // );
+    SnackBarHelper.showNewErrorMessageDialog(context, message);
+  }
+
+  @override
+  void showSuccess(String message) {
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   SnackBar(
+    //     content: Text(message),
+    //     backgroundColor: Colors.green,
+    //     duration: Duration(seconds: 2),
+    //   ),
+    // );
+    SnackBarHelper.showNewSuccessMessageDialog(context, message);
   }
 }

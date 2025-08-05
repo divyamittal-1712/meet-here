@@ -18,4 +18,7 @@ class ApiEndPoints {
   static const String notification="app/toggle-notification";
   static const String editUserImage="app/profile/update-profile-image";
   static const String interactionPrompts="app/interactions-prompts";
+  static const String sendInteractionPrompt="app/connect-request";
+  static const String messageRequest="app/requests";
+  static const String acceptRejectRequest = "/app/accept-reject-request";
 }

@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:base_flutter/data/models/accept_reject_message_request/accept_reject_message.dart';
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
+import 'package:base_flutter/data/models/connect_request/connect_request.dart';
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
 import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
@@ -9,6 +11,7 @@ import 'package:base_flutter/data/models/notification/notification_request.dart'
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
 import 'package:base_flutter/data/models/prompt/prompt_response.dart';
+import 'package:base_flutter/data/models/request_response/request_response.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_request.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 import 'package:base_flutter/data/network/api/web.dart';
@@ -218,4 +221,76 @@ class WebApiImpl implements WebApi {
       rethrow;
     }
   }
+  @override
+  Future<String> sendConnectRequest(ConnectRequest request)async{
+    try{
+      print("=== SENDING CONNECT REQUEST ===");
+      print("Request details: ${request.toString()}");
+      print("Request JSON: ${request.toJson()}");
+      dynamic response=await _apiService.sendRequest(ApiEndPoints.sendInteractionPrompt, request);
+      final jsonData=(response as ApiResponse).message??"Connect request sent successfully";
+      print("Connect request response: $jsonData");
+      print("=== CONNECT REQUEST COMPLETE ===");
+      return jsonData;
+    }catch (e){
+      print("Error sending connect request: $e");
+      rethrow;
+    }
+  }
+
+
+  // NEW METHOD: Get Connection Requests
+  @override
+  Future<RequestResponse> getConnectionRequests({Map<String, dynamic>? queryData}) async {
+    try {
+      print("=== FETCHING CONNECTION REQUESTS ===");
+
+      // Raw response from API
+      final rawResponse = await _apiService.getResponse(
+          ApiEndPoints.messageRequest, // You'll need to add this endpoint
+          queryString: queryData
+      );
+
+      print("Raw Connection Requests Response: $rawResponse");
+
+      if (rawResponse is Map<String, dynamic>) {
+        // Parse response directly
+        final parsedResponse = RequestResponse.fromJson(rawResponse);
+        print("Parsed RequestResponse: ${parsedResponse.toJson()}");
+        return parsedResponse;
+      } else if (rawResponse is ApiResponse) {
+        final map = rawResponse.data;
+
+        if (map is Map<String, dynamic>) {
+          final parsedResponse = RequestResponse.fromJson(map);
+          print("Parsed RequestResponse from ApiResponse: ${parsedResponse.toJson()}");
+          return parsedResponse;
+        } else {
+          throw Exception("ApiResponse data is not a Map<String, dynamic>");
+        }
+      } else {
+        throw Exception("Unexpected response format: ${rawResponse.runtimeType}");
+      }
+    } catch (e) {
+      print("Error while fetching connection requests: $e");
+      rethrow;
+    }
+  }
+  @override
+  Future<String> acceptRejectRequest(AcceptRejectRequest request) async {
+    try {
+      print("=== ACCEPTING/REJECTING REQUEST ===");
+      print("Request details: ${request.toJson()}");
+
+      dynamic response = await _apiService.sendRequest(ApiEndPoints.acceptRejectRequest, request);
+      final jsonData = (response as ApiResponse).message ?? "Request processed successfully";
+
+      print("Accept/Reject response: $jsonData");
+      return jsonData;
+    } catch (e) {
+      print("Error accepting/rejecting request: $e");
+      rethrow;
+    }
+  }
+
 }

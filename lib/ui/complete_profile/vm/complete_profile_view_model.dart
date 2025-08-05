@@ -24,6 +24,7 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
   String lastName = '';
   String age = '';
   String shortBio = '';
+  String gender='';
   List<Prompts> promptList = [];
   int promtCatId = 0;
 
@@ -84,7 +85,7 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
         firstName: firstName,
         lastName: lastName,
         age: age,
-        gender: "female",
+        gender: gender,
         promtCat: promtCatId,
         shortBio: shortBio,
         kycFile: selectedKycFile?.name ?? "",
@@ -93,7 +94,10 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
         .then((value) => onProfileSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }
-
+  void updateGender(String value) {
+    gender = value.toLowerCase();
+    print("gender: $gender");
+  }
   void _setProfileResponse(ApiResponse<String> response) {
     postProfileResponse = response;
     notifyListeners();

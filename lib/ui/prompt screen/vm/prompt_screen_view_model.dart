@@ -1,4 +1,5 @@
 import 'package:base_flutter/base/base_view_model.dart';
+import 'package:base_flutter/data/models/connect_request/connect_request.dart';
 import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
 import 'package:base_flutter/data/network/api_response.dart';
 import 'package:base_flutter/data/network/status.dart';
@@ -41,10 +42,8 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
       notifyListeners();
 
       // Notify UI about error
-      if (getNavigator() != null) {
-        getNavigator()!.onError(e.toString());
-      }
-    }
+      getNavigator().onError(e.toString());
+        }
   }
 
   void onInteractionPromptSuccess(InteractionPromptResponse response) {
@@ -98,5 +97,23 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
     print("response status: ${interactionPromptResponse.status}");
     print("hasPrompts: $hasPrompts");
     print("====================");
+  }
+
+  Future<String> sendConnectRequest(ConnectRequest request) async {
+    print("=== SENDING CONNECT REQUEST ===");
+    print("Request: ${request.toString()}");
+
+    try {
+      final response = await webApi.sendConnectRequest(request);
+      print("Connect request sent successfully: $response");
+      return response;
+    } catch (e) {
+      print("Error sending connect request: $e");
+
+      // Notify UI about error
+      getNavigator().onError("Failed to send connect request: $e");
+
+      rethrow;
+    }
   }
 }

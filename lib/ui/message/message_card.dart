@@ -311,6 +311,7 @@ class MessageCard extends StatelessWidget {
         child: Column(
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Profile image
                 ClipOval(
@@ -330,7 +331,7 @@ class MessageCard extends StatelessWidget {
                     children: [
                       Text(
                         "$name, $age",
-                        style: AppTextStyles.text5_16Satoshi.copyWith(
+                        style: AppTextStyles.text7_16.copyWith(
                           fontWeight: FontWeight.w600,
                           color: showActionButtons && status == MessageStatus.pending
                               ? Colors.white
@@ -338,137 +339,178 @@ class MessageCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        prompt,
-                        style: AppTextStyles.text5_14.copyWith(
-                          color: showActionButtons && status == MessageStatus.pending
-                              ? Colors.white70
-                              : Colors.grey[600],
+                      Container(
+                        height: 26,
+                        // constraints: const BoxConstraints(maxWidth: 150),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(41),
+                        ),
+                        child: Text(
+                          prompt,
+                          overflow: TextOverflow.ellipsis, // Show ... if text is too long
+                          maxLines: 1,
+                          style: AppTextStyles.text5_12.copyWith(
+                            color: AppColors.black,
+                          ),
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      if (showActionButtons && status == MessageStatus.pending)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: onAccept,
+                                child: Container(
+                                  height: 36,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.greenColor,
+                                    borderRadius: BorderRadius.circular(22),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                        "assets/svgIcon/like.svg",
+
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        "ACCEPT",
+                                        style: AppTextStyles.text7_12SatoshiBold.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 2,),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: onCancel,
+                                child: Container(
+                                  height: 36,
+                                  width: 90,
+                                  decoration: BoxDecoration(
+                                    color: Colors.red,
+                                    borderRadius: BorderRadius.circular(18),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                        "assets/svgIcon/close.svg",
+
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        "CANCEL",
+                                        style: AppTextStyles.text7_12SatoshiBold.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      else
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: _getStatusColor(),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SvgPicture.asset(
+                                    _getStatusIcon(),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    _getStatusText(),
+                                    style: AppTextStyles.text7_12SatoshiBold.copyWith(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                          ],
+                        ),
                     ],
                   ),
                 ),
 
                 // Seen/Delivered text
-                Text(
-                  seenText,
-                  style: AppTextStyles.text4_12.copyWith(
-                    color: showActionButtons && status == MessageStatus.pending
-                        ? Colors.white70
-                        : Colors.grey[500],
-                  ),
-                ),
 
-                if (isMessage) ...[
-                  const SizedBox(width: 8),
-                  SvgPicture.asset(
-                    "assets/svgIcon/message.svg",
-                    color: Colors.grey[600],
-                  ),
-                ],
+
+                // if (isMessage) ...[
+                //   const SizedBox(width: 8),
+                //   SvgPicture.asset(
+                //     "assets/svgIcon/message.svg",
+                //     color: Colors.grey[600],
+                //   ),
+                // ],
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      seenText,
+                      style: AppTextStyles.text4_12.copyWith(
+                        color: showActionButtons && status == MessageStatus.pending
+                            ? AppColors.white
+                            : Colors.grey[500],
+                      ),
+                    ),
+
+                      SizedBox(height: 50,),
+                      Container(
+                        height: 34,
+                        width: 34,
+                        decoration: BoxDecoration(
+                          color: AppColors.grayD7,
+                          shape: BoxShape.circle
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Stack(
+                            children: [
+                              SvgPicture.asset(
+                                "assets/svgIcon/message.svg",
+                              ),
+                              if(isMessage)
+                                Positioned(
+                                right: 0,
+                                    bottom: 12,
+                                    child: SvgPicture.asset("assets/svgIcon/message_circle.svg")),
+                            ],
+                          ),
+                        ),
+                      ),
+
+
+                  ],
+                ),
               ],
             ),
 
-            const SizedBox(height: 12),
+
 
             // Status or Action buttons
-            if (showActionButtons && status == MessageStatus.pending)
-              Row(
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: onAccept,
-                      child: Container(
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: AppColors.greenColor,
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset(
-                              "assets/svgIcon/like.svg",
-                              color: Colors.white,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              "ACCEPT",
-                              style: AppTextStyles.text7_12SatoshiBold.copyWith(
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: onCancel,
-                      child: Container(
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset(
-                              "assets/svgIcon/close.svg",
-                              color: Colors.white,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              "CANCEL",
-                              style: AppTextStyles.text7_12SatoshiBold.copyWith(
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              )
-            else
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: _getStatusColor(),
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SvgPicture.asset(
-                          _getStatusIcon(),
-                          color: Colors.white,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          _getStatusText(),
-                          style: AppTextStyles.text7_12SatoshiBold.copyWith(
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Spacer(),
-                  if (isMessage)
-                    SvgPicture.asset(
-                      "assets/svgIcon/message.svg",
-                      color: Colors.grey[600],
-                    ),
-                ],
-              ),
+
           ],
         ),
       ),
@@ -479,7 +521,7 @@ class MessageCard extends StatelessWidget {
     if (showActionButtons && status == MessageStatus.pending) {
       return AppColors.primaryColor;
     }
-    return Colors.grey[100]!;
+    return AppColors.whiteE9;
   }
 
   Color _getStatusColor() {
@@ -498,7 +540,7 @@ class MessageCard extends StatelessWidget {
       case MessageStatus.accepted:
         return "assets/svgIcon/like.svg";
       case MessageStatus.pending:
-        return "assets/svgIcon/clock.svg";
+        return "assets/svgIcon/timer.svg";
       case MessageStatus.cancelled:
         return "assets/svgIcon/close.svg";
     }
