@@ -10,10 +10,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../data/models/dashboard/dashboard_response.dart';
 import '../venue_details/venue_detail_screen.dart';
 
 class VenueListScreen extends StatefulWidget {
-  const VenueListScreen({super.key});
+  final List<VenueList>? venueList;
+   const VenueListScreen({super.key,this.venueList});
 
   @override
   State<VenueListScreen> createState() => _VenueListScreenState();
@@ -27,6 +29,7 @@ class _VenueListScreenState extends BaseState<VenueListScreen,VenueListViewModel
 
   @override
   Widget buildBody() {
+    var venues = widget.venueList ?? [];
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
@@ -43,10 +46,10 @@ class _VenueListScreenState extends BaseState<VenueListScreen,VenueListViewModel
       ),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
-        itemCount: viewModel.venues.length,
+        itemCount: venues.length,
         separatorBuilder: (_, __) => SizedBox(height: 8),
         itemBuilder: (context, index) {
-          final venue = viewModel.venues[index];
+          final venue = venues[index];
           return InkWell(
             onTap: (){
               push(widget: VenueDetailScreen());
@@ -78,7 +81,7 @@ class _VenueListScreenState extends BaseState<VenueListScreen,VenueListViewModel
                                 SizedBox(width: 5,),
                                 Flexible(
                                   child: Text(
-                                    "${venue.checkInCount} CHECKED IN",
+                                    "${venue.totalCheckedInUsers} CHECKED IN",
                                     style: AppTextStyles.text7_12,
                                   ),
                                 ),
@@ -87,7 +90,7 @@ class _VenueListScreenState extends BaseState<VenueListScreen,VenueListViewModel
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            venue.name,
+                            venue.venueName ?? '',
                             style: AppTextStyles.text6_16,
                           ),
                           const SizedBox(height: 15),
@@ -104,7 +107,7 @@ class _VenueListScreenState extends BaseState<VenueListScreen,VenueListViewModel
                                 const SizedBox(width: 4),
                                 Flexible(
                                   child: Text(
-                                    venue.distance,
+                                    "${venue.distanceInMiles} miles away",
                                     style: AppTextStyles.textDm_5_12,
                                   ),
                                 ),
@@ -115,19 +118,20 @@ class _VenueListScreenState extends BaseState<VenueListScreen,VenueListViewModel
                       ),
                     ),
                   ),
+                  venue.images?.isNotEmpty == true ?
                   Padding(
                     padding: const EdgeInsets.only(right: 9.0,top: 9,bottom: 9),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16),
 
-                      child: Image.asset(
-                        venue.imageUrl,
+                      child: Image.network(
+                        venue.images!.first,
                         width: 129,
                         height: 110,
                         fit: BoxFit.cover,
                       ),
                     ),
-                  ),
+                  ):SizedBox.shrink(),
                 ],
               ),
             ),

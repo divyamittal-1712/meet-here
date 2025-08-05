@@ -12,6 +12,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:provider/provider.dart';
 
 import '../notification/notification.dart';
 import 'dialog/venue_dialog.dart';
@@ -29,6 +30,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   AppBarWidget? buildAppBar() {
     return null;
   }
+
   @override
   void initState() {
     super.initState();
@@ -36,127 +38,148 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   }
 
   late GoogleMapController mapController;
+
   @override
   Widget buildBody() {
-    return SafeArea(
-      child: Column(
-        children: [
-          // Top location/search section
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border(bottom: BorderSide(color: Colors.grey.shade300)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Top row with location and profile icon
-                Row(
-                  children: [
-                    SvgPicture.asset('assets/svgIcon/location.svg'),
-                    const SizedBox(width: 4),
-                    Text("Locate Me",
-                        style: AppTextStyles.text7_16
-                            .copyWith(color: AppColors.black37)),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 5.0, top: 3),
-                      child:
-                          SvgPicture.asset('assets/svgIcon/drop_down_icon.svg'),
-                    ),
-                    const Spacer(),
-                    InkWell(
-                        onTap: () {
-                          push(widget: NotificationScreen());
-                        },
-                        child: SvgPicture.asset(
-                            'assets/svgIcon/notification_icon.svg')),
-                    const SizedBox(width: 12),
-                    CircleAvatar(
-                      radius: 16,
-                      // backgroundImage: AssetImage('assets/images/profile.png'),
-                    ),
-                  ],
-                ),
-                // const SizedBox(height: 2),
-                Text("Select location/enter manually",
-                    style: AppTextStyles.text5_12),
-
-                const SizedBox(height: 16),
-
-                // Search box
-                Container(
-                  height: 44,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    // color: AppColors.whiteE9,
-                    border: Border.all(
-                      //  border style
-                      color: AppColors.whiteE9,
-                      // change to AppColors.borderGray if needed
-                      width: 1,
-                    ),
-                  ),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Row(
+    return Consumer<HomeViewModel>(builder: (context, viewModel, _) {
+      return SafeArea(
+        child: Column(
+          children: [
+            // Top location/search section
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(bottom: BorderSide(color: Colors.grey.shade300)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Top row with location and profile icon
+                  Row(
                     children: [
-                      SvgPicture.asset('assets/svgIcon/search_icon.svg'),
-                      SizedBox(width: 8),
-                      // Text("Search venues & events", style: TextStyle(color: Colors.grey)),
                       Expanded(
-                        child: TextField(
-                          decoration: InputDecoration(
-                            hintText: "Search venues & events",
-                            hintStyle: AppTextStyles.text4_16,
-                            border: InputBorder.none,
-                            // remove default underline
-                            isDense: true,
-                          ),
-                          style: TextStyle(fontSize: 14),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset('assets/svgIcon/location.svg'),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                viewModel.currentAddress.isEmpty
+                                    ? "Locate Me"
+                                    : viewModel.currentAddress,
+                                style: AppTextStyles.text7_16
+                                    .copyWith(color: AppColors.black37),maxLines: 1,overflow: TextOverflow.ellipsis,),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(left: 5.0, top: 3,right: 10),
+                              child: SvgPicture.asset(
+                                  'assets/svgIcon/drop_down_icon.svg'),
+                            ),                        ],
                         ),
                       ),
+
+                      Row(
+                        children: [
+                          InkWell(
+                              onTap: () {
+                                push(widget: NotificationScreen());
+                              },
+                              child: SvgPicture.asset(
+                                  'assets/svgIcon/notification_icon.svg')),
+                          const SizedBox(width: 12),
+                          CircleAvatar(
+                            radius: 16,
+                            // backgroundImage: AssetImage('assets/images/profile.png'),
+                          ),
+                        ],
+                      )
+
                     ],
                   ),
-                ),
+                  // const SizedBox(height: 2),
+                  Text("Select location/enter manually",
+                      style: AppTextStyles.text5_12),
 
-                const SizedBox(height: 15),
+                  const SizedBox(height: 16),
 
-                // Radius Slider
-                Row(
-                  children: [
-                    SvgPicture.asset('assets/svgIcon/radius_icon.svg'),
-                    const SizedBox(width: 4),
-                    Text("Radius",
-                        style: AppTextStyles.text4_16.copyWith(fontSize: 14)),
-                    // const SizedBox(width: 4),
-                    Expanded(
-                      child: Slider(
-                        value: 10,
-                        min: 0,
-                        max: 100,
-                        activeColor: Color(0xFF514EA1),
-                        onChanged: (val) {},
+                  // Search box
+                  Container(
+                    height: 44,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      // color: AppColors.whiteE9,
+                      border: Border.all(
+                        //  border style
+                        color: AppColors.whiteE9,
+                        // change to AppColors.borderGray if needed
+                        width: 1,
                       ),
                     ),
-                    Text("10 Mil",
-                        style: AppTextStyles.text6_14
-                            .copyWith(color: AppColors.grayAF)),
-                  ],
-                ),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset('assets/svgIcon/search_icon.svg'),
+                        SizedBox(width: 8),
+                        // Text("Search venues & events", style: TextStyle(color: Colors.grey)),
+                        Expanded(
+                          child: TextField(
+                            decoration: InputDecoration(
+                              hintText: "Search venues & events",
+                              hintStyle: AppTextStyles.text4_16,
+                              border: InputBorder.none,
+                              // remove default underline
+                              isDense: true,
+                            ),
+                            style: AppTextStyles.text5_16,
+                            onChanged: viewModel.updateSearchQuery,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
 
-                Text("Nothing Found", style: AppTextStyles.text5_12),
-              ],
+                  const SizedBox(height: 15),
+
+                  // Radius Slider
+                  Row(
+                    children: [
+                      SvgPicture.asset('assets/svgIcon/radius_icon.svg'),
+                      const SizedBox(width: 4),
+                      Text("Radius",
+                          style: AppTextStyles.text4_16.copyWith(fontSize: 14)),
+                      // const SizedBox(width: 4),
+                      Expanded(
+                        child: Slider(
+                          value: viewModel.radius,
+                          min: 0,
+                          max: 100,
+                          activeColor: Color(0xFF514EA1),
+                          onChanged: (val) {
+                            viewModel.updateRadius(val);
+                          },
+                        ),
+                      ),
+                      Text("${viewModel.radius.toStringAsFixed(2)} Mil",
+                          style: AppTextStyles.text6_14
+                              .copyWith(color: AppColors.grayAF)),
+                    ],
+                  ),
+
+                  Text("Nothing Found", style: AppTextStyles.text5_12),
+                ],
+              ),
             ),
-          ),
 
-          viewModel.permissionGranted
-              ? _buildMap(viewModel.currentLocation ?? LatLng(0,0))
-              : _buildPermissionPrompt(context),
-          // Enable location section
-          // _buildMap(/*viewModel.currentLocation!*/)
-        ],
-      ),
-    );
+            viewModel.permissionGranted
+                ? _buildMap(viewModel.currentLocation ?? LatLng(0, 0))
+                : _buildPermissionPrompt(context),
+            // Enable location section
+            // _buildMap(/*viewModel.currentLocation!*/)
+          ],
+        ),
+      );
+    });
   }
 
   Widget _buildPermissionPrompt(BuildContext context) {
@@ -195,77 +218,77 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   Widget _buildMap(LatLng? location) {
     return Expanded(
         child: Stack(children: [
-          location == null
-              ? const Center(child: CircularProgressIndicator())
-              : GoogleMap(
-        initialCameraPosition: CameraPosition(
-          target: viewModel.currentLocation ?? const LatLng(0, 0),
-          zoom: 14,
-        ),
-        // markers: {...}, // Your custom markers
-        onMapCreated: (GoogleMapController controller) {
-          if (mounted) {
-            setState(() {
-              mapController = controller;
-            });
-          }
-        },
-        myLocationEnabled: true,
-        myLocationButtonEnabled: true,
-        zoomControlsEnabled: false,
-      ),
+      location == null
+          ? const Center(child: CircularProgressIndicator())
+          : GoogleMap(
+              initialCameraPosition: CameraPosition(
+                target: viewModel.currentLocation ?? const LatLng(0, 0),
+                zoom: 14,
+              ),
+              markers: viewModel.markers, // Your custom markers
+              onMapCreated: (GoogleMapController controller) {
+                if (mounted) {
+                  setState(() {
+                    mapController = controller;
+                  });
+                }
+              },
+              myLocationEnabled: true,
+              myLocationButtonEnabled: true,
+              zoomControlsEnabled: false,
+            ),
 
       /// Bottom carousel over map
       Positioned(
         bottom: 16,
         left: 0,
         right: 0,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Nearby Venues", style: AppTextStyles.text7_14),
-                  InkWell(
-                    onTap: () {
-                      push(widget: VenueListScreen());
-                    },
-                    child: Text("See All",
-                        style: AppTextStyles.text7_14
-                            .copyWith(color: AppColors.primaryColor)),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 11),
-            SizedBox(
-              height: 100,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: 5,
+        child: Container(
+          // color: AppColors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              viewModel.venueList.isNotEmpty ?
+              Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemBuilder: (context, index) => _venueCard(index),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text("Nearby Venues", style: AppTextStyles.text7_14),
+                    InkWell(
+                      onTap: () {
+                        push(widget: VenueListScreen(venueList: viewModel.venueList,));
+                      },
+                      child: Text("See All",
+                          style: AppTextStyles.text7_14
+                              .copyWith(color: AppColors.primaryColor)),
+                    ),
+                  ],
+                ),
+              ):SizedBox.shrink(),
+              const SizedBox(height: 11),
+              SizedBox(
+                height: 100,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: viewModel.venueList.length,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemBuilder: (context, index) => _venueCard(index),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       )
     ]));
   }
 
   Widget _venueCard(int index) {
+    var venue = viewModel.venueList[index];
     return InkWell(
       onTap: () {
         showVenueDialog(
-            context,
-            Venue(
-                name: 'The Urban Loft Studio',
-                imageUrl: 'assets/images/img1.png',
-                checkInCount: 57,
-                distance: '4 miles away'));
+            context,viewModel.venueList[index]);
       },
       child: Container(
         width: 180,
@@ -285,7 +308,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                 SizedBox(
                   width: 6,
                 ),
-                Text("The Rooftop Bar",
+                Text(venue.venueName ?? '',
                     style: AppTextStyles.text6_14
                         .copyWith(color: AppColors.black37)),
               ],
@@ -305,7 +328,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                 SizedBox(
                   width: 6,
                 ),
-                Flexible(child: Text("154 checked-in · 0.8mi")),
+                Flexible(child: Text("${venue.totalCheckedInUsers} checked-in · ${venue.distanceInMiles?.toStringAsFixed(2)}mi")),
               ],
             ),
           ],
