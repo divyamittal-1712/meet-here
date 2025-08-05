@@ -12,6 +12,7 @@ import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 
 import '../../constants/app_text_style.dart';
 import '../message/message.dart';
+import '../prompt screen/prompt_screen.dart';
 import 'dialog/filter_bottom_sheet.dart';
 
 class UserProfilesScreen extends StatefulWidget {
@@ -115,16 +116,17 @@ class _UserProfilesScreenState
 
                       final card = viewModel.checkInUser[previousIndex];
 
-                      viewModel.removeCard(previousIndex);
+                      // viewModel.removeCard(previousIndex);
 
                       if (direction == CardSwiperDirection.right) {
                         Future.delayed(Duration(milliseconds: 100), () {
-                          viewModel.addCardToEnd(card);
+                          // viewModel.addCardToEnd(card);
                           // Trigger rebuild after delay
                           // swiperKeyNotifier.value = ValueKey(viewModel.cards.map((e) => e['name']).join(','));
                         });
                       } else {
                         print("Left Click");
+                        push(widget: PromptScreen());
                       }
 
                       // Force CardSwiper to rebuild
