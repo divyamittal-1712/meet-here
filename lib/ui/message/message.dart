@@ -340,14 +340,18 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
   @override
   void initState(){
     WidgetsBinding.instance.addPostFrameCallback((_){
-      _loadMessages();
+      if (mounted) {
+        _loadMessages();
+      }
     });
     super.initState();
   }
   void _loadMessages() {
+    if (!mounted) return;
+
     int type = selectedTab == 0 ? 1 : 2; // 1 for sent, 2 for received
     viewModel.callGetConnectionRequests(queryData: {
-      'venue_id': 34, // Replace with actual venue ID
+      'venue_id': venueId,
       'type': type
     });
   }
@@ -712,7 +716,7 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
                           child: MessageCard(
                             name: request.userName ?? "Unknown User",
                             age: request.age ?? 0,
-                            prompt:  "Meet me at the bar!",
+                            prompt:  request.interactionPrompt?? "",
                             status: _getMessageStatus(request.status),
                             seenText: request.isRead == 1 ? "Seen" : "Delivered",
                             isMessage: request.status == 1,
@@ -767,18 +771,36 @@ class _MessageState extends BaseState<Message,MessageViewModel> implements Messa
     //     duration: Duration(seconds: 3),
     //   ),
     // );
-    SnackBarHelper.showNewErrorMessageDialog(context, message);
+    if(mounted){
+      try{
+        SnackBarHelper.showNewErrorMessageDialog(context, message);
+      }catch(e){
+        print("Error showing error dialog: $e");
+        if(mounted){
+          SnackBarHelper.showNewErrorMessageDialog(context, message);
+        }
+      }
+    }
   }
 
   @override
   void showSuccess(String message) {
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   SnackBar(
-    //     content: Text(message),
-    //     backgroundColor: Colors.green,
-    //     duration: Duration(seconds: 2),
-    //   ),
-    // );
-    SnackBarHelper.showNewSuccessMessageDialog(context, message);
+    if (mounted) {
+      try {
+        SnackBarHelper.showNewSuccessMessageDialog(context, message);
+      } catch (e) {
+        print("Error showing success dialog: $e");
+        // Fallback to basic snackbar if helper fails
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(message),
+              backgroundColor: Colors.green,
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      }
+    }
   }
 }
