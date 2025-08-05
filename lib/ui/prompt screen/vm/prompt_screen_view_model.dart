@@ -1,6 +1,7 @@
 import 'package:base_flutter/base/base_view_model.dart';
-import 'package:base_flutter/data/models/prompt/prompt_response.dart';
+import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
 import 'package:base_flutter/data/network/api_response.dart';
+import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/device_type.dart';
 
 import '../navigator/prompt_screen_navigator.dart';
@@ -8,44 +9,94 @@ import '../navigator/prompt_screen_navigator.dart';
 class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
-  List<Prompts> promptData=[];
 
-  ApiResponse<PromptResponse> promptResponse = ApiResponse.stopped();
+  List<InteractionPrompts> interactionPromptData = [];
+  ApiResponse<InteractionPromptResponse> interactionPromptResponse = ApiResponse.stopped();
 
+  Future<void> callGetInteractionPrompt() async {
+    print("=== STARTING API CALL ===");
 
-  Future<void> callGetPrompts() async {
     String? deviceType = await getDeviceType();
-    print("deviceType: $deviceType");
+    print("Device type: $deviceType");
 
-    _setPromptResponse(ApiResponse.loading());
+    // Set loading state
+    _isLoading = true;
+    interactionPromptResponse = ApiResponse.loading();
+    notifyListeners();
+    print("Loading state set to true, notified listeners");
 
     try {
-      final response = await webApi.getPrompts();
-      print("Faq data is: $response");
+      print("Making API call...");
+      final response = await webApi.getInteractionPrompt();
+      print("API call completed successfully");
+      print("Response received: ${response.toString()}");
 
-      // ✅ Call the success handler
-      onPromptSuccess(response);
+      // Process the response
+      onInteractionPromptSuccess(response);
+
     } catch (e) {
-      _setPromptResponse(ApiResponse.error(e.toString()));
-      getNavigator().onError(e.toString());
+      print("ERROR in API call: $e");
+      _isLoading = false;
+      interactionPromptResponse = ApiResponse.error(e.toString());
+      notifyListeners();
+
+      // Notify UI about error
+      if (getNavigator() != null) {
+        getNavigator()!.onError(e.toString());
+      }
     }
   }
 
-  _setPromptResponse(ApiResponse<PromptResponse> response) {
-    promptResponse = response;
-    notifyListeners();
-  }
+  void onInteractionPromptSuccess(InteractionPromptResponse response) {
+    print("=== SUCCESS HANDLER ===");
 
-  onPromptSuccess(PromptResponse response) async {
-    _setPromptResponse(ApiResponse.completed(response));
-    promptData = response.prompts ?? [];
-    _isLoading=false;
-    notifyListeners();
-  }
+    // Extract the data
+    final prompts = response.interactionPrompts ?? [];
+    print("Extracted ${prompts.length} prompts from response");
 
-  onPromptError(String message) {
+    // Log each prompt for debugging
+    for (int i = 0; i < prompts.length; i++) {
+      print("Prompt $i: ${prompts[i].messageText}");
+    }
+
+    // Update state
+    interactionPromptData = prompts;
     _isLoading = false;
-    _setPromptResponse(ApiResponse.error(message));
-    getNavigator().onError(message);
+    interactionPromptResponse = ApiResponse.completed(response);
+
+    print("Updated state:");
+    print("- isLoading: $_isLoading");
+    print("- promptData length: ${interactionPromptData.length}");
+    print("- response status: ${interactionPromptResponse.status}");
+
+    // Notify UI to rebuild
+    notifyListeners();
+    print("Notified listeners - UI should rebuild now");
+    print("=== SUCCESS HANDLER COMPLETE ===");
+  }
+
+  // Helper methods
+  void retryLoadPrompts() {
+    print("Retrying to load prompts...");
+    callGetInteractionPrompt();
+  }
+
+  InteractionPrompts? getPromptByIndex(int index) {
+    if (index >= 0 && index < interactionPromptData.length) {
+      return interactionPromptData[index];
+    }
+    return null;
+  }
+
+  bool get hasPrompts => interactionPromptData.isNotEmpty;
+
+  // Debug method to check current state
+  void printCurrentState() {
+    print("=== CURRENT STATE ===");
+    print("isLoading: $_isLoading");
+    print("promptData length: ${interactionPromptData.length}");
+    print("response status: ${interactionPromptResponse.status}");
+    print("hasPrompts: $hasPrompts");
+    print("====================");
   }
 }
