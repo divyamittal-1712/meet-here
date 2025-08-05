@@ -52,7 +52,7 @@ class _VenueListScreenState extends BaseState<VenueListScreen,VenueListViewModel
           final venue = venues[index];
           return InkWell(
             onTap: (){
-              push(widget: VenueDetailScreen());
+              push(widget: VenueDetailScreen(venueId: venue.id,));
             },
             child: Container(
               decoration: BoxDecoration(

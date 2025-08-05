@@ -270,8 +270,8 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
 
     webApi
         .getDashboard(
-            queryData: {"lat": currentLocation?.latitude, "long": currentLocation?.longitude, "radius": radius, "search": searchQuery})
-        .then((value) => onLoginSuccess(value))
+            queryData: {"lat": 28.459902/*currentLocation?.latitude*/, "long": 77.077301/*currentLocation?.longitude*/, "radius": radius, "search": searchQuery})
+        .then((value) => onDashboardSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }
 
@@ -280,7 +280,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
     notifyListeners();
   }
 
-  onLoginSuccess(DashboardResponse response) async {
+  onDashboardSuccess(DashboardResponse response) async {
     _setDashboardResponse(ApiResponse.completed(response));
     venueList = response.venueList ?? [];
     await loadMarkers(); // 💥 Load markers after getting venue data

@@ -10,6 +10,10 @@ class ApiEndPoints {
   static const String userProfile_POST = "app/user-basic-profile";
   static const String userProfile_GET = "app/user-basic-profile";
   static const String dashboard = "app/dashboard";
+  static const String venueDetails = "app/venue-details";
+  static const String checkInOutVenue = "app/check-in-out-venue";
+  static const String startConnecting = "app/start-connecting";
+  static const String connectionRequest = "app/connect-request";
 
   static const String faq="app/faq";
   static const String deactivate="app/account-status";
