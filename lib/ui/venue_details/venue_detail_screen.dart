@@ -251,8 +251,7 @@ class _VenueDetailScreenState
               textStyle:
                   AppTextStyles.text7_14.copyWith(color: AppColors.white),
               onPressed: () {
-                viewModel.callUserCheckInOut();
-
+                pushReplace(widget: UserProfilesScreen(venueId: viewModel.venueId,));
               },
             ),
           ),
@@ -336,8 +335,5 @@ class _VenueDetailScreenState
     throw UnimplementedError();
   }
 
-  @override
-  void navigateToPage() {
-    pushReplace(widget: UserProfilesScreen(venueId: viewModel.venueId,));
-  }
+
 }

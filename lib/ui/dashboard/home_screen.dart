@@ -288,7 +288,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
     return InkWell(
       onTap: () {
         showVenueDialog(
-            context,viewModel.venueList[index]);
+            context,viewModel.venueList[index],viewModel);
       },
       child: Container(
         width: 180,
