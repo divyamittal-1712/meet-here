@@ -2,6 +2,7 @@ import 'package:base_flutter/data/models/account_status/account_status_request.d
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/dashboard/dashboard_response.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
+import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
 import 'package:base_flutter/data/models/login/login_request.dart';
 import 'package:base_flutter/data/models/notification/notification_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
@@ -15,6 +16,7 @@ abstract class WebApi {
   Future<String> login(LoginRequest request);
   Future<OTPVerifyResponse> otpVerify(OTPVerifyRequest request);
   Future<FaqResponse> getFaq();
+  Future<InteractionPromptResponse> getInteractionPrompt();
   Future<PromptResponse> getPrompts();
   Future<String> deactivateAccount(AccountStatusRequest request);
   Future<String> notificationRequest(NotificationRequest request);

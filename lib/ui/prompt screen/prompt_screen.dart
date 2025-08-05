@@ -3,6 +3,7 @@ import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/helpers/snack_bar_helper.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/text_view.dart';
@@ -22,12 +23,41 @@ class PromptScreen extends StatefulWidget {
 class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
     implements PromptScreenNavigator {
   int? selectedIndex;
+  bool _isLocalLoading = true;  // Local loading state
+  List<dynamic> _localPrompts = []; // Local prompts data
 
   @override
   void initState() {
     super.initState();
     viewModel.setNavigator(this);
-    viewModel.callGetPrompts();
+    _loadPrompts();
+  }
+
+  Future<void> _loadPrompts() async {
+    print("=== LOADING PROMPTS ===");
+    setState(() {
+      _isLocalLoading = true;
+    });
+
+    try {
+      await viewModel.callGetInteractionPrompt();
+
+      // Manually copy the data after successful load
+      setState(() {
+        _localPrompts = List.from(viewModel.interactionPromptData);
+        _isLocalLoading = false;
+      });
+
+      print("Local state updated:");
+      print("- _isLocalLoading: $_isLocalLoading");
+      print("- _localPrompts length: ${_localPrompts.length}");
+
+    } catch (e) {
+      setState(() {
+        _isLocalLoading = false;
+      });
+      onError(e.toString());
+    }
   }
 
   @override
@@ -50,133 +80,194 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
         ),
         title: Text("SEND A PROMPT", style: AppTextStyles.text5_20),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 20),
+      body: _buildBodyContent(),
+    );
+  }
 
-            /// User info preview
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Stack(
-                  children: [
-                    ClipOval(
-                      child: Image.asset(
-                        "assets/images/one.jpg",
-                        height: 72,
-                        width: 72,
-                        fit: BoxFit.cover,
+  Widget _buildBodyContent() {
+    print("=== UI BUILD ===");
+    print("_isLocalLoading: $_isLocalLoading");
+    print("_localPrompts length: ${_localPrompts.length}");
+    print("================");
+
+    // Show loading
+    if (_isLocalLoading) {
+      return const Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(height: 16),
+            Text("Loading prompts..."),
+          ],
+        ),
+      );
+    }
+
+    // Show empty state
+    if (_localPrompts.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.refresh,
+              size: 64,
+              color: Colors.grey[400],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              "No prompts found. Tap to retry.",
+              style: AppTextStyles.text5_16Satoshi?.copyWith(
+                color: Colors.grey[600],
+              ) ?? TextStyle(color: Colors.grey[600]),
+            ),
+            const SizedBox(height: 16),
+            AppButton(
+              text: "RETRY",
+              onPressed: _loadPrompts,
+              height: 48,
+              width: 120,
+            ),
+          ],
+        ),
+      );
+    }
+
+    // Show content
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 20),
+
+          /// User info preview
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  ClipOval(
+                    child: Image.asset(
+                      "assets/images/one.jpg",
+                      height: 72,
+                      width: 72,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned(
+                    right: 5,
+                    bottom: 7,
+                    child: Container(
+                      height: 14,
+                      width: 14,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.greenColor,
+                        border: Border.all(color: AppColors.white),
                       ),
                     ),
-                    Positioned(
-                      right: 5,
-                      bottom: 7,
-                      child: Container(
-                        height: 14,
-                        width: 14,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.greenColor,
-                          border: Border.all(color: AppColors.white),
-                        ),
-                      ),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("Sophie, 24", style: AppTextStyles.text7_18B),
+                    Text(
+                      "Ut vero cum explicabo cumque earum\nrerum. Rerum eum dignissimos...",
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                      style: AppTextStyles.text4_14?.copyWith(
+                        color: AppColors.gray80,
+                      ) ?? TextStyle(color: AppColors.gray80),
                     ),
                   ],
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("Sophie, 24", style: AppTextStyles.text7_18B),
-                      Text(
-                        "Ut vero cum explicabo cumque earum\nrerum. Rerum eum dignissimos...",
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 2,
-                        style: AppTextStyles.text4_14.copyWith(
-                          color: AppColors.gray80,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-
-            /// Section title
-            Text(
-              "Select Prompt",
-              style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
-            ),
-            const SizedBox(height: 20),
-
-            /// Prompt chip builder
-            Builder(
-              builder: (context) {
-                final status = viewModel.promptResponse.status;
-
-                switch (status) {
-                  case Status.LOADING:
-                    return const Center(child: CircularProgressIndicator());
-                  case Status.ERROR:
-                    return Text(
-                      "Failed to load prompts.",
-                      style: AppTextStyles.text4_14.copyWith(color: Colors.red),
-                    );
-                  case Status.COMPLETED:
-                    if (viewModel.promptData.isEmpty) {
-                      return const Text("No prompts available.");
-                    }
-
-                    return Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: List.generate(viewModel.promptData.length, (index) {
-                        final prompt = viewModel.promptData[index];
-                        return SuggestionChip(
-                          text: prompt.categoryName ?? "",
-                          isSelected: selectedIndex == index,
-                          onTap: () {
-                            setState(() {
-                              selectedIndex = index;
-                            });
-                          },
-                        );
-                      }),
-                    );
-
-                  default:
-                    return const SizedBox(); // Initial state
-                }
-              },
-            ),
-
-            const Spacer(),
-
-            /// Send prompt button
-            if (selectedIndex != null)
-              Center(
-                child: AppButton(
-                  text: "SEND A PROMPT MESSAGE",
-                  onPressed: () {
-                    final selectedPrompt = viewModel.promptData[selectedIndex!];
-                    print("Sending prompt: ${selectedPrompt.categoryName}");
-                    // TODO: Implement actual sending logic
-                  },
-                  height: 56,
-                  width: 370,
-                ),
               ),
+            ],
+          ),
+          const SizedBox(height: 20),
 
-            const SizedBox(height: 40),
+          /// Section title
+          Text(
+            "Select Prompt",
+            style: AppTextStyles.text7_14.copyWith(color: AppColors.black) ??
+                TextStyle(color: AppColors.black),
+          ),
+          const SizedBox(height: 20),
+
+          /// Prompt chips
+          Expanded(
+            child: SingleChildScrollView(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: List.generate(_localPrompts.length, (index) {
+                  final prompt = _localPrompts[index];
+                  final text = prompt.messageText ?? "Prompt ${index + 1}";
+
+                  return SuggestionChip(
+                    text: text,
+                    isSelected: selectedIndex == index,
+                    onTap: () {
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                      print("Selected prompt $index: $text");
+                    },
+                  );
+                }),
+              ),
+            ),
+          ),
+
+          /// Send prompt button
+          if (selectedIndex != null) ...[
+            const SizedBox(height: 20),
+            Center(
+              child: AppButton(
+                text: "SEND A PROMPT MESSAGE",
+                onPressed: () {
+                  final selectedPrompt = _localPrompts[selectedIndex!];
+                  print("Sending prompt: ${selectedPrompt.messageText}");
+
+                  // Show success message
+                  // ScaffoldMessenger.of(context).showSnackBar(
+                  //   SnackBar(
+                  //     content: Text("Prompt sent successfully!"),
+                  //     backgroundColor: AppColors.greenColor,
+                  //   ),
+                  // );
+                  SnackBarHelper.showNewSuccessMessageDialog(context, "Prompt Sent successfully!");
+                },
+                height: 56,
+                width: double.infinity,
+              ),
+            ),
           ],
-        ),
+
+          const SizedBox(height: 40),
+        ],
       ),
     );
+  }
+
+  // Error handling method from Navigator interface
+  @override
+  void onError(String error) {
+    if (mounted) {
+      SnackBarHelper.showNewErrorMessageDialog(context, "Error: $error");
+      // ScaffoldMessenger.of(context).showSnackBar(
+      //   SnackBar(
+      //     content: Text("Error: $error"),
+      //     backgroundColor: Colors.red,
+      //   ),
+      // );
+    }
   }
 
   @override

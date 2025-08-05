@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
+import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
 import 'package:base_flutter/data/models/login/login_request.dart';
 import 'package:base_flutter/data/models/notification/notification_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
@@ -173,6 +174,35 @@ class WebApiImpl implements WebApi {
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<InteractionPromptResponse> getInteractionPrompt() async {
+    try {
+      // `response` is ApiResponse from your ApiService
+      final rawResponse = await _apiService.getResponse(ApiEndPoints.interactionPrompts);
+
+      print("Response: $rawResponse");
+
+      if (rawResponse is Map<String, dynamic>) {
+        final jsonData = InteractionPromptResponse.fromJson(rawResponse);
+        print("JSON: $jsonData");
+        return jsonData;
+      } else if (rawResponse is ApiResponse) {
+        final map = rawResponse.data;
+        if (map is Map<String, dynamic>) {
+          final jsonData = InteractionPromptResponse.fromJson(map);
+          print("Parsed FAQ Data: $jsonData");
+          return jsonData;
+        } else {
+          throw Exception("ApiResponse data is not a map");
+        }
+      } else {
+        throw Exception("Unexpected response format");
+      }
+    } catch (e) {
+      print("error msg $e");
       rethrow;
     }
   }

@@ -17,4 +17,5 @@ class ApiEndPoints {
   static const String prompt="app/prompts-categories";
   static const String notification="app/toggle-notification";
   static const String editUserImage="app/profile/update-profile-image";
+  static const String interactionPrompts="app/interactions-prompts";
 }
