@@ -238,5 +238,15 @@ class WebApiImpl implements WebApi {
       rethrow;
     }
   }
-
+  @override
+  Future<String> changeNumber() async {
+    try {
+      dynamic response =
+      await _apiService.sendRequest(ApiEndPoints.changeNumber,{});
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

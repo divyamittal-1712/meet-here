@@ -25,4 +25,5 @@ class ApiEndPoints {
   static const String sendInteractionPrompt="app/connect-request";
   static const String messageRequest="app/requests";
   static const String acceptRejectRequest = "/app/accept-reject-request";
+  static const String changeNumber="app/change-mobile";
 }
