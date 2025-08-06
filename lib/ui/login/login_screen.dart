@@ -184,6 +184,7 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
     push(widget: CodeVerificationScreen(
       type: "login",
       phoneNumber: viewModel.phoneController.text.trim(),
+      isEdit: false,
     ));
   }
 }
