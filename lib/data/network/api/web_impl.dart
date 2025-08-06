@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:base_flutter/data/models/accept_reject_message_request/accept_reject_message.dart';
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
+import 'package:base_flutter/data/models/chat_history_response/chat_history_response.dart';
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
 import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
@@ -11,6 +12,8 @@ import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
 import 'package:base_flutter/data/models/prompt/prompt_response.dart';
 import 'package:base_flutter/data/models/request_response/request_response.dart';
+import 'package:base_flutter/data/models/send_message_request/send_message_request.dart';
+import 'package:base_flutter/data/models/update_number/update_number_request.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_request.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 import 'package:base_flutter/data/network/api/web.dart';
@@ -221,7 +224,7 @@ class WebApiImpl implements WebApi {
   Future<RequestResponse> getConnectionRequests({Map<String, dynamic>? queryData}) async {
     try {
       dynamic response =
-      await _apiService.getResponse(ApiEndPoints.messageRequest);
+      await _apiService.getResponse(ApiEndPoints.messageRequest,queryString: queryData);
       final jsonData = RequestResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
@@ -239,13 +242,47 @@ class WebApiImpl implements WebApi {
     }
   }
   @override
-  Future<String> changeNumber() async {
+  Future<String> changeNumber(UpdateNumberRequest request) async {
     try {
       dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.changeNumber,{});
+      await _apiService.sendRequest(ApiEndPoints.changeNumber,request);
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<String> resendOTP(UpdateNumberRequest request) async {
+    try {
+      dynamic response =
+      await _apiService.sendRequest(ApiEndPoints.resendOTP,request);
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<ChatResponse> getUserChats({Map<String, dynamic>? queryData}) async {
+    try {
+      // `response` is ApiResponse from your ApiService
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.getUserChats,queryString: queryData);
+      final jsonData = ChatResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
+    } catch (e) {
+      print("error msg $e");
+      rethrow;
+    }
+  }
+  @override
+  Future<String> sendMessageRequest(SendMessageRequest request)async{
+    try{
+      dynamic response=await _apiService.sendRequest(ApiEndPoints.sendMessage, request);
+      final jsonData=(response as ApiResponse).message ?? "";
+      return jsonData;
+    }catch (e){
       rethrow;
     }
   }

@@ -182,7 +182,7 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
   @override
   void navigateToOtpVerify() {
     push(widget: CodeVerificationScreen(
-      type: "login",
+      type: "edit",
       phoneNumber: viewModel.phoneController.text.trim(),
       isEdit: false,
     ));

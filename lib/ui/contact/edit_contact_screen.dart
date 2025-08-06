@@ -26,24 +26,24 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
   AppBarWidget? buildAppBar() {
     return null;
   }
-  final phoneController = TextEditingController();
+  // final phoneController = TextEditingController();
   bool isButtonEnabled = false;
 
   @override
   void initState() {
     super.initState();
-    phoneController.addListener(_onTextChanged);
+    viewModel.phoneController.addListener(_onTextChanged);
   }
 
   void _onTextChanged() {
     setState(() {
-      isButtonEnabled = phoneController.text.trim().isNotEmpty;
+      isButtonEnabled = viewModel.phoneController.text.trim().isNotEmpty;
     });
   }
 
   @override
   void dispose() {
-    phoneController.dispose();
+    viewModel.phoneController.dispose();
     super.dispose();
   }
 
@@ -78,7 +78,7 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
                   AppInputField(
                     label: 'Phone Number',
                     hint: 'Enter new phone number',
-                    controller: phoneController,
+                    controller: viewModel.phoneController,
                     prefixText: '+44 |',
                     isRequired: true,
                     keyboardType: TextInputType.number,
@@ -95,14 +95,16 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
               width: double.infinity,
               onPressed: isButtonEnabled
                   ? () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CodeVerificationScreen(type: "edit",phoneNumber: "",isEdit: true,),
-                  ),
-                );
+                print("Phone number: ${viewModel.phoneController.text}");
+                print("isValid: ${viewModel.isPhoneValid}");
+                if (viewModel.isPhoneValid) {
+                  viewModel.callUpdateNumberApi();
+                } else {
+                  print("Phone number is not valid");
+                }
               }
                   : null,
+
             ),
           ),
         ],
@@ -123,5 +125,14 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
     throw UnimplementedError();
+  }
+
+  @override
+  void navigateToOtpVerify() {
+    push(widget: CodeVerificationScreen(
+      type: "login",
+      phoneNumber: viewModel.phoneController.text.trim(),
+      isEdit: false,
+    ));
   }
 }

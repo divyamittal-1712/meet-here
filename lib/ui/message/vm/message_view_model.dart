@@ -1,15 +1,22 @@
 import 'package:base_flutter/base/base_view_model.dart';
 import 'package:base_flutter/data/models/accept_reject_message_request/accept_reject_message.dart';
+import 'package:base_flutter/data/models/chat_history_response/chat_history_response.dart';
 import 'package:base_flutter/data/models/request_response/request_response.dart';
+import 'package:base_flutter/data/models/send_message_request/send_message_request.dart';
 import 'package:base_flutter/data/network/api_response.dart';
 import 'package:base_flutter/ui/message/navigator/message_navigator.dart';
+import 'package:flutter/cupertino.dart';
 
 class MessageViewModel extends BaseViewModel<MessageNavigator> {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
   List<Requests> requestData = [];
-
+  List<ChatHistory> chatHistory=[];
+  final messageController=TextEditingController();
+  bool? isCustomMessage;
   ApiResponse<RequestResponse> requestResponse = ApiResponse.stopped();
+  ApiResponse<ChatResponse> chatResponse = ApiResponse.stopped();
+  ApiResponse<String> userSendResponse = ApiResponse.stopped();
 
   Future<void> callGetConnectionRequests({Map<String, dynamic>? queryData}) async {
     _isLoading = true;
@@ -127,5 +134,61 @@ class MessageViewModel extends BaseViewModel<MessageNavigator> {
         print("Navigator error (widget may be unmounted): $navigatorError");
       }
     }
+  }
+  Future<void> callGetUserChats({Map<String, dynamic>? queryData}) async {
+    _isLoading = true;
+    _setRequestResponse(ApiResponse.loading());
+    print("Query data is: $queryData");
+    try {
+      final response = await webApi.getUserChats(queryData: queryData);
+      print("Connection requests data is: $response");
+
+      onGetChatSuccess(response);
+    } catch (e) {
+      print("Error in callGetConnectionRequests: $e");
+      _isLoading = false;
+      _setChatResponse(ApiResponse.error(e.toString()));
+
+      // Only show error if navigator is available and context is still valid
+      try {
+        getNavigator().onError(e.toString());
+      } catch (navigatorError) {
+        print("Navigator error (widget may be unmounted): $navigatorError");
+      }
+    }
+  }
+  onGetChatSuccess(ChatResponse response) async {
+    _setChatResponse(ApiResponse.completed(response));
+    chatHistory = response.chatHistory ?? [];
+    _isLoading = false;
+    notifyListeners();
+  }
+  _setChatResponse(ApiResponse<ChatResponse> response) {
+    chatResponse = response;
+    notifyListeners();
+  }
+  int? userId;
+  int? venueId;
+  ApiResponse<String> sendMessageResponse = ApiResponse.stopped();
+
+  Future<void> sendMessageRequest({int? interactionPromptId}) async {
+    _setSendResponse(ApiResponse.loading());
+    notifyListeners();
+    webApi.sendMessageRequest(SendMessageRequest(venueId: venueId!, toUserId: userId!, message: messageController.text.trim(), interactionPromptId: interactionPromptId!, isCustomMessage: isCustomMessage!)).then((value) => onSendResponseSuccess(value))
+        .onError((error, stackTrace) => onError(error.toString()));
+  }
+  _setSendResponse(ApiResponse<String> response) {
+    userSendResponse = response;
+    notifyListeners();
+  }
+
+  onSendResponseSuccess(String response) async {
+    _setSendResponse(ApiResponse.completed(response));
+    isCustomMessage=true;
+  }
+
+  onError(String message) {
+    _setSendResponse(ApiResponse.error(message));
+    getNavigator().onError(message);
   }
 }

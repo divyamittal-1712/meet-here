@@ -1,5 +1,6 @@
 import 'package:base_flutter/data/models/accept_reject_message_request/accept_reject_message.dart';
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
+import 'package:base_flutter/data/models/chat_history_response/chat_history_response.dart';
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/dashboard/dashboard_response.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
@@ -10,6 +11,8 @@ import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
 import 'package:base_flutter/data/models/prompt/prompt_response.dart';
 import 'package:base_flutter/data/models/request_response/request_response.dart';
+import 'package:base_flutter/data/models/send_message_request/send_message_request.dart';
+import 'package:base_flutter/data/models/update_number/update_number_request.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_request.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 import 'package:base_flutter/data/models/venue_details/venue_detail_response.dart';
@@ -33,10 +36,13 @@ abstract class WebApi {
   Future<DashboardResponse> getDashboard();
   Future<String> logout();
   Future<String> sendConnectRequest(ConnectionAcceptRejectRequest request);
+  Future<String> sendMessageRequest(SendMessageRequest request);
   Future<RequestResponse> getConnectionRequests({Map<String, dynamic>? queryData});
   Future<String> acceptRejectRequest(AcceptRejectRequest request);
   Future<VenueDetailResponse> getVenueDetails();
   Future<String> userCheckInOut(UserCheckInOutRequest request);
   Future<StartUserConnectionResponse> startConnection();
-
+  Future<String> changeNumber(UpdateNumberRequest request);
+  Future<String> resendOTP(UpdateNumberRequest request);
+  Future<ChatResponse> getUserChats({Map<String,dynamic>? queryData});
 }

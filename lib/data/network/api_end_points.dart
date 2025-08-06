@@ -24,6 +24,9 @@ class ApiEndPoints {
   static const String interactionPrompts="app/interactions-prompts";
   static const String sendInteractionPrompt="app/connect-request";
   static const String messageRequest="app/requests";
-  static const String acceptRejectRequest = "/app/accept-reject-request";
+  static const String acceptRejectRequest = "app/accept-reject-request";
   static const String changeNumber="app/change-mobile";
+  static const String resendOTP="resend-otp";
+  static const getUserChats="app/user-chat-history";
+  static const sendMessage="app/send-chat-message";
 }

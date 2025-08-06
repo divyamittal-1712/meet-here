@@ -63,7 +63,8 @@ class _VenueDetailScreenState
             IconButton(
               icon: SvgPicture.asset('assets/svgIcon/message_icon.svg'),
               onPressed: () {
-                push(widget: Message());
+                print("Venue id is: ${viewModel.venueId}");
+                push(widget: Message(venueId: viewModel.venueId!,));
               },
             )
           ],

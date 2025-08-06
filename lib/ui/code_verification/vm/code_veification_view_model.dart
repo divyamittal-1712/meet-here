@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:base_flutter/data/models/otp_verify/otp_verify_request.dart';
 import 'package:base_flutter/data/models/otp_verify/otp_verify_response.dart';
+import 'package:base_flutter/data/models/update_number/update_number_request.dart';
 import 'package:base_flutter/ui/code_verification/navigator/code_verification_navigator.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -38,8 +39,14 @@ class CodeVerificationViewModel
   //   super.dispose();
   // }
 
-  void resendCode() {
+  Future<void> resendCode()async {
     startCountdown();
+    try{
+      String responseMessage=await webApi.resendOTP(UpdateNumberRequest(phoneNumber: phoneNumber??""));
+      getNavigator().onOTPResent(responseMessage);
+    }catch(e){
+      getNavigator().onError("Failed to send otp: $e");
+    }
   }
 
   bool isOtpValid = false;
@@ -81,5 +88,11 @@ class CodeVerificationViewModel
     _isLoading = false;
     _setOtpResponse(ApiResponse.error(message));
     getNavigator().onError(message);
+  }
+  @override
+  void dispose() {
+    _timer?.cancel();
+    otpController.dispose();
+    super.dispose();
   }
 }

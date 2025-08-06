@@ -4,6 +4,7 @@ import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/helpers/snack_bar_helper.dart';
 import 'package:base_flutter/ui/code_verification/navigator/code_verification_navigator.dart';
 import 'package:base_flutter/ui/code_verification/vm/code_veification_view_model.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
@@ -252,5 +253,13 @@ class _CodeVerificationScreenState
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
     throw UnimplementedError();
+  }
+
+  @override
+  void onOTPResent(String message) {
+    // TODO: implement onOTPResent
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
   }
 }
