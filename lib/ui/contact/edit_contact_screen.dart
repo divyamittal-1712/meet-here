@@ -102,9 +102,14 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
                 } else {
                   print("Phone number is not valid");
                 }
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CodeVerificationScreen(type: "edit",phoneNumber: "",isEdit: true,),
+                  ),
+                );
               }
                   : null,
-
             ),
           ),
         ],
