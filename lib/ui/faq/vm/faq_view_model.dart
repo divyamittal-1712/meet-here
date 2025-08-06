@@ -42,7 +42,7 @@ class FaqViewModel extends BaseViewModel<FAQNavigator> {
     notifyListeners();
   }
 
-  onLoginError(String message) {
+  onError(String message) {
     _isLoading = false;
     _setFaqResponse(ApiResponse.error(message));
     getNavigator().onError(message);

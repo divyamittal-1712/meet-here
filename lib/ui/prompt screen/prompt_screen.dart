@@ -1,7 +1,6 @@
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
-import 'package:base_flutter/data/models/connect_request/connect_request.dart';
 import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/helpers/snack_bar_helper.dart';
@@ -15,7 +14,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class PromptScreen extends StatefulWidget {
-  const PromptScreen({super.key});
+  final int? venueId;
+  final int? userId;
+  const PromptScreen({super.key,this.venueId,this.userId});
 
   @override
   State<PromptScreen> createState() => _PromptScreenState();
@@ -32,6 +33,8 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
     super.initState();
     viewModel.setNavigator(this);
     _loadPrompts();
+    viewModel.userId = widget.userId;
+    viewModel.venueId = widget.venueId;
   }
 
   Future<void> _loadPrompts() async {
@@ -244,13 +247,10 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                         ),
                       ),
                     );
-                    final connectRequest=ConnectRequest(venueId: 23, toUserId: 30, swipe: 1, interactionPromptId: selectedPrompt.id??1);
-                    final response=await viewModel.sendConnectRequest(connectRequest);
-                    pop();
+                    await viewModel.sendConnectRequest(interactionPromptId: selectedPrompt.id);
 
                   }catch(e){
-                        pop();
-                        SnackBarHelper.showNewErrorMessageDialog(context, "Error: $e");
+                    print("Error is: $e");
                   }
                   // Show success message
                   // ScaffoldMessenger.of(context).showSnackBar(

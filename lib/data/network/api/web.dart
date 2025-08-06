@@ -1,6 +1,5 @@
 import 'package:base_flutter/data/models/accept_reject_message_request/accept_reject_message.dart';
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
-import 'package:base_flutter/data/models/connect_request/connect_request.dart';
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/dashboard/dashboard_response.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
@@ -15,6 +14,7 @@ import 'package:base_flutter/data/models/userProfile/user_profile_request.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 import 'package:base_flutter/data/models/venue_details/venue_detail_response.dart';
 
+import '../../models/connection_accept_reject/connection_accept_reject_request.dart';
 import '../../models/start_connection/start_user_connection_response.dart';
 import '../../models/user_check_in_out/user_check_in_out_request.dart';
 
@@ -32,7 +32,7 @@ abstract class WebApi {
   Future<UserProfileResponse> getUserProfile();
   Future<DashboardResponse> getDashboard();
   Future<String> logout();
-  Future<String> sendConnectRequest(ConnectRequest request);
+  Future<String> sendConnectRequest(ConnectionAcceptRejectRequest request);
   Future<RequestResponse> getConnectionRequests({Map<String, dynamic>? queryData});
   Future<String> acceptRejectRequest(AcceptRejectRequest request);
   Future<VenueDetailResponse> getVenueDetails();
