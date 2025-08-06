@@ -65,7 +65,7 @@ class MessageViewModel extends BaseViewModel<MessageNavigator> {
   }
 
   // Accept connection request
-  Future<void> acceptRequest(int requestId, int venueId) async {
+  Future<void> acceptRequest(int requestId, int? venueId) async {
     try {
       final request = AcceptRejectRequest(
         requestId: requestId,
@@ -101,7 +101,7 @@ class MessageViewModel extends BaseViewModel<MessageNavigator> {
   }
 
   // Reject connection request
-  Future<void> rejectRequest(int requestId, int venueId) async {
+  Future<void> rejectRequest(int requestId, int? venueId) async {
     try {
       final request = AcceptRejectRequest(
         requestId: requestId,

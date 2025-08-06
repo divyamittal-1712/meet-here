@@ -10,7 +10,7 @@ class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
   VenueDetail? venueDetail;
   int? venueId;
   bool isLoading = false;
-  ApiResponse<VenueDetailResponse> dashboardResponse = ApiResponse.stopped();
+  ApiResponse<VenueDetailResponse> detailResponse = ApiResponse.stopped();
 
 
   Future<void> callVenueDetailApi() async {
@@ -24,7 +24,7 @@ class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
   }
 
   _setVenueDetailResponse(ApiResponse<VenueDetailResponse> response) {
-    dashboardResponse = response;
+    detailResponse = response;
     notifyListeners();
   }
 

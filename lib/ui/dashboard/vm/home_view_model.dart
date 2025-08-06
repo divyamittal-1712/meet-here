@@ -17,6 +17,7 @@ import 'package:location/location.dart';
 
 import '../../../data/models/user_check_in_out/user_check_in_out_request.dart';
 import '../../../data/network/api_response.dart';
+import '../../common/loader_helper.dart';
 
 class HomeViewModel extends BaseViewModel<HomeNavigator> {
   final Location _location = Location();
@@ -25,7 +26,12 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
   String currentAddress = '';
   List<VenueList> venueList = [];
 
+  bool isCheckingLocation = true; // for location and permission
+  bool isLoading = false; // for API call
+
   Future<void> checkPermissionAndFetchLocation() async {
+    isCheckingLocation = true;
+    notifyListeners();
     try {
       debugPrint("🔍 Checking service and permissions...");
 
@@ -36,6 +42,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
         if (!serviceEnabled) {
           debugPrint("❌ Location service not enabled");
           permissionGranted = false;
+          isCheckingLocation = false;
           notifyListeners();
           return;
         }
@@ -48,6 +55,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
         if (permissionStatus != PermissionStatus.granted) {
           debugPrint("❌ Location permission not granted");
           permissionGranted = false;
+          isCheckingLocation = false;
           notifyListeners();
           return;
         }
@@ -87,8 +95,9 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
       permissionGranted = false;
       notifyListeners();
     }
+    isCheckingLocation = false;
+    notifyListeners();
   }
-
 
   Set<Marker> markers = {};
   bool markersLoaded = false;
@@ -122,8 +131,14 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
         allMarkers.add(
           Marker(
             markerId: MarkerId('venue_$i'),
-            position: LatLng(double.parse(venue.latitude!), double.parse(venue.longitude!)),
-            icon: await createVenueMarker(title:  label, count: 20,bgColor: AppColors.whiteE9, textColor: AppColors.black37,tintColor: AppColors.primaryColor),
+            position: LatLng(
+                double.parse(venue.latitude!), double.parse(venue.longitude!)),
+            icon: await createVenueMarker(
+                title: label,
+                count: 20,
+                bgColor: AppColors.whiteE9,
+                textColor: AppColors.black37,
+                tintColor: AppColors.primaryColor),
             infoWindow: InfoWindow(title: label),
           ),
         );
@@ -159,7 +174,8 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
         fontWeight: FontWeight.w700,
       ),
     );
-    final countTp = TextPainter(text: countSpan, textDirection: TextDirection.ltr);
+    final countTp =
+        TextPainter(text: countSpan, textDirection: TextDirection.ltr);
     countTp.layout();
 
     // Prepare venue name text (single line, ellipsis)
@@ -173,7 +189,12 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
       maxLines: 1,
       ellipsis: '…',
     );
-    nameTp.layout(maxWidth: maxWidth - iconSize - spacing - paddingHorizontal * 2 - countTp.width);
+    nameTp.layout(
+        maxWidth: maxWidth -
+            iconSize -
+            spacing -
+            paddingHorizontal * 2 -
+            countTp.width);
 
     // Total content width
     double calculatedWidth = paddingHorizontal +
@@ -212,7 +233,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
 
     // 🔶 Draw location icon with tint
     final ByteData iconBytes =
-    await rootBundle.load('assets/images/location.png');
+        await rootBundle.load('assets/images/location.png');
     final codec = await instantiateImageCodec(iconBytes.buffer.asUint8List(),
         targetHeight: iconSize.toInt(), targetWidth: iconSize.toInt());
     final frame = await codec.getNextFrame();
@@ -238,15 +259,14 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
     return BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
   }
 
-
-
-
-
   double radius = 10;
 
   void updateRadius(double value) {
     radius = value;
-    callDashboardApi();
+    _debounce?.cancel();
+    _debounce = Timer(Duration(milliseconds: 500), () {
+      callDashboardApi(); // Call your API here
+    });
     notifyListeners();
   }
 
@@ -260,7 +280,6 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
     _debounce = Timer(Duration(milliseconds: 500), () {
       callDashboardApi(); // Call your API here
     });
-
   }
 
   ApiResponse<DashboardResponse> dashboardResponse = ApiResponse.stopped();
@@ -269,10 +288,15 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
   Future<void> callDashboardApi() async {
     if (!permissionGranted || currentLocation == null) return;
     _setDashboardResponse(ApiResponse.loading());
+    isLoading = true;
 
     webApi
-        .getDashboard(
-            queryData: {"lat": 28.459902/*currentLocation?.latitude*/, "long": 77.077301/*currentLocation?.longitude*/, "radius": radius, "search": searchQuery})
+        .getDashboard(queryData: {
+          "lat": 28.459902 /*currentLocation?.latitude*/,
+          "long": 77.077301 /*currentLocation?.longitude*/,
+          "radius": radius,
+          "search": searchQuery
+        })
         .then((value) => onDashboardSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }
@@ -284,6 +308,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
 
   onDashboardSuccess(DashboardResponse response) async {
     _setDashboardResponse(ApiResponse.completed(response));
+    isLoading = false;
     venueList = response.venueList ?? [];
     await loadMarkers(); // 💥 Load markers after getting venue data
   }
@@ -296,6 +321,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
         .then((value) => onCheckInOutSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }
+
   _setCheckInOutResponse(ApiResponse<String> response) {
     userCheckInOutResponse = response;
     notifyListeners();
@@ -303,11 +329,11 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
 
   onCheckInOutSuccess(String response) async {
     _setCheckInOutResponse(ApiResponse.completed(response));
-
   }
 
   onError(String message) {
     _setDashboardResponse(ApiResponse.error(message));
+    isLoading = false;
     getNavigator().onError(message);
   }
 }

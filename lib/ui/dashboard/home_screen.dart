@@ -14,6 +14,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
+import '../common/loader_helper.dart';
 import '../notification/notification.dart';
 import 'dialog/venue_dialog.dart';
 
@@ -42,6 +43,9 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   @override
   Widget buildBody() {
     return Consumer<HomeViewModel>(builder: (context, viewModel, _) {
+      // if (viewModel.isCheckingLocation || viewModel.isLoading) {
+      //   return const Center(child: CircularProgressIndicator());
+      // }
       return SafeArea(
         child: Column(
           children: [
@@ -69,16 +73,20 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                                     ? "Locate Me"
                                     : viewModel.currentAddress,
                                 style: AppTextStyles.text7_16
-                                    .copyWith(color: AppColors.black37),maxLines: 1,overflow: TextOverflow.ellipsis,),
+                                    .copyWith(color: AppColors.black37),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(left: 5.0, top: 3,right: 10),
+                              padding: const EdgeInsets.only(
+                                  left: 5.0, top: 3, right: 10),
                               child: SvgPicture.asset(
                                   'assets/svgIcon/drop_down_icon.svg'),
-                            ),                        ],
+                            ),
+                          ],
                         ),
                       ),
-
                       Row(
                         children: [
                           InkWell(
@@ -94,7 +102,6 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                           ),
                         ],
                       )
-
                     ],
                   ),
                   // const SizedBox(height: 2),
@@ -171,11 +178,13 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
               ),
             ),
 
-            viewModel.permissionGranted
-                ? _buildMap(viewModel.currentLocation ?? LatLng(0, 0))
-                : _buildPermissionPrompt(context),
-            // Enable location section
-            // _buildMap(/*viewModel.currentLocation!*/)
+            viewModel.isCheckingLocation
+                ? Center(child: LoadingHelper.buildLoadingWidget())
+                : viewModel.permissionGranted
+                    ? _buildMap(
+                        viewModel.currentLocation ?? const LatLng(0, 0))
+                    : _buildPermissionPrompt(context),
+
           ],
         ),
       );
@@ -225,7 +234,8 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                 target: viewModel.currentLocation ?? const LatLng(0, 0),
                 zoom: 14,
               ),
-              markers: viewModel.markers, // Your custom markers
+              markers: viewModel.markers,
+              // Your custom markers
               onMapCreated: (GoogleMapController controller) {
                 if (mounted) {
                   setState(() {
@@ -237,6 +247,14 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
               myLocationButtonEnabled: true,
               zoomControlsEnabled: false,
             ),
+// Center loader when loading
+      if (viewModel.isLoading)
+        Container(
+          color: Colors.black.withOpacity(0.3), // optional: dim background
+          child: const Center(
+            child: CircularProgressIndicator(),
+          ),
+        ),
 
       /// Bottom carousel over map
       Positioned(
@@ -248,25 +266,30 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              viewModel.venueList.isNotEmpty ?
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("Nearby Venues", style: AppTextStyles.text7_14),
-                    InkWell(
-                      onTap: () {
-                        push(widget: VenueListScreen(venueList: viewModel.venueList,));
-                      },
-                      child: Text("See All",
-                          style: AppTextStyles.text7_14
-                              .copyWith(color: AppColors.primaryColor)),
-                    ),
-                  ],
-                ),
-              ):SizedBox.shrink(),
+              viewModel.venueList.isNotEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Nearby Venues", style: AppTextStyles.text7_14),
+                          InkWell(
+                            onTap: () {
+                              push(
+                                  widget: VenueListScreen(
+                                venueList: viewModel.venueList,
+                              ));
+                            },
+                            child: Text("See All",
+                                style: AppTextStyles.text7_14
+                                    .copyWith(color: AppColors.primaryColor)),
+                          ),
+                        ],
+                      ),
+                    )
+                  : SizedBox.shrink(),
               const SizedBox(height: 11),
+              viewModel.venueList.isNotEmpty?
               SizedBox(
                 height: 100,
                 child: ListView.builder(
@@ -275,7 +298,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   itemBuilder: (context, index) => _venueCard(index),
                 ),
-              ),
+              ):SizedBox.shrink(),
             ],
           ),
         ),
@@ -287,8 +310,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
     var venue = viewModel.venueList[index];
     return InkWell(
       onTap: () {
-        showVenueDialog(
-            context,viewModel.venueList[index],viewModel);
+        showVenueDialog(context, viewModel.venueList[index], viewModel);
       },
       child: Container(
         width: 180,
@@ -328,7 +350,9 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                 SizedBox(
                   width: 6,
                 ),
-                Flexible(child: Text("${venue.totalCheckedInUsers} checked-in · ${venue.distanceInMiles?.toStringAsFixed(2)}mi")),
+                Flexible(
+                    child: Text(
+                        "${venue.totalCheckedInUsers} checked-in · ${venue.distanceInMiles?.toStringAsFixed(2)}mi")),
               ],
             ),
           ],

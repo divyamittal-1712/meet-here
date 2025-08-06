@@ -19,7 +19,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 class Message extends StatefulWidget {
-  final int venueId;
+  final int? venueId;
   const Message({super.key, required this.venueId});
 
   @override

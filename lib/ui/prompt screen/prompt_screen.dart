@@ -248,7 +248,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                       ),
                     );
                     await viewModel.sendConnectRequest(interactionPromptId: selectedPrompt.id);
-
                   }catch(e){
                     print("Error is: $e");
                   }
@@ -297,4 +296,12 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() async => true;
+
+  @override
+  void successMessage() {
+    print("close screen");
+    pop();
+    SnackBarHelper.showNewSuccessMessageDialog(context, "Accept");
+    Navigator.pop(context, "prompt_sent");
+  }
 }

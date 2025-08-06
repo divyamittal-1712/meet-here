@@ -17,7 +17,6 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
   Future<void> callGetInteractionPrompt() async {
 
     String? deviceType = await getDeviceType();
-    print("Device type: $deviceType");
 
     // Set loading state
     _isLoading = true;
@@ -25,6 +24,7 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
     notifyListeners();
 
     try {
+
       final response = await webApi.getInteractionPrompt();
 
       // Process the response
@@ -42,18 +42,21 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
 
   void onInteractionPromptSuccess(InteractionPromptResponse response) {
 
+
     // Extract the data
     final prompts = response.interactionPrompts ?? [];
 
-
+    // Log each prompt for debugging
+    for (int i = 0; i < prompts.length; i++) {
+      print("Prompt $i: ${prompts[i].messageText}");
+    }
 
     // Update state
     interactionPromptData = prompts;
     _isLoading = false;
     interactionPromptResponse = ApiResponse.completed(response);
 
-    // Notify UI to rebuild
-    notifyListeners();
+
   }
 
   // Helper methods
@@ -69,7 +72,6 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
   }
 
   bool get hasPrompts => interactionPromptData.isNotEmpty;
-
 
 
    int? userId;
@@ -96,7 +98,7 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
 
   onSendResponseSuccess(String response) async {
     _setSendResponse(ApiResponse.completed(response));
-
+    getNavigator().successMessage();
   }
 
   onError(String message) {
