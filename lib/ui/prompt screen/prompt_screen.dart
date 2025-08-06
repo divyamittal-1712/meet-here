@@ -35,7 +35,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
   }
 
   Future<void> _loadPrompts() async {
-    print("=== LOADING PROMPTS ===");
     setState(() {
       _isLocalLoading = true;
     });
@@ -48,10 +47,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
         _localPrompts = List.from(viewModel.interactionPromptData);
         _isLocalLoading = false;
       });
-
-      print("Local state updated:");
-      print("- _isLocalLoading: $_isLocalLoading");
-      print("- _localPrompts length: ${_localPrompts.length}");
 
     } catch (e) {
       setState(() {
@@ -86,10 +81,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
   }
 
   Widget _buildBodyContent() {
-    print("=== UI BUILD ===");
-    print("_isLocalLoading: $_isLocalLoading");
-    print("_localPrompts length: ${_localPrompts.length}");
-    print("================");
 
     // Show loading
     if (_isLocalLoading) {
@@ -218,7 +209,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                       setState(() {
                         selectedIndex = index;
                       });
-                      print("Selected prompt $index: $text");
                     },
                   );
                 }),
@@ -234,7 +224,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                 text: "SEND A PROMPT MESSAGE",
                 onPressed: () async{
                   final selectedPrompt = _localPrompts[selectedIndex!];
-                  print("Sending prompt: ${selectedPrompt.messageText}");
                   try{
                     showDialog(
                       context: context,
@@ -257,11 +246,9 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                     );
                     final connectRequest=ConnectRequest(venueId: 23, toUserId: 30, swipe: 1, interactionPromptId: selectedPrompt.id??1);
                     final response=await viewModel.sendConnectRequest(connectRequest);
-                    print("Send Response is: $response");
                     pop();
 
                   }catch(e){
-                    print("Error is: $e");
                         pop();
                         SnackBarHelper.showNewErrorMessageDialog(context, "Error: $e");
                   }

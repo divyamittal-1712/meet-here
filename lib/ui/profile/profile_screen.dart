@@ -34,13 +34,29 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
     implements ProfileNavigator {
+
+  bool _isLoggingOut = false;
+  bool _isUploadingImage = false;
+
   @override
   AppBarWidget buildAppBar() {
     return AppBarWidget(
       scaffoldKey,
       title: "PROFILE",
-      onTap: (){
-        viewModel.callLogoutApi();
+      onTap: () async {
+        if (_isLoggingOut) return; // Prevent multiple taps
+
+        setState(() {
+          _isLoggingOut = true;
+        });
+
+        await viewModel.callLogoutApi();
+
+        if (mounted) {
+          setState(() {
+            _isLoggingOut = false;
+          });
+        }
       },
     );
   }
@@ -120,17 +136,6 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
               const SizedBox(height: 8),
 
               // Phone number text
-              // const Align(
-              //   alignment: Alignment.centerLeft,
-              //   child: Text(
-              //     '+44 4072 379 323',
-              //     style: TextStyle(
-              //       fontSize: 16,
-              //       fontWeight: FontWeight.w700,
-              //       color: Colors.black,
-              //     ),
-              //   ),
-              // ),
               Align(
                 alignment: Alignment.topLeft,
                 child: RichText(
@@ -168,6 +173,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
       },
     );
   }
+
   Future<void> showImageSourcePicker(BuildContext context, ProfileViewModel viewModel) async {
     final ImageSource? source = await showModalBottomSheet<ImageSource>(
       context: context,
@@ -200,16 +206,53 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
     );
 
     if (source != null) {
-      // await viewModel.pickAndUploadProfileImage(source);
+      setState(() {
+        _isUploadingImage = true;
+      });
+
+      try {
+        // await viewModel.pickAndUploadProfileImage(source);
+        // Simulate image upload for now
+        await Future.delayed(Duration(seconds: 2));
+      } finally {
+        if (mounted) {
+          setState(() {
+            _isUploadingImage = false;
+          });
+        }
+      }
     }
   }
+
   @override
   Widget buildBody() {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
     final outerCircleSize = screenWidth * 0.25;
     final editIconSize = screenWidth * 0.1;
+
     return Consumer<ProfileViewModel>(builder: (context, viewModel, _) {
+      // Show full screen loading for initial profile load
+      if (viewModel.isLoading && viewModel.firstName.isEmpty) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryColor),
+              ),
+              SizedBox(height: 16),
+              Text(
+                "Loading Profile...",
+                style: AppTextStyles.text5_14.copyWith(
+                  color: AppColors.gray80,
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
       return LayoutBuilder(
         builder: (context, constraints) => SizedBox(
           width: constraints.maxWidth,
@@ -233,46 +276,84 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                               shape: BoxShape.circle,
                             ),
                             child: Center(
-                              child: viewModel.profileImage.isNotEmpty
-                                  ? ClipOval(
-                                child: Image.network(
-                                  viewModel.profileImage,
-                                  width: 80,
-                                  height: 80,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Image.asset(
-                                      "assets/images/user_image.png",
-                                      width: outerCircleSize,
-                                      height: outerCircleSize,
+                              child: Stack(
+                                children: [
+                                  // Profile image
+                                  viewModel.profileImage.isNotEmpty
+                                      ? ClipOval(
+                                    child: Image.network(
+                                      viewModel.profileImage,
+                                      width: 80,
+                                      height: 80,
                                       fit: BoxFit.cover,
-                                    );
-                                  },
-                                ),
-                              )
-                                  : Image.asset(
-                                "assets/images/user_image.png",
-                                width: outerCircleSize,
-                                height: outerCircleSize,
-                                fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return Image.asset(
+                                          "assets/images/user_image.png",
+                                          width: outerCircleSize,
+                                          height: outerCircleSize,
+                                          fit: BoxFit.cover,
+                                        );
+                                      },
+                                    ),
+                                  )
+                                      : Image.asset(
+                                    "assets/images/user_image.png",
+                                    width: outerCircleSize,
+                                    height: outerCircleSize,
+                                    fit: BoxFit.cover,
+                                  ),
+
+                                  // Image upload loading overlay
+                                  if (_isUploadingImage)
+                                    Positioned.fill(
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.black.withOpacity(0.5),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Center(
+                                          child: SizedBox(
+                                            width: 30,
+                                            height: 30,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 3,
+                                              valueColor: AlwaysStoppedAnimation<Color>(AppColors.white),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                           ),
 
+                          // Edit button
                           GestureDetector(
-                            onTap: (){
-                              showImageSourcePicker(context,viewModel);
+                            onTap: _isUploadingImage ? null : () {
+                              showImageSourcePicker(context, viewModel);
                             },
                             child: Container(
                               height: editIconSize,
                               width: editIconSize,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: AppColors.white,
+                                color: _isUploadingImage
+                                    ? AppColors.gray80
+                                    : AppColors.white,
                               ),
                               child: Center(
-                                  child: SvgPicture.asset(
-                                      "assets/svgIcon/pencil.svg")),
+                                child: _isUploadingImage
+                                    ? SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(AppColors.white),
+                                  ),
+                                )
+                                    : SvgPicture.asset("assets/svgIcon/pencil.svg"),
+                              ),
                             ),
                           )
                         ],
@@ -280,49 +361,78 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                       SizedBox(
                         width: MediaQuery.of(context).size.width / 30,
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "${viewModel.firstName} ${viewModel.lastName}",
-                            style: AppTextStyles.text7_22,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                "+44",
-                                style: AppTextStyles.text4_14,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Show loading or name
+                            viewModel.isLoading && viewModel.firstName.isEmpty
+                                ? Container(
+                              height: 24,
+                              width: 150,
+                              decoration: BoxDecoration(
+                                color: AppColors.whiteE9,
+                                borderRadius: BorderRadius.circular(4),
                               ),
-                              SizedBox(
-                                width: MediaQuery.of(context).size.width / 60,
+                            )
+                                : Text(
+                              "${viewModel.firstName} ${viewModel.lastName}",
+                              style: AppTextStyles.text7_22,
+                            ),
+                            SizedBox(height: 4),
+
+                            // Show loading or phone
+                            viewModel.isLoading && viewModel.phoneNumber.isEmpty
+                                ? Container(
+                              height: 16,
+                              width: 120,
+                              decoration: BoxDecoration(
+                                color: AppColors.whiteE9,
+                                borderRadius: BorderRadius.circular(4),
                               ),
-                              Text(
-                                viewModel.phoneNumber,
-                                style: AppTextStyles.text7_14,
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height / 80,
-                          ),
-                          Button(
-                            title: "Edit Profile",
-                            color: AppColors.primaryColor,
-                            textColor: AppColors.white,
-                            fontSize: 14,
-                            fontFamily: "SFPro",
-                            fontWeight: FontWeight.w500,
-                            onClick: () {
-                              push(
-                                  widget: CompleteProfile(
-                                isEditMode: true,
-                                    response: viewModel.userProfileResponseDetails,
-                              ));
-                            },
-                            height: 37,
-                            width: 102,
-                          )
-                        ],
+                            )
+                                : Row(
+                              children: [
+                                Text(
+                                  "+44",
+                                  style: AppTextStyles.text4_14,
+                                ),
+                                SizedBox(
+                                  width: MediaQuery.of(context).size.width / 60,
+                                ),
+                                Text(
+                                  viewModel.phoneNumber,
+                                  style: AppTextStyles.text7_14,
+                                ),
+                              ],
+                            ),
+                            SizedBox(
+                              height: MediaQuery.of(context).size.height / 80,
+                            ),
+
+                            // Edit Profile Button
+                            Button(
+                              title: "Edit Profile",
+                              color: viewModel.isLoading ? AppColors.gray80 : AppColors.primaryColor,
+                              textColor: AppColors.white,
+                              fontSize: 14,
+                              fontFamily: "SFPro",
+                              fontWeight: FontWeight.w500,
+                              onClick: () {
+                                // Check loading state inside the function instead of conditionally assigning null
+                                if (!viewModel.isLoading) {
+                                  push(
+                                      widget: CompleteProfile(
+                                        isEditMode: true,
+                                        response: viewModel.userProfileResponseDetails,
+                                      ));
+                                }
+                              },
+                              height: 37,
+                              width: 102,
+                            )
+                          ],
+                        ),
                       )
                     ],
                   ),
@@ -337,70 +447,121 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                     style: AppTextStyles.text5_14,
                   ),
                 ),
-                ProfileIntoListWidget(
-                  title: "My Profile",
-                  subTitle: "View and Edit Profile",
-                  image: SvgPicture.asset("assets/svgIcon/user.svg"),
-                  onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      // allows full height
-                      backgroundColor: Colors.transparent,
-                      // make the background transparent so you can control the sheet's look
-                      builder: (context) {
-                        return ProfileBottomSheet(
-                            response: viewModel.userProfileResponseDetails,
-                            onTap: () {
-                              push(
-                                  widget: CompleteProfile(
-                                isEditMode: true,
-                                    response: viewModel.userProfileResponseDetails,
-                              ));
-                            }); // your custom sheet
-                      },
-                    );
-                  },
-                ),
-                ProfileIntoListWidget(
-                  title: "My Contact",
-                  subTitle: "Manage your contact detail",
-                  image: SvgPicture.asset("assets/svgIcon/phone.svg"),
-                  onTap: () {
-                    final viewModel = Provider.of<ProfileViewModel>(context, listen: false);
-                    showContactBottomSheet(context, viewModel.phoneNumber);
-                  },
-                ),
-                ProfileIntoListWidget(
-                  title: "Manage Subscription",
-                  subTitle: "View billing and plans",
-                  image: SvgPicture.asset("assets/svgIcon/crown.svg"),
-                  onTap: () {
-                    push(widget: Subscription());
-                  },
-                ),
-                ProfileIntoListWidget(
-                  title: "Settings",
-                  subTitle: "App Preferences",
-                  image: SvgPicture.asset("assets/svgIcon/settings.svg"),
-                  onTap: () {
-                    push(widget: Settings());
-                  },
-                ),
-                ProfileIntoListWidget(
-                  title: "Legal and Info",
-                  subTitle: "Help, Contact, Privacy, etc.",
-                  image: SvgPicture.asset("assets/svgIcon/shield.svg"),
-                  onTap: () {
-                    push(widget: LegalAndInfo());
-                  },
-                ),
+
+                // Show loading shimmer for quick links or actual content
+                if (viewModel.isLoading && viewModel.firstName.isEmpty)
+                  ...List.generate(5, (index) => _buildLoadingListItem())
+                else ...[
+                  ProfileIntoListWidget(
+                    title: "My Profile",
+                    subTitle: "View and Edit Profile",
+                    image: SvgPicture.asset("assets/svgIcon/user.svg"),
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) {
+                          return ProfileBottomSheet(
+                              response: viewModel.userProfileResponseDetails,
+                              onTap: () {
+                                push(
+                                    widget: CompleteProfile(
+                                      isEditMode: true,
+                                      response: viewModel.userProfileResponseDetails,
+                                    ));
+                              });
+                        },
+                      );
+                    },
+                  ),
+                  ProfileIntoListWidget(
+                    title: "My Contact",
+                    subTitle: "Manage your contact detail",
+                    image: SvgPicture.asset("assets/svgIcon/phone.svg"),
+                    onTap: () {
+                      final viewModel = Provider.of<ProfileViewModel>(context, listen: false);
+                      showContactBottomSheet(context, viewModel.phoneNumber);
+                    },
+                  ),
+                  ProfileIntoListWidget(
+                    title: "Manage Subscription",
+                    subTitle: "View billing and plans",
+                    image: SvgPicture.asset("assets/svgIcon/crown.svg"),
+                    onTap: () {
+                      push(widget: Subscription());
+                    },
+                  ),
+                  ProfileIntoListWidget(
+                    title: "Settings",
+                    subTitle: "App Preferences",
+                    image: SvgPicture.asset("assets/svgIcon/settings.svg"),
+                    onTap: () {
+                      push(widget: Settings());
+                    },
+                  ),
+                  ProfileIntoListWidget(
+                    title: "Legal and Info",
+                    subTitle: "Help, Contact, Privacy, etc.",
+                    image: SvgPicture.asset("assets/svgIcon/shield.svg"),
+                    onTap: () {
+                      push(widget: LegalAndInfo());
+                    },
+                  ),
+                ],
+
+                // Add some bottom padding
+                SizedBox(height: 20),
               ],
             ),
           ),
         ),
       );
     });
+  }
+
+  // Loading shimmer for list items
+  Widget _buildLoadingListItem() {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppColors.whiteE9,
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+          SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  height: 16,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: AppColors.whiteE9,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Container(
+                  height: 12,
+                  width: 200,
+                  decoration: BoxDecoration(
+                    color: AppColors.whiteE9,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -419,18 +580,30 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
 
   List<Widget> getBulletItems() {
     var list = <Widget>[];
-
     return list;
   }
 
   @override
   void onLogoutSuccess(String message) {
+    if (mounted) {
+      setState(() {
+        _isLoggingOut = false;
+      });
+    }
     SnackBarHelper.showNewSuccessMessageDialog(context, message);
   }
+
   @override
   void onError(String message) {
+    if (mounted) {
+      setState(() {
+        _isLoggingOut = false;
+        _isUploadingImage = false;
+      });
+    }
     SnackBarHelper.showNewErrorMessageDialog(context, message);
   }
+
   @override
   void navigateToLogin() {
     pushReplace(widget: LoginScreen());
@@ -438,6 +611,11 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
 
   @override
   void onImageUpdate(String message) {
+    if (mounted) {
+      setState(() {
+        _isUploadingImage = false;
+      });
+    }
     SnackBarHelper.showNewSuccessMessageDialog(context, message);
   }
 }

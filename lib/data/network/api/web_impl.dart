@@ -57,29 +57,11 @@ class WebApiImpl implements WebApi {
   @override
   Future<FaqResponse> getFaq() async {
     try {
-      // `response` is ApiResponse from your ApiService
-      final rawResponse = await _apiService.getResponse(ApiEndPoints.faq);
-
-      print("Response: $rawResponse");
-
-      if (rawResponse is Map<String, dynamic>) {
-        final jsonData = FaqResponse.fromJson(rawResponse);
-        print("JSON: $jsonData");
-        return jsonData;
-      } else if (rawResponse is ApiResponse) {
-        final map = rawResponse.data;
-        if (map is Map<String, dynamic>) {
-          final jsonData = FaqResponse.fromJson(map);
-          print("Parsed FAQ Data: $jsonData");
-          return jsonData;
-        } else {
-          throw Exception("ApiResponse data is not a map");
-        }
-      } else {
-        throw Exception("Unexpected response format");
-      }
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.faq);
+      final jsonData = FaqResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
     } catch (e) {
-      print("error msg $e");
       rethrow;
     }
   }
@@ -108,31 +90,11 @@ class WebApiImpl implements WebApi {
   @override
   Future<PromptResponse> getPrompts() async {
     try {
-      // Raw response from API
-      final rawResponse = await _apiService.getResponse(ApiEndPoints.prompt);
-
-      print("Raw API Response: $rawResponse");
-
-      if (rawResponse is Map<String, dynamic>) {
-        // Parse response directly
-        final parsedResponse = PromptResponse.fromJson(rawResponse);
-        print("Parsed PromptResponse: ${parsedResponse.toJson()}");
-        return parsedResponse;
-      } else if (rawResponse is ApiResponse) {
-        final map = rawResponse.data;
-
-        if (map is Map<String, dynamic>) {
-          final parsedResponse = PromptResponse.fromJson(map);
-          print("Parsed PromptResponse from ApiResponse: ${parsedResponse.toJson()}");
-          return parsedResponse;
-        } else {
-          throw Exception("ApiResponse data is not a Map<String, dynamic>");
-        }
-      } else {
-        throw Exception("Unexpected response format: ${rawResponse.runtimeType}");
-      }
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.prompt);
+      final jsonData = PromptResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
     } catch (e) {
-      print("Error while fetching prompts: $e");
       rethrow;
     }
   }
@@ -187,28 +149,11 @@ class WebApiImpl implements WebApi {
   Future<InteractionPromptResponse> getInteractionPrompt() async {
     try {
       // `response` is ApiResponse from your ApiService
-      final rawResponse = await _apiService.getResponse(ApiEndPoints.interactionPrompts);
-
-      print("Response: $rawResponse");
-
-      if (rawResponse is Map<String, dynamic>) {
-        final jsonData = InteractionPromptResponse.fromJson(rawResponse);
-        print("JSON: $jsonData");
-        return jsonData;
-      } else if (rawResponse is ApiResponse) {
-        final map = rawResponse.data;
-        if (map is Map<String, dynamic>) {
-          final jsonData = InteractionPromptResponse.fromJson(map);
-          print("Parsed FAQ Data: $jsonData");
-          return jsonData;
-        } else {
-          throw Exception("ApiResponse data is not a map");
-        }
-      } else {
-        throw Exception("Unexpected response format");
-      }
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.interactionPrompts);
+      final jsonData = InteractionPromptResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
     } catch (e) {
-      print("error msg $e");
       rethrow;
     }
   }
@@ -262,71 +207,32 @@ class WebApiImpl implements WebApi {
   @override
   Future<String> sendConnectRequest(ConnectRequest request)async{
     try{
-      print("=== SENDING CONNECT REQUEST ===");
-      print("Request details: ${request.toString()}");
-      print("Request JSON: ${request.toJson()}");
       dynamic response=await _apiService.sendRequest(ApiEndPoints.sendInteractionPrompt, request);
       final jsonData=(response as ApiResponse).message??"Connect request sent successfully";
-      print("Connect request response: $jsonData");
-      print("=== CONNECT REQUEST COMPLETE ===");
       return jsonData;
     }catch (e){
-      print("Error sending connect request: $e");
       rethrow;
     }
   }
 
-
-  // NEW METHOD: Get Connection Requests
   @override
   Future<RequestResponse> getConnectionRequests({Map<String, dynamic>? queryData}) async {
     try {
-      print("=== FETCHING CONNECTION REQUESTS ===");
-
-      // Raw response from API
-      final rawResponse = await _apiService.getResponse(
-          ApiEndPoints.messageRequest, // You'll need to add this endpoint
-          queryString: queryData
-      );
-
-      print("Raw Connection Requests Response: $rawResponse");
-
-      if (rawResponse is Map<String, dynamic>) {
-        // Parse response directly
-        final parsedResponse = RequestResponse.fromJson(rawResponse);
-        print("Parsed RequestResponse: ${parsedResponse.toJson()}");
-        return parsedResponse;
-      } else if (rawResponse is ApiResponse) {
-        final map = rawResponse.data;
-
-        if (map is Map<String, dynamic>) {
-          final parsedResponse = RequestResponse.fromJson(map);
-          print("Parsed RequestResponse from ApiResponse: ${parsedResponse.toJson()}");
-          return parsedResponse;
-        } else {
-          throw Exception("ApiResponse data is not a Map<String, dynamic>");
-        }
-      } else {
-        throw Exception("Unexpected response format: ${rawResponse.runtimeType}");
-      }
+      dynamic response =
+      await _apiService.getResponse(ApiEndPoints.messageRequest);
+      final jsonData = RequestResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
     } catch (e) {
-      print("Error while fetching connection requests: $e");
       rethrow;
     }
   }
   @override
   Future<String> acceptRejectRequest(AcceptRejectRequest request) async {
     try {
-      print("=== ACCEPTING/REJECTING REQUEST ===");
-      print("Request details: ${request.toJson()}");
-
       dynamic response = await _apiService.sendRequest(ApiEndPoints.acceptRejectRequest, request);
       final jsonData = (response as ApiResponse).message ?? "Request processed successfully";
-
-      print("Accept/Reject response: $jsonData");
       return jsonData;
     } catch (e) {
-      print("Error accepting/rejecting request: $e");
       rethrow;
     }
   }

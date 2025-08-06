@@ -1,16 +1,6 @@
 import 'package:base_flutter/helpers/app_state.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
-import 'package:base_flutter/ui/dashboard/dashboard_screen.dart';
-import 'package:base_flutter/ui/introduction_screen/intro_first_screen.dart';
-import 'package:base_flutter/ui/message/message.dart';
-import 'package:base_flutter/ui/notification/notification.dart';
-import 'package:base_flutter/ui/payment/payment.dart';
-import 'package:base_flutter/ui/people%20at%20venue/people_at_venue.dart';
-import 'package:base_flutter/ui/profile/profile_screen.dart';
-import 'package:base_flutter/ui/prompt%20screen/prompt_screen.dart';
-import 'package:base_flutter/ui/scan%20qr/scanqr.dart';
 import 'package:base_flutter/ui/splash/splash_screen.dart';
-import 'package:base_flutter/ui/subscription/subscription.dart';
 import 'package:flutter/material.dart';
 
 void main() {

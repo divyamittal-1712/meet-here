@@ -69,8 +69,8 @@ class _CompleteProfileState
 
   /// Matches response.promtName to promptList and sets selected preference
   void setSelectedPreferenceFromResponse(String promtName) {
-    print("Trying to match prompt name: '$promtName'");
-    print("Available prompt names: ${viewModel.promptList.map((e) => e.categoryName).toList()}");
+
+
 
     final match = viewModel.promptList.firstWhere(
           (e) =>
@@ -79,18 +79,16 @@ class _CompleteProfileState
       orElse: () => Prompts(),
     );
 
-    print("Match found: ${match.categoryName ?? 'No match'}");
+
 
     if (match.id != null && match.categoryName != null) {
       selectedPreference = match.categoryName;
       viewModel.promtCatId = match.id!;
-      print("Successfully set preference: $selectedPreference with ID: ${viewModel.promtCatId}");
+
       setState(() {}); // Trigger UI update
     } else {
-      print("No matching preference found for '$promtName'. Available options:");
-      for (var prompt in viewModel.promptList) {
-        print("  - ${prompt.categoryName}");
-      }
+
+
       // Optionally, you could set a default or show a warning to the user
       // selectedPreference = null; // Keep it null since no match found
     }
@@ -236,18 +234,13 @@ class _CompleteProfileState
                       .where((name) => name.isNotEmpty) // Filter empty names
                       .toList();
 
-                  print("Prompt names are: $promptNames");
-                  print("Selected preference: $selectedPreference");
+
 
                   // Handle case where stored preference doesn't exist in current list
                   String? validatedPreference = selectedPreference;
                   if (selectedPreference != null &&
                       !promptNames.contains(selectedPreference)) {
-                    print("Warning: Selected preference '$selectedPreference' not found in current prompt list");
-                    print("This might be because:");
-                    print("1. The preference category was removed/renamed");
-                    print("2. The user's data is from an older version");
-                    print("Available options: $promptNames");
+
 
                     // Reset to null since the stored preference doesn't exist
                     validatedPreference = null;
@@ -256,7 +249,7 @@ class _CompleteProfileState
 
                   // Show a message if user had a preference that no longer exists
                   if (_initialPromtName != null && selectedPreference == null) {
-                    print("User's original preference '$_initialPromtName' is no longer available");
+
                     // You could show a SnackBar or dialog to inform the user
                   }
 
@@ -273,7 +266,7 @@ class _CompleteProfileState
                         orElse: () => Prompts(),
                       );
                       viewModel.promtCatId = selectedPrompt.id ?? 0;
-                      print("Selected prompt ID: ${viewModel.promtCatId}");
+
                     }),
                   );
                 },
@@ -303,9 +296,9 @@ class _CompleteProfileState
                 width: 370,
                 text: 'Submit',
                 onPressed: () {
-                  print("Submitting with gender: '${viewModel.gender}'");
+
                   if (viewModel.gender.isEmpty) {
-                    print("❌ Gender is still empty!");
+
                     return;
                   }
                   viewModel.callAddUserProfileApi();
@@ -353,6 +346,5 @@ class _CompleteProfileState
 
     // Store the initial prompt name, don't set selectedPreference directly
     _initialPromtName = response.promtName;
-    print("Initial prompt name from response: $_initialPromtName");
   }
 }

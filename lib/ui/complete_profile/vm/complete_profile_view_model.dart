@@ -36,7 +36,6 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
 
   void updateFirstName(String value) {
     firstName = value;
-    print("firstName $firstName");
   }
 
   void updateLastName(String value) {
@@ -96,7 +95,6 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
   }
   void updateGender(String value) {
     gender = value.toLowerCase();
-    print("gender: $gender");
   }
   void _setProfileResponse(ApiResponse<String> response) {
     postProfileResponse = response;
