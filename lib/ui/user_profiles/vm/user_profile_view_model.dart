@@ -1,38 +1,15 @@
 import 'package:base_flutter/base/base_view_model.dart';
 import 'package:base_flutter/ui/user_profiles/navigator/user_profile_navigator.dart';
 
+import '../../../data/models/connection_accept_reject/connection_accept_reject_request.dart';
 import '../../../data/models/start_connection/start_user_connection_response.dart';
 import '../../../data/network/api_response.dart';
 
 class UserProfileViewModel extends BaseViewModel<UserProfileNavigator> {
   int? venueId;
   List<CheckedInUsers> checkInUser = [];
-  // final List<Map<String, String>> cards = [
-  //   {
-  //     "image": "assets/images/intro_1.png",
-  //     "name": "Alice",
-  //     "location": "New York",
-  //     "dec": "For Business"
-  //   },
-  //   {
-  //     "image": "assets/images/intro_2.png",
-  //     "name": "Bob",
-  //     "location": "California",
-  //     "dec": "For Business"
-  //   },
-  //   {
-  //     "image": "assets/images/intro_3.png",
-  //     "name": "Charlie",
-  //     "location": "Texas",
-  //     "dec": "For Business"
-  //   },
-  //   {
-  //     "image": "assets/images/intro_3.png",
-  //     "name": "Charlie123",
-  //     "location": "Texas",
-  //     "dec": "For Business"
-  //   },
-  // ];
+  String venueAddress = "";
+  bool isLoading = true;
 
   void removeCard(int index) {
     if (index >= 0 && index < checkInUser.length) {
@@ -59,6 +36,7 @@ class UserProfileViewModel extends BaseViewModel<UserProfileNavigator> {
 
   Future<void> callStartConnection() async {
     _setStartConnectionResponse(ApiResponse.loading());
+    isLoading = true;
     notifyListeners();
     webApi
         .startConnection(queryData: {"venue_id":venueId})
@@ -72,13 +50,39 @@ class UserProfileViewModel extends BaseViewModel<UserProfileNavigator> {
 
   onStartConnectionSuccess(StartUserConnectionResponse response) async {
     checkInUser = response.checkedInUsers ?? [];
+    venueAddress = response.venueName ?? '';
+    isLoading = false;
     _setStartConnectionResponse(ApiResponse.completed(response));
 
   }
+  ApiResponse<String> userSendResponse = ApiResponse.stopped();
 
+  Future<void> sendConnectRequest({int? interactionPromptId,int? userId}) async {
+    _setSendResponse(ApiResponse.loading());
+    notifyListeners();
+    webApi
+        .sendConnectRequest(ConnectionAcceptRejectRequest(
+        venueId: venueId,
+        toUserId: userId,
+        interactionPromptId: interactionPromptId,
+        swipe: 2
+    ))
+        .then((value) => onSendResponseSuccess(value))
+        .onError((error, stackTrace) => onError(error.toString()));
+  }
+  _setSendResponse(ApiResponse<String> response) {
+    userSendResponse = response;
+    notifyListeners();
+  }
+
+  onSendResponseSuccess(String response) async {
+    _setSendResponse(ApiResponse.completed(response));
+    getNavigator().successMessage();
+  }
   onError(String message) {
     _setStartConnectionResponse(ApiResponse.error(message));
     getNavigator().onError(message);
+    isLoading = false;
     notifyListeners();
   }
 }
