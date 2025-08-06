@@ -1,10 +1,10 @@
 import 'package:base_flutter/base/base_view_model.dart';
-import 'package:base_flutter/data/models/connect_request/connect_request.dart';
 import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
 import 'package:base_flutter/data/network/api_response.dart';
 import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/device_type.dart';
 
+import '../../../data/models/connection_accept_reject/connection_accept_reject_request.dart';
 import '../navigator/prompt_screen_navigator.dart';
 
 class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
@@ -99,21 +99,35 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
     print("====================");
   }
 
-  Future<String> sendConnectRequest(ConnectRequest request) async {
-    print("=== SENDING CONNECT REQUEST ===");
-    print("Request: ${request.toString()}");
+   int? userId;
+   int? venueId;
+  ApiResponse<String> userSendResponse = ApiResponse.stopped();
 
-    try {
-      final response = await webApi.sendConnectRequest(request);
-      print("Connect request sent successfully: $response");
-      return response;
-    } catch (e) {
-      print("Error sending connect request: $e");
+  Future<void> sendConnectRequest({int? interactionPromptId}) async {
+    _setSendResponse(ApiResponse.loading());
+    notifyListeners();
+    webApi
+        .sendConnectRequest(ConnectionAcceptRejectRequest(
+      venueId: venueId,
+      toUserId: userId,
+      interactionPromptId: interactionPromptId,
+      swipe: 1
+    ))
+        .then((value) => onSendResponseSuccess(value))
+        .onError((error, stackTrace) => onError(error.toString()));
+  }
+  _setSendResponse(ApiResponse<String> response) {
+    userSendResponse = response;
+    notifyListeners();
+  }
 
-      // Notify UI about error
-      getNavigator().onError("Failed to send connect request: $e");
+  onSendResponseSuccess(String response) async {
+    _setSendResponse(ApiResponse.completed(response));
 
-      rethrow;
-    }
+  }
+
+  onError(String message) {
+    _setSendResponse(ApiResponse.error(message));
+    getNavigator().onError(message);
   }
 }

@@ -126,7 +126,7 @@ class _UserProfilesScreenState
                         });
                       } else {
                         print("Left Click");
-                        push(widget: PromptScreen());
+                        push(widget: PromptScreen(userId: viewModel.checkInUser[currentIndex!].id, venueId: viewModel.venueId,));
                       }
 
                       // Force CardSwiper to rebuild

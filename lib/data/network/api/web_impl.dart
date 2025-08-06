@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:base_flutter/data/models/accept_reject_message_request/accept_reject_message.dart';
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
-import 'package:base_flutter/data/models/connect_request/connect_request.dart';
 import 'package:base_flutter/data/models/contact_us/contact_us_request.dart';
 import 'package:base_flutter/data/models/faq/faq_response.dart';
 import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
@@ -22,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../models/connection_accept_reject/connection_accept_reject_request.dart';
 import '../../models/dashboard/dashboard_response.dart';
 import '../../models/start_connection/start_user_connection_response.dart';
 import '../../models/user_check_in_out/user_check_in_out_request.dart';
@@ -83,6 +83,7 @@ class WebApiImpl implements WebApi {
       rethrow;
     }
   }
+
   @override
   Future<String> deactivateAccount(AccountStatusRequest request) async {
     try {
@@ -260,18 +261,12 @@ class WebApiImpl implements WebApi {
     }
   }
   @override
-  Future<String> sendConnectRequest(ConnectRequest request)async{
+  Future<String> sendConnectRequest(ConnectionAcceptRejectRequest request)async{
     try{
-      print("=== SENDING CONNECT REQUEST ===");
-      print("Request details: ${request.toString()}");
-      print("Request JSON: ${request.toJson()}");
       dynamic response=await _apiService.sendRequest(ApiEndPoints.sendInteractionPrompt, request);
-      final jsonData=(response as ApiResponse).message??"Connect request sent successfully";
-      print("Connect request response: $jsonData");
-      print("=== CONNECT REQUEST COMPLETE ===");
+      final jsonData=(response as ApiResponse).message ?? "";
       return jsonData;
     }catch (e){
-      print("Error sending connect request: $e");
       rethrow;
     }
   }
@@ -314,6 +309,7 @@ class WebApiImpl implements WebApi {
       rethrow;
     }
   }
+
   @override
   Future<String> acceptRejectRequest(AcceptRejectRequest request) async {
     try {
