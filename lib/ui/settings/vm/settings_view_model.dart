@@ -1,7 +1,6 @@
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
 import 'package:base_flutter/data/models/notification/notification_request.dart';
 import 'package:base_flutter/data/network/api_response.dart';
-import 'package:base_flutter/helpers/device_type.dart';
 import 'package:base_flutter/ui/settings/navigator/settings_navigator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../base/base_view_model.dart';
@@ -20,6 +19,11 @@ class SettingsViewModel extends BaseViewModel<SettingsNavigator> {
 
   /// 🔁 Used by the Switch to reflect state changes
   void setNotificationEnabled(bool value) {
+    _isNotificationEnabled = value;
+    notifyListeners();
+    _saveNotificationToLocal(value);
+  }
+  void updateNotificationState(bool value) {
     _isNotificationEnabled = value;
     notifyListeners();
     _saveNotificationToLocal(value);
@@ -56,15 +60,14 @@ class SettingsViewModel extends BaseViewModel<SettingsNavigator> {
 
   /// 🔁 Toggle Notification Switch API
   Future<void> callNotificationToggleApi() async {
-    print("Calling notification toggle API...");
     _setNotificationToggleResponse(ApiResponse.loading());
 
     try {
       final result = await webApi.notificationRequest(NotificationRequest());
-      print("API call success: $result");
+
 
       // Update local state after successful toggle
-      setNotificationEnabled(!_isNotificationEnabled);
+      // setNotificationEnabled(!_isNotificationEnabled);
 
       onNotificationToggleSuccess("Notification toggled successfully");
     } catch (error) {

@@ -1,5 +1,4 @@
 import 'package:base_flutter/base/base_state.dart';
-import 'package:base_flutter/base/base_view_model.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
@@ -7,7 +6,6 @@ import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/venue_list/navigator/venue_list_navigator.dart';
 import 'package:base_flutter/ui/venue_list/vm/venue_list_view_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 

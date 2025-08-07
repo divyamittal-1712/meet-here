@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:base_flutter/data/models/accept_reject_message_request/accept_reject_message.dart';
 import 'package:base_flutter/data/models/account_status/account_status_request.dart';
 import 'package:base_flutter/data/models/chat_history_response/chat_history_response.dart';
@@ -20,13 +18,10 @@ import 'package:base_flutter/data/network/api/web.dart';
 import 'package:base_flutter/data/network/api_end_points.dart';
 import 'package:base_flutter/data/network/services/base_api_service.dart';
 import 'package:base_flutter/data/network/services/network_api_service.dart';
-import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/connection_accept_reject/connection_accept_reject_request.dart';
 import '../../models/dashboard/dashboard_response.dart';
-import '../../models/start_connection/start_user_connection_response.dart';
+import '../../models/start_connection/start_user_connection_response.dart' hide CheckedInUsers;
 import '../../models/user_check_in_out/user_check_in_out_request.dart';
 import '../../models/venue_details/venue_detail_response.dart';
 import '../api_response.dart';
@@ -45,6 +40,7 @@ class WebApiImpl implements WebApi {
       rethrow;
     }
   }
+
   @override
   Future<OTPVerifyResponse> otpVerify(OTPVerifyRequest request) async {
     try {
@@ -57,45 +53,46 @@ class WebApiImpl implements WebApi {
       rethrow;
     }
   }
+
   @override
   Future<FaqResponse> getFaq() async {
     try {
-      dynamic response =
-      await _apiService.getResponse(ApiEndPoints.faq);
+      dynamic response = await _apiService.getResponse(ApiEndPoints.faq);
       final jsonData = FaqResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
-      print("error msg $e");
       rethrow;
     }
   }
+
   @override
   Future<String> deactivateAccount(AccountStatusRequest request) async {
     try {
       dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.deactivate, request);
+          await _apiService.sendRequest(ApiEndPoints.deactivate, request);
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
       rethrow;
     }
   }
+
   @override
   Future<String> contactUs(ContactUsRequest request) async {
     try {
       dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.contactus, request);
+          await _apiService.sendRequest(ApiEndPoints.contactus, request);
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
       rethrow;
     }
   }
+
   @override
   Future<PromptResponse> getPrompts() async {
     try {
-      dynamic response =
-      await _apiService.getResponse(ApiEndPoints.prompt);
+      dynamic response = await _apiService.getResponse(ApiEndPoints.prompt);
       final jsonData = PromptResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
@@ -107,7 +104,7 @@ class WebApiImpl implements WebApi {
   Future<String> notificationRequest(NotificationRequest request) async {
     try {
       dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.notification, request);
+          await _apiService.sendRequest(ApiEndPoints.notification, request);
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
@@ -131,55 +128,62 @@ class WebApiImpl implements WebApi {
   Future<UserProfileResponse> getUserProfile() async {
     try {
       dynamic response =
-      await _apiService.getResponse(ApiEndPoints.userProfile_GET);
-      final jsonData = UserProfileResponse.fromJson((response as ApiResponse).data);
+          await _apiService.getResponse(ApiEndPoints.userProfile_GET);
+      final jsonData =
+          UserProfileResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;
     }
   }
+
   @override
   Future<String> logout() async {
     try {
-      dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.logout,{});
+      dynamic response = await _apiService.sendRequest(ApiEndPoints.logout, {});
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
       rethrow;
     }
   }
+
   @override
   Future<InteractionPromptResponse> getInteractionPrompt() async {
     try {
       // `response` is ApiResponse from your ApiService
       dynamic response =
-      await _apiService.getResponse(ApiEndPoints.interactionPrompts);
-      final jsonData = InteractionPromptResponse.fromJson((response as ApiResponse).data);
+          await _apiService.getResponse(ApiEndPoints.interactionPrompts);
+      final jsonData =
+          InteractionPromptResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
-      print("error msg $e");
       rethrow;
     }
   }
 
   @override
-  Future<DashboardResponse> getDashboard({Map<String, dynamic>? queryData}) async {
+  Future<DashboardResponse> getDashboard(
+      {Map<String, dynamic>? queryData}) async {
     try {
-      dynamic response =
-      await _apiService.getResponse(ApiEndPoints.dashboard,queryString: queryData);
-      final jsonData = DashboardResponse.fromJson((response as ApiResponse).data);
+      dynamic response = await _apiService.getResponse(ApiEndPoints.dashboard,
+          queryString: queryData);
+      final jsonData =
+          DashboardResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;
     }
   }
+
   @override
-  Future<VenueDetailResponse> getVenueDetails({Map<String, dynamic>? queryData}) async {
+  Future<VenueDetailResponse> getVenueDetails(
+      {Map<String, dynamic>? queryData}) async {
     try {
-      dynamic response =
-      await _apiService.getResponse(ApiEndPoints.venueDetails,queryString: queryData);
-      final jsonData = VenueDetailResponse.fromJson((response as ApiResponse).data);
+      dynamic response = await _apiService
+          .getResponse(ApiEndPoints.venueDetails, queryString: queryData);
+      final jsonData =
+          VenueDetailResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;
@@ -190,7 +194,7 @@ class WebApiImpl implements WebApi {
   Future<String> userCheckInOut(UserCheckInOutRequest request) async {
     try {
       dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.checkInOutVenue, request);
+          await _apiService.sendRequest(ApiEndPoints.checkInOutVenue, request);
       final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
@@ -199,92 +203,104 @@ class WebApiImpl implements WebApi {
   }
 
   @override
-  Future<StartUserConnectionResponse> startConnection({Map<String, dynamic>? queryData}) async {
+  Future<StartUserConnectionResponse> startConnection(
+      {Map<String, dynamic>? queryData}) async {
     try {
-      dynamic response =
-      await _apiService.getResponse(ApiEndPoints.startConnecting,queryString: queryData);
-      final jsonData = StartUserConnectionResponse.fromJson((response as ApiResponse).data);
+      dynamic response = await _apiService
+          .getResponse(ApiEndPoints.startConnecting, queryString: queryData);
+      final jsonData =
+          StartUserConnectionResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;
     }
   }
+
   @override
-  Future<String> sendConnectRequest(ConnectionAcceptRejectRequest request)async{
-    try{
-      dynamic response=await _apiService.sendRequest(ApiEndPoints.sendInteractionPrompt, request);
-      final jsonData=(response as ApiResponse).message ?? "";
+  Future<String> sendConnectRequest(
+      ConnectionAcceptRejectRequest request) async {
+    try {
+      dynamic response = await _apiService.sendRequest(
+          ApiEndPoints.sendInteractionPrompt, request);
+      final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
-    }catch (e){
+    } catch (e) {
       rethrow;
     }
   }
 
   @override
-  Future<RequestResponse> getConnectionRequests({Map<String, dynamic>? queryData}) async {
+  Future<RequestResponse> getConnectionRequests(
+      {Map<String, dynamic>? queryData}) async {
     try {
-      dynamic response =
-      await _apiService.getResponse(ApiEndPoints.messageRequest,queryString: queryData);
+      dynamic response = await _apiService
+          .getResponse(ApiEndPoints.messageRequest, queryString: queryData);
       final jsonData = RequestResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;
     }
   }
+
   @override
   Future<String> acceptRejectRequest(AcceptRejectRequest request) async {
     try {
-      dynamic response = await _apiService.sendRequest(ApiEndPoints.acceptRejectRequest, request);
-      final jsonData = (response as ApiResponse).message ?? "Request processed successfully";
+      dynamic response = await _apiService.sendRequest(
+          ApiEndPoints.acceptRejectRequest, request);
+      final jsonData =
+          (response as ApiResponse).message ?? "Request processed successfully";
       return jsonData;
     } catch (e) {
-      rethrow;
-    }
-  }
-  @override
-  Future<String> changeNumber(UpdateNumberRequest request) async {
-    try {
-      dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.changeNumber,request);
-      final jsonData = (response as ApiResponse).message ?? "";
-      return jsonData;
-    } catch (e) {
-      rethrow;
-    }
-  }
-  @override
-  Future<String> resendOTP(UpdateNumberRequest request) async {
-    try {
-      dynamic response =
-      await _apiService.sendRequest(ApiEndPoints.resendOTP,request);
-      final jsonData = (response as ApiResponse).message ?? "";
-      return jsonData;
-    } catch (e) {
-      rethrow;
-    }
-  }
-  @override
-  Future<ChatResponse> getUserChats({Map<String, dynamic>? queryData}) async {
-    try {
-      // `response` is ApiResponse from your ApiService
-      dynamic response =
-      await _apiService.getResponse(ApiEndPoints.getUserChats,queryString: queryData);
-      final jsonData = ChatResponse.fromJson((response as ApiResponse).data);
-      return jsonData;
-    } catch (e) {
-      print("error msg $e");
-      rethrow;
-    }
-  }
-  @override
-  Future<String> sendMessageRequest(SendMessageRequest request)async{
-    try{
-      dynamic response=await _apiService.sendRequest(ApiEndPoints.sendMessage, request);
-      final jsonData=(response as ApiResponse).message ?? "";
-      return jsonData;
-    }catch (e){
       rethrow;
     }
   }
 
+  @override
+  Future<String> changeNumber(UpdateNumberRequest request) async {
+    try {
+      dynamic response =
+          await _apiService.sendRequest(ApiEndPoints.changeNumber, request);
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> resendOTP(UpdateNumberRequest request) async {
+    try {
+      dynamic response =
+          await _apiService.sendRequest(ApiEndPoints.resendOTP, request);
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<ChatResponse> getUserChats({Map<String, dynamic>? queryData}) async {
+    try {
+      // `response` is ApiResponse from your ApiService
+      dynamic response = await _apiService
+          .getResponse(ApiEndPoints.getUserChats, queryString: queryData);
+      final jsonData = ChatResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> sendMessageRequest(SendMessageRequest request) async {
+    try {
+      dynamic response =
+          await _apiService.sendRequest(ApiEndPoints.sendMessage, request);
+      final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

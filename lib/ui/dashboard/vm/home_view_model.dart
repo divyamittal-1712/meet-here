@@ -7,7 +7,6 @@ import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/data/models/dashboard/dashboard_response.dart';
 import 'package:base_flutter/ui/dashboard/navigator/home_navigator.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:geocoding/geocoding.dart'
@@ -17,7 +16,6 @@ import 'package:location/location.dart';
 
 import '../../../data/models/user_check_in_out/user_check_in_out_request.dart';
 import '../../../data/network/api_response.dart';
-import '../../common/loader_helper.dart';
 
 class HomeViewModel extends BaseViewModel<HomeNavigator> {
   final Location _location = Location();

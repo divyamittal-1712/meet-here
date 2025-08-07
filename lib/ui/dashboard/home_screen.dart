@@ -3,12 +3,9 @@ import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
-import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/dashboard/navigator/home_navigator.dart';
 import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
 import 'package:base_flutter/ui/venue_list/venue_list_screen.dart';
-import 'package:base_flutter/ui/venue_list/vm/venue_list_view_model.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -181,10 +178,8 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
             viewModel.isCheckingLocation
                 ? Center(child: LoadingHelper.buildLoadingWidget())
                 : viewModel.permissionGranted
-                    ? _buildMap(
-                        viewModel.currentLocation ?? const LatLng(0, 0))
+                    ? _buildMap(viewModel.currentLocation ?? const LatLng(0, 0))
                     : _buildPermissionPrompt(context),
-
           ],
         ),
       );
@@ -289,16 +284,17 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                     )
                   : SizedBox.shrink(),
               const SizedBox(height: 11),
-              viewModel.venueList.isNotEmpty?
-              SizedBox(
-                height: 100,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: viewModel.venueList.length,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  itemBuilder: (context, index) => _venueCard(index),
-                ),
-              ):SizedBox.shrink(),
+              viewModel.venueList.isNotEmpty
+                  ? SizedBox(
+                      height: 100,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: viewModel.venueList.length,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        itemBuilder: (context, index) => _venueCard(index),
+                      ),
+                    )
+                  : SizedBox.shrink(),
             ],
           ),
         ),

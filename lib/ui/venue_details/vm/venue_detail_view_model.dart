@@ -2,8 +2,6 @@ import 'package:base_flutter/base/base_view_model.dart';
 import 'package:base_flutter/data/models/venue_details/venue_detail_response.dart';
 import 'package:base_flutter/ui/venue_details/navigator/venue_detail_navigator.dart';
 
-import '../../../data/models/start_connection/start_user_connection_response.dart';
-import '../../../data/models/user_check_in_out/user_check_in_out_request.dart';
 import '../../../data/network/api_response.dart';
 
 class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
@@ -11,7 +9,6 @@ class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
   int? venueId;
   bool isLoading = false;
   ApiResponse<VenueDetailResponse> detailResponse = ApiResponse.stopped();
-
 
   Future<void> callVenueDetailApi() async {
     _setVenueDetailResponse(ApiResponse.loading());

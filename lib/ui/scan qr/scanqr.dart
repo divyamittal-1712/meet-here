@@ -1,10 +1,11 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/prompt%20screen/prompt_screen.dart';
 import 'package:base_flutter/ui/scan%20qr/navigator/scanqr_navigator.dart';
 import 'package:base_flutter/ui/scan%20qr/vm/scanqr_view_model.dart';
@@ -18,11 +19,13 @@ class ScanQr extends StatefulWidget {
   State<ScanQr> createState() => _ScanQrState();
 }
 
-class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNavigator {
+class _ScanQrState extends BaseState<ScanQr, ScanQrViewModel>
+    implements ScanQrNavigator {
   @override
   AppBarWidget? buildAppBar() {
     return null;
   }
+
   @override
   Widget buildBody() {
     void showQrDialog(BuildContext context, {required bool isSuccess}) {
@@ -53,16 +56,19 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                               ? AppColors.greenColor
                               : AppColors.errorRed,
                         ),
-                        child: isSuccess ? Padding(
-                          padding: const EdgeInsets.all(17.0),
-                          child: SvgPicture.asset("assets/svgIcon/style_tick.svg"),
-                        ):SvgPicture.asset("assets/svgIcon/i2.svg"),
+                        child: isSuccess
+                            ? Padding(
+                                padding: const EdgeInsets.all(17.0),
+                                child: SvgPicture.asset(
+                                    "assets/svgIcon/style_tick.svg"),
+                              )
+                            : SvgPicture.asset("assets/svgIcon/i2.svg"),
                       ),
                       const SizedBox(height: 20),
 
                       // Title
                       Text(
-                       isSuccess
+                        isSuccess
                             ? 'Checked In\nSuccessfully!'
                             : 'Invalid QR Code',
                         style: AppTextStyles.text80_24,
@@ -77,17 +83,20 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                             RichText(
                               textAlign: TextAlign.center,
                               text: TextSpan(
-                                style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
+                                style: AppTextStyles.text4_14
+                                    .copyWith(color: AppColors.gray80),
                                 children: [
-                                  const TextSpan(text: 'Start exploring and start connecting\nto people at '),
+                                  const TextSpan(
+                                      text:
+                                          'Start exploring and start connecting\nto people at '),
                                   TextSpan(
                                     text: 'Urban Loft!',
-                                    style: AppTextStyles.text5_14.copyWith(color: AppColors.gray80),
+                                    style: AppTextStyles.text5_14
+                                        .copyWith(color: AppColors.gray80),
                                   ),
                                 ],
                               ),
                             ),
-
 
                             const SizedBox(height: 16),
                             if (isSuccess)
@@ -140,26 +149,26 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
 
                             const SizedBox(height: 12),
                             Text(
-
-                                  '57 people are already here—just one\n“hello” away from your next new\nfriend! Dive in and make a connection!',
+                              '57 people are already here—just one\n“hello” away from your next new\nfriend! Dive in and make a connection!',
                               textAlign: TextAlign.center,
-                              style: AppTextStyles.text5_14.copyWith(color: AppColors.gray80),
+                              style: AppTextStyles.text5_14
+                                  .copyWith(color: AppColors.gray80),
                             ),
                             const SizedBox(height: 30),
                             Text(
                               'Be respectful and friendly',
                               textAlign: TextAlign.center,
-                              style: AppTextStyles.text4_12.copyWith(color: AppColors.gray80.withOpacity(0.75)),
+                              style: AppTextStyles.text4_12.copyWith(
+                                  color: AppColors.gray80.withOpacity(0.75)),
                             ),
                           ],
                         )
                       else
                         Text(
-
-                              'Please try again or ask someone\nfor better clarity',
-
+                          'Please try again or ask someone\nfor better clarity',
                           textAlign: TextAlign.center,
-                          style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
+                          style: AppTextStyles.text4_14
+                              .copyWith(color: AppColors.gray80),
                         ),
 
                       const SizedBox(height: 14),
@@ -201,13 +210,15 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
         },
       );
     }
+
     void showConnectionRequestDialog(BuildContext context) {
       showDialog(
         context: context,
         barrierDismissible: true,
         builder: (_) {
           return Dialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             backgroundColor: Colors.white,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
@@ -217,7 +228,9 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SizedBox(height: 20,),
+                      SizedBox(
+                        height: 20,
+                      ),
                       // User avatar
                       ClipOval(
                         child: Image.asset(
@@ -230,17 +243,17 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                       const SizedBox(height: 8),
 
                       // Message
-                       Text.rich(
+                      Text.rich(
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: "Emily ",
-                              style: AppTextStyles.text5_14Semi.copyWith(color: AppColors.black)
-                            ),
+                                text: "Emily ",
+                                style: AppTextStyles.text5_14Semi
+                                    .copyWith(color: AppColors.black)),
                             TextSpan(
-                              text: "sent a connection\nrequest.",
-                              style: AppTextStyles.text4_14.copyWith(color: AppColors.black)
-                            ),
+                                text: "sent a connection\nrequest.",
+                                style: AppTextStyles.text4_14
+                                    .copyWith(color: AppColors.black)),
                           ],
                         ),
                         textAlign: TextAlign.center,
@@ -255,7 +268,7 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                           foreground: Paint()
-                            ..shader =  LinearGradient(
+                            ..shader = LinearGradient(
                               colors: <Color>[
                                 Color.fromRGBO(144, 61, 129, 1),
                                 Color.fromRGBO(185, 60, 126, 1),
@@ -265,11 +278,11 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                                 Color.fromRGBO(238, 58, 85, 1),
                                 Color.fromRGBO(240, 79, 71, 1),
                               ],
-                            ).createShader(Rect.fromLTWH(0.0, 0.0, 200.0, 30.0)),
+                            ).createShader(
+                                Rect.fromLTWH(0.0, 0.0, 200.0, 30.0)),
                           fontFamily: "Sf_Pro_Text_Bold",
                         ),
                       ),
-
 
                       const SizedBox(height: 24),
 
@@ -280,39 +293,43 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                           // View Profile
                           OutlinedButton(
                             style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 12),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
                               ),
-                              side:  BorderSide(color: AppColors.listTileColor),
+                              side: BorderSide(color: AppColors.listTileColor),
                             ),
                             onPressed: () {},
-                            child:  Text(
+                            child: Text(
                               "VIEW PROFILE",
-                              style: AppTextStyles.text5_14.copyWith(color: AppColors.primaryColor),
+                              style: AppTextStyles.text5_14
+                                  .copyWith(color: AppColors.primaryColor),
                             ),
                           ),
                           const SizedBox(width: 12),
 
                           // Accept Button
                           GestureDetector(
-                            onTap: ()=>push(widget: PromptScreen()),
+                            onTap: () => push(widget: PromptScreen()),
                             child: Container(
                               height: 52,
                               width: 130,
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
                               decoration: BoxDecoration(
                                 color: AppColors.greenColor,
                                 borderRadius: BorderRadius.circular(43),
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children:  [
+                                children: [
                                   SvgPicture.asset("assets/svgIcon/like.svg"),
                                   SizedBox(width: 5),
                                   Text(
                                     "ACCEPT",
-                                    style: AppTextStyles.text7_14.copyWith(color: AppColors.white),
+                                    style: AppTextStyles.text7_14
+                                        .copyWith(color: AppColors.white),
                                   ),
                                 ],
                               ),
@@ -332,11 +349,12 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
                       child: Container(
                         height: 20,
                         width: 20,
-                        decoration:  BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: AppColors.whiteE9,
                         ),
-                        child:  Icon(Icons.close, size: 20, color: AppColors.white),
+                        child:
+                            Icon(Icons.close, size: 20, color: AppColors.white),
                       ),
                     ),
                   ),
@@ -353,12 +371,14 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
       body: Center(
         child: AppButton(
           text: "Show Dialog",
-          onPressed: () => showConnectionRequestDialog(context,
+          onPressed: () => showConnectionRequestDialog(
+            context,
           ),
         ),
       ),
     );
   }
+
   @override
   getNavigator() {
     return this;

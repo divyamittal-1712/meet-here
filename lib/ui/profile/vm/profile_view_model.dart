@@ -1,16 +1,13 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:base_flutter/base/base_view_model.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
-import 'package:base_flutter/data/network/api_end_points.dart';
 import 'package:base_flutter/helpers/mixin/auth_mixin.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../data/network/api_response.dart';
 import '../navigator/profile_navigator.dart';
-import 'package:http/http.dart' as http;
 
 class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
   // Loading states
@@ -121,7 +118,6 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
 
         getNavigator().onImageUpdate("Profile image updated successfully");
       }
-
     } catch (e) {
       getNavigator().onError("Failed to upload image: ${e.toString()}");
     } finally {
@@ -149,7 +145,6 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
         notifyListeners();
         getNavigator().onImageUpdate("KYC file selected successfully");
       }
-
     } catch (e) {
       getNavigator().onError("Failed to select KYC file: ${e.toString()}");
     } finally {
@@ -162,7 +157,6 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
     try {
       // For now, simulate upload delay
       await Future.delayed(Duration(seconds: 2));
-
     } catch (e) {
       throw Exception('Upload failed: $e');
     }
@@ -205,5 +199,6 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
   }
 
   // Check if any operation is in progress
-  bool get isAnyOperationInProgress => _isLoading || _isUploadingImage || _isLoggingOut;
+  bool get isAnyOperationInProgress =>
+      _isLoading || _isUploadingImage || _isLoggingOut;
 }

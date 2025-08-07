@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
@@ -9,8 +11,6 @@ import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/complete_profile/navigator/complete_profile_navigator.dart';
 import 'package:base_flutter/ui/complete_profile/vm/complete_profile_view_model.dart';
 import 'package:base_flutter/ui/dashboard/dashboard_screen.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
@@ -19,8 +19,6 @@ import '../common/app_btn.dart';
 import '../common/app_droup_down_field.dart';
 import '../common/app_input_field.dart';
 import '../common/app_text_from_field.dart';
-import '../common/input_error.dart';
-import '../common/text_view.dart';
 
 class CompleteProfile extends StatefulWidget {
   final bool isEditMode;
@@ -69,17 +67,12 @@ class _CompleteProfileState
 
   /// Matches response.promtName to promptList and sets selected preference
   void setSelectedPreferenceFromResponse(String promtName) {
-
-
-
     final match = viewModel.promptList.firstWhere(
-          (e) =>
-      (e.categoryName?.toLowerCase().trim() ?? "") ==
+      (e) =>
+          (e.categoryName?.toLowerCase().trim() ?? "") ==
           promtName.toLowerCase().trim(),
       orElse: () => Prompts(),
     );
-
-
 
     if (match.id != null && match.categoryName != null) {
       selectedPreference = match.categoryName;
@@ -87,14 +80,13 @@ class _CompleteProfileState
 
       setState(() {}); // Trigger UI update
     } else {
-
-
       // Optionally, you could set a default or show a warning to the user
       // selectedPreference = null; // Keep it null since no match found
     }
   }
 
-  Future<void> showImageSourcePicker(BuildContext context, CompleteProfileViewModel viewModel) async {
+  Future<void> showImageSourcePicker(
+      BuildContext context, CompleteProfileViewModel viewModel) async {
     final ImageSource? source = await showModalBottomSheet<ImageSource>(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -128,11 +120,13 @@ class _CompleteProfileState
       await viewModel.pickKycFileFromImageSource(source);
     }
   }
+
   @override
   Widget buildBody() {
     final ageOptions = List.generate(50, (i) => "${i + 18}");
     final genderOptions = ['Male', 'Female', 'Other'];
-    final preferenceOptions = viewModel.promptList.map((e) => e.categoryName ?? "").toList();
+    final preferenceOptions =
+        viewModel.promptList.map((e) => e.categoryName ?? "").toList();
     return Scaffold(
       backgroundColor: Colors.white,
       extendBodyBehindAppBar: false,
@@ -234,14 +228,10 @@ class _CompleteProfileState
                       .where((name) => name.isNotEmpty) // Filter empty names
                       .toList();
 
-
-
                   // Handle case where stored preference doesn't exist in current list
                   String? validatedPreference = selectedPreference;
                   if (selectedPreference != null &&
                       !promptNames.contains(selectedPreference)) {
-
-
                     // Reset to null since the stored preference doesn't exist
                     validatedPreference = null;
                     selectedPreference = null;
@@ -249,7 +239,6 @@ class _CompleteProfileState
 
                   // Show a message if user had a preference that no longer exists
                   if (_initialPromtName != null && selectedPreference == null) {
-
                     // You could show a SnackBar or dialog to inform the user
                   }
 
@@ -262,17 +251,14 @@ class _CompleteProfileState
                     onChanged: (val) => setState(() {
                       selectedPreference = val;
                       final selectedPrompt = viewModel.promptList.firstWhere(
-                            (p) => p.categoryName == val,
+                        (p) => p.categoryName == val,
                         orElse: () => Prompts(),
                       );
                       viewModel.promtCatId = selectedPrompt.id ?? 0;
-
                     }),
                   );
                 },
               ),
-
-
               AppTextFromField(
                 label: 'Short Bio',
                 hint: 'Enter short bio about yourself',
@@ -285,7 +271,8 @@ class _CompleteProfileState
                 hint: viewModel.selectedKycFileName.isNotEmpty
                     ? viewModel.selectedKycFileName
                     : 'Upload verification document',
-                controller: TextEditingController(text: viewModel.selectedKycFileName),
+                controller:
+                    TextEditingController(text: viewModel.selectedKycFileName),
                 suffix: GestureDetector(
                   onTap: () => showImageSourcePicker(context, viewModel),
                   child: SvgPicture.asset("assets/svgIcon/file-upload.svg"),
@@ -296,9 +283,7 @@ class _CompleteProfileState
                 width: 370,
                 text: 'Submit',
                 onPressed: () {
-
                   if (viewModel.gender.isEmpty) {
-
                     return;
                   }
                   viewModel.callAddUserProfileApi();
@@ -338,7 +323,7 @@ class _CompleteProfileState
     viewModel.firstNameController.text = viewModel.firstName;
     viewModel.lastName = response.lastName ?? "";
     viewModel.lastNameController.text = viewModel.lastName;
-    viewModel.age = response.age.toString() ?? "";
+    viewModel.age = response.age.toString();
     viewModel.ageController.text = viewModel.age;
     viewModel.shortBio = response.shortBio ?? "";
     viewModel.shortBioController.text = viewModel.shortBio;

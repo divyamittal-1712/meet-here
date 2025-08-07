@@ -70,6 +70,10 @@ class AppColors {
   static Color successMessageColor = hexToColor('#008B06');
   static Color lightPink=hexToColor("#FFDDED");
   static Color errorColor = hexToColor('#E60606');
+  static Color timeColor=hexToColor("#FC6884");
+  static Color redCancelColor=hexToColor("#E43232");
+  static Color filterTileColor1=hexToColor("#FFDDED4D");
+  static Color filterTileColor2=hexToColor("#CCF8FF4D");
 }
 
 Color hexToColor(String hex) {

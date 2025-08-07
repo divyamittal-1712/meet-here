@@ -1,3 +1,5 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:flutter/material.dart';
@@ -40,10 +42,9 @@ class PlanOptionCard extends StatelessWidget {
       height: 127,
       width: 118,
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.whiteE9)
-      ),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.whiteE9)),
       child: Column(
         children: [
           // Title Bar
@@ -60,15 +61,16 @@ class PlanOptionCard extends StatelessWidget {
             child: Center(
               child: Text(
                 title,
-               style:  highlighted?AppTextStyles.text5_14Semi.copyWith(color: AppColors.white): AppTextStyles.text5_14Semi,
+                style: highlighted
+                    ? AppTextStyles.text5_14Semi
+                        .copyWith(color: AppColors.white)
+                    : AppTextStyles.text5_14Semi,
               ),
             ),
           ),
           const SizedBox(height: 20),
-          Text(
-            duration,
-            style:  AppTextStyles.text4_14.copyWith(color: AppColors.black)
-          ),
+          Text(duration,
+              style: AppTextStyles.text4_14.copyWith(color: AppColors.black)),
           const SizedBox(height: 5),
           Text(
             price,
@@ -82,15 +84,23 @@ class PlanOptionCard extends StatelessWidget {
       onTap: onTap,
       child: highlighted
           ? Container(
-        padding: const EdgeInsets.all(2), // border thickness
-        decoration: BoxDecoration(
-          gradient:  LinearGradient(
-            colors: [Color.fromRGBO(144, 61, 129, 1), Color.fromRGBO(185, 60, 126, 1),Color.fromRGBO(220, 42, 117, 1),Color.fromRGBO(236, 37, 111, 1),Color.fromRGBO(238, 41, 100, 1),Color.fromRGBO(238, 58, 85, 1),Color.fromRGBO(240, 79, 71, 1)],
-          ),
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: cardContent,
-      )
+              padding: const EdgeInsets.all(2), // border thickness
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color.fromRGBO(144, 61, 129, 1),
+                    Color.fromRGBO(185, 60, 126, 1),
+                    Color.fromRGBO(220, 42, 117, 1),
+                    Color.fromRGBO(236, 37, 111, 1),
+                    Color.fromRGBO(238, 41, 100, 1),
+                    Color.fromRGBO(238, 58, 85, 1),
+                    Color.fromRGBO(240, 79, 71, 1)
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: cardContent,
+            )
           : cardContent,
     );
   }

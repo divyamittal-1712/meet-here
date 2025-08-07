@@ -4,7 +4,6 @@ import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/payment/navigator/payment_navigator.dart';
 import 'package:base_flutter/ui/payment/vm/payment_view_model.dart';
 import 'package:flutter/material.dart';
@@ -18,12 +17,13 @@ class PaymentScreen extends StatefulWidget {
   State<PaymentScreen> createState() => _PaymentScreenState();
 }
 
-class _PaymentScreenState extends BaseState<PaymentScreen,PaymentViewModel> implements PaymentNavigator {
-
+class _PaymentScreenState extends BaseState<PaymentScreen, PaymentViewModel>
+    implements PaymentNavigator {
   @override
   AppBarWidget? buildAppBar() {
     return null;
   }
+
   @override
   Widget buildBody() {
     return Scaffold(
@@ -66,7 +66,9 @@ class _PaymentScreenState extends BaseState<PaymentScreen,PaymentViewModel> impl
           Text(
             widget.isSuccess ? "Payment Successful!" : "Something went wrong!",
             style: AppTextStyles.text7_26.copyWith(
-                color: widget.isSuccess ? AppColors.greenColor : AppColors.redColor),
+                color: widget.isSuccess
+                    ? AppColors.greenColor
+                    : AppColors.redColor),
           ),
           SizedBox(
             height: 10,
@@ -151,18 +153,20 @@ class _PaymentScreenState extends BaseState<PaymentScreen,PaymentViewModel> impl
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                             "Valid until",
-                              style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
+                              "Valid until",
+                              style: AppTextStyles.text7_14
+                                  .copyWith(color: AppColors.black),
                             ),
                             Text(
                               "Jan 12, 2025",
-                              style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
+                              style: AppTextStyles.text7_14
+                                  .copyWith(color: AppColors.black),
                             )
                           ],
                         )
-                      : Text("If the amount is debited from your payment method it will be refunded in 24 hours.",
-                    style: AppTextStyles.text5_12,
-
+                      : Text(
+                          "If the amount is debited from your payment method it will be refunded in 24 hours.",
+                          style: AppTextStyles.text5_12,
                         ),
                 ],
               ),
@@ -182,6 +186,7 @@ class _PaymentScreenState extends BaseState<PaymentScreen,PaymentViewModel> impl
       ),
     );
   }
+
   @override
   getNavigator() {
     return this;

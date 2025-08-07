@@ -1,11 +1,9 @@
-import 'package:base_flutter/base/base_navigator.dart';
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/code_verification/code_verification_screen.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/contact/navigator/contact_navigator.dart';
 import 'package:base_flutter/ui/contact/vm/contact_view_model.dart';
 import 'package:flutter/material.dart';
@@ -21,11 +19,14 @@ class EditContactScreen extends StatefulWidget {
   State<EditContactScreen> createState() => _EditContactScreenState();
 }
 
-class _EditContactScreenState extends BaseState<EditContactScreen,EditContactViewModel> implements EditContactNavigator{
+class _EditContactScreenState
+    extends BaseState<EditContactScreen, EditContactViewModel>
+    implements EditContactNavigator {
   @override
   AppBarWidget? buildAppBar() {
     return null;
   }
+
   // final phoneController = TextEditingController();
   bool isButtonEnabled = false;
 
@@ -95,20 +96,14 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
               width: double.infinity,
               onPressed: isButtonEnabled
                   ? () {
-                print("Phone number: ${viewModel.phoneController.text}");
-                print("isValid: ${viewModel.isPhoneValid}");
-                if (viewModel.isPhoneValid) {
-                  viewModel.callUpdateNumberApi();
-                } else {
-                  print("Phone number is not valid");
-                }
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CodeVerificationScreen(type: "edit",phoneNumber: "",isEdit: true,),
-                  ),
-                );
-              }
+                      print("Phone number: ${viewModel.phoneController.text}");
+                      print("isValid: ${viewModel.isPhoneValid}");
+                      if (viewModel.isPhoneValid) {
+                        viewModel.callUpdateNumberApi();
+                      } else {
+                        print("Phone number is not valid");
+                      }
+                    }
                   : null,
             ),
           ),
@@ -116,6 +111,7 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
       ),
     );
   }
+
   @override
   getNavigator() {
     return this;
@@ -134,10 +130,11 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
 
   @override
   void navigateToOtpVerify() {
-    push(widget: CodeVerificationScreen(
-      type: "login",
+    push(
+        widget: CodeVerificationScreen(
+          type: "edit",
       phoneNumber: viewModel.phoneController.text.trim(),
-      isEdit: false,
+          isEdit: true,
     ));
   }
 }

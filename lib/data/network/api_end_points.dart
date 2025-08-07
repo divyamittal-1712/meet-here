@@ -27,6 +27,6 @@ class ApiEndPoints {
   static const String acceptRejectRequest = "app/accept-reject-request";
   static const String changeNumber="app/change-mobile";
   static const String resendOTP="resend-otp";
-  static const getUserChats="app/user-chat-history";
-  static const sendMessage="app/send-chat-message";
+  static const String getUserChats="app/user-chat-history";
+  static const String sendMessage="app/send-chat-message";
 }

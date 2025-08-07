@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:base_flutter/base/base_view_model.dart';
-import 'package:base_flutter/constants/strings.dart';
 import 'package:base_flutter/data/models/prompt/prompt_response.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_request.dart';
 import 'package:base_flutter/helpers/device_type.dart';
@@ -18,13 +17,14 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController ageController = TextEditingController();
   final TextEditingController shortBioController = TextEditingController();
-  final TextEditingController kycFileNameController = TextEditingController(); // ✅ New controller
+  final TextEditingController kycFileNameController =
+      TextEditingController(); // ✅ New controller
 
   String firstName = '';
   String lastName = '';
   String age = '';
   String shortBio = '';
-  String gender='';
+  String gender = '';
   List<Prompts> promptList = [];
   int promtCatId = 0;
 
@@ -75,27 +75,28 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
     }
   }
 
-
   Future<void> callAddUserProfileApi() async {
     _setProfileResponse(ApiResponse.loading());
 
     webApi
         .addUserProfile(UserProfileRequest(
-        firstName: firstName,
-        lastName: lastName,
-        age: age,
-        gender: gender,
-        promtCat: promtCatId,
-        shortBio: shortBio,
-        kycFile: selectedKycFile?.name ?? "",
-        profileImage: "https://grounded-connections.s3.amazonaws.com/uploads/1/profile_pictures/profile_6867be4aefdb5.jpeg"
-    ))
+            firstName: firstName,
+            lastName: lastName,
+            age: age,
+            gender: gender,
+            promtCat: promtCatId,
+            shortBio: shortBio,
+            kycFile: selectedKycFile?.name ?? "",
+            profileImage:
+                "https://grounded-connections.s3.amazonaws.com/uploads/1/profile_pictures/profile_6867be4aefdb5.jpeg"))
         .then((value) => onProfileSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }
+
   void updateGender(String value) {
     gender = value.toLowerCase();
   }
+
   void _setProfileResponse(ApiResponse<String> response) {
     postProfileResponse = response;
     notifyListeners();

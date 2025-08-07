@@ -280,6 +280,7 @@ class MessageCard extends StatelessWidget {
   final bool showActionButtons;
   final VoidCallback? onAccept;
   final VoidCallback? onCancel;
+  final String profileImage;
 
   const MessageCard({
     Key? key,
@@ -292,7 +293,7 @@ class MessageCard extends StatelessWidget {
     required this.onPressed,
     this.showActionButtons = false,
     this.onAccept,
-    this.onCancel,
+    this.onCancel, required this.profileImage,
   }) : super(key: key);
 
   @override
@@ -315,11 +316,14 @@ class MessageCard extends StatelessWidget {
               children: [
                 // Profile image
                 ClipOval(
-                  child: Image.asset(
-                    "assets/images/one.jpg", // You might want to make this dynamic
+                  child:  Image.network(
+                    profileImage,
                     height: 48,
                     width: 48,
                     fit: BoxFit.cover,
+                    errorBuilder: (context,error,stackTrace){
+                      return Image.asset("assets/images/one.jpg",height: 48,width: 48,fit: BoxFit.cover,);
+                    },
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -530,8 +534,8 @@ class MessageCard extends StatelessWidget {
         return AppColors.greenColor;
       case MessageStatus.pending:
         return Colors.orange;
-      case MessageStatus.cancelled:
-        return Colors.red;
+      case  MessageStatus.cancelled:
+        return AppColors.redCancelColor;
     }
   }
 

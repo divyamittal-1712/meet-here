@@ -4,7 +4,6 @@ import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
-import 'package:base_flutter/helpers/snack_bar_helper.dart';
 import 'package:base_flutter/ui/code_verification/navigator/code_verification_navigator.dart';
 import 'package:base_flutter/ui/code_verification/vm/code_veification_view_model.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
@@ -16,11 +15,14 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 
 class CodeVerificationScreen extends StatefulWidget {
-  final String type;
+  final String? type;
   final String phoneNumber;
   final bool isEdit;
   const CodeVerificationScreen(
-      {super.key, required this.type, required this.phoneNumber, required this.isEdit});
+      {super.key,
+       this.type,
+      required this.phoneNumber,
+      this.isEdit=false});
 
   @override
   State<CodeVerificationScreen> createState() => _CodeVerificationScreenState();
@@ -142,22 +144,33 @@ class _CodeVerificationScreenState
               child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg"),
             ),
           ),
-          title: widget.isEdit? Text(
-            "CODE VERIFICATION",
-            style: AppTextStyles.text5_16,
-          ):null,
+          title: widget.isEdit
+              ? Text(
+                  "CODE VERIFICATION",
+                  style: AppTextStyles.text5_16,
+                )
+              : null,
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              SizedBox(height: MediaQuery.of(context).size.height*0.02,),
-               widget.isEdit?SizedBox(): Image.asset("assets/images/meet_here_image.png"),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.02,
+              ),
+              widget.isEdit
+                  ? SizedBox()
+                  : Image.asset("assets/images/meet_here_image.png"),
               SizedBox(height: MediaQuery.of(context).size.height * 0.05),
-              Text("Verify Phone", style: widget.isEdit?AppTextStyles.text7_32: AppTextStyles.text5_32),
+              Text("Verify Phone",
+                  style: widget.isEdit
+                      ? AppTextStyles.text7_32
+                      : AppTextStyles.text5_32),
               const SizedBox(height: 8),
               Text(
-                "We have sent a verification code to your\nphone number ending with ${viewModel.phoneNumber}",
+                viewModel.phoneNumber != null && viewModel.phoneNumber!.length >= 3
+                    ? "We have sent a verification code to your\nphone number ending with ${viewModel.phoneNumber!.substring(viewModel.phoneNumber!.length - 3)}"
+                    : "We have sent a verification code to your phone number",
                 style: AppTextStyles.text5_14,
                 textAlign: TextAlign.center,
               ),
@@ -204,23 +217,47 @@ class _CodeVerificationScreenState
               //         child: Text("Send Again", style: AppTextStyles.text7_14),
               //       ),
               viewModel.secondsRemaining > 0
-                  ? Text(
-                "You can ask for new verification code in ${viewModel.secondsRemaining} sec",
-                style: AppTextStyles.text5_14,
+                  ?  widget.isEdit?Text(
+                      "You can ask for new verification code in ${viewModel.secondsRemaining} sec",
+                      style: AppTextStyles.text5_14,
+                    ):Text.rich(
+                TextSpan(
+                  text: "You can ask for new verification code in ",
+                  style: AppTextStyles.text5_14,
+                  children: [
+                    TextSpan(
+                      text: "${viewModel.secondsRemaining} ",
+                      style: AppTextStyles.text5_14.copyWith(
+                        color: AppColors.timeColor, // or any color you prefer
+                      ),
+                    ),
+                    TextSpan(text: "sec",style: AppTextStyles.text5_14,)
+                  ],
+                ),
+                textAlign: TextAlign.center,
               )
                   : Column(
-                crossAxisAlignment: CrossAxisAlignment.center, // or .center based on your preference
-                children: [
-                   Text(
-                    "Didn't receive the code?",
-                    style: AppTextStyles.text5_14.copyWith(color: AppColors.gray80), // or whatever style you prefer
-                  ),
-                  TextButton(
-                    onPressed: viewModel.resendCode,
-                    child: Text("Send Again", style: AppTextStyles.text7_14.copyWith(decoration: TextDecoration.underline)),
-                  ),
-                ],
-              ),
+                      crossAxisAlignment: CrossAxisAlignment
+                          .center, // or .center based on your preference
+                      children: [
+                        widget.isEdit?SizedBox(): Text(
+                          "Didn't receive the code?",
+                          style: AppTextStyles.text5_14.copyWith(
+                              color: AppColors
+                                  .gray80), // or whatever style you prefer
+                        ),
+                        widget.isEdit? TextButton(
+                          onPressed: viewModel.resendCode,
+                          child: Text("Send Again",
+                              style: AppTextStyles.text7_14),
+                        ):TextButton(
+                          onPressed: viewModel.resendCode,
+                          child: Text("Send Again",
+                              style: AppTextStyles.text7_14.copyWith(
+                                  decoration: TextDecoration.underline)),
+                        ),
+                      ],
+                    ),
               const SizedBox(height: 32),
             ],
           ),
@@ -257,7 +294,6 @@ class _CodeVerificationScreenState
 
   @override
   void onOTPResent(String message) {
-    // TODO: implement onOTPResent
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
     );

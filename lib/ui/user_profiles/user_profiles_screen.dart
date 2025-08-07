@@ -39,7 +39,12 @@ class _UserProfilesScreenState
   void initState() {
     super.initState();
     viewModel.venueId = widget.venueId;
-    viewModel.callStartConnection();
+    viewModel.callStartConnection(
+      gender: [], // default
+      ageRange: const RangeValues(18, 60), // default
+      venueId: widget.venueId,
+      interactionPromptId: null,
+    );
   }
   bool isFreeValid = false;
   @override
@@ -85,8 +90,8 @@ class _UserProfilesScreenState
             ),
             IconButton(
               icon: SvgPicture.asset('assets/svgIcon/filter_icon.svg'),
-              onPressed: () {
-                showFilterBottomSheet(context);
+              onPressed: ()async {
+                showFilterBottomSheet(context, viewModel);
               },
             ),
             SizedBox(

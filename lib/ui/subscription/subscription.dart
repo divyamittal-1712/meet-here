@@ -1,4 +1,3 @@
-import 'package:base_flutter/base/base_navigator.dart';
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
@@ -13,7 +12,6 @@ import 'package:base_flutter/ui/subscription/navigator/subscription_navigator.da
 import 'package:base_flutter/ui/subscription/vm/subscription_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class Subscription extends StatefulWidget {
   const Subscription({super.key});
@@ -22,15 +20,17 @@ class Subscription extends StatefulWidget {
   State<Subscription> createState() => _SubscriptionState();
 }
 
-class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> implements SubscriptionNavigator {
+class _SubscriptionState extends BaseState<Subscription, SubscriptionViewModel>
+    implements SubscriptionNavigator {
   @override
   AppBarWidget? buildAppBar() {
     return null;
   }
+
   bool isOpted = false;
-  bool isUpgradable=true;
+  bool isUpgradable = true;
   int selectedPlanIndex = 0;
-  bool isSuccess=true;
+  bool isSuccess = true;
   @override
   Widget buildBody() {
     return Scaffold(
@@ -42,9 +42,8 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
           child: GestureDetector(
-            onTap: () => Navigator.pop(context),
-            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")
-          ),
+              onTap: () => Navigator.pop(context),
+              child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg")),
         ),
         title: Text(
           "SUBSCRIPTION PLAN ",
@@ -87,15 +86,20 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
                                 ),
                                 Text(
                                   "\$35.49",
-                                  style: AppTextStyles.text4_14.copyWith(color: AppColors.white),
+                                  style: AppTextStyles.text4_14
+                                      .copyWith(color: AppColors.white),
                                 ),
-                                SizedBox(height: 30,),
+                                SizedBox(
+                                  height: 30,
+                                ),
                                 Text(
                                   "Next Billing",
-                                  style: AppTextStyles.text4_14.copyWith(color: AppColors.white.withOpacity(0.75)),
+                                  style: AppTextStyles.text4_14.copyWith(
+                                      color: AppColors.white.withOpacity(0.75)),
                                 ),
                                 TextView(
-                                  text: "Your next pay will automatically\nget credit on 24 Aug 2025",
+                                  text:
+                                      "Your next pay will automatically\nget credit on 24 Aug 2025",
                                   size: 14,
                                   color: Colors.white,
                                   weight: FontWeight.w400,
@@ -104,7 +108,8 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
                               ],
                             ),
                             SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.075, // 7.5% of screen width
+                              width: MediaQuery.of(context).size.width *
+                                  0.075, // 7.5% of screen width
                             ),
                             Container(
                               height: 20,
@@ -114,7 +119,11 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Center(
-                                child: TextView(text: "Active",color: AppColors.subsText,size: 12,),
+                                child: TextView(
+                                  text: "Active",
+                                  color: AppColors.subsText,
+                                  size: 12,
+                                ),
                               ),
                             )
                           ],
@@ -139,9 +148,9 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
                               style: AppTextStyles.text5_16Semi,
                             ),
                             Text(
-
-                                  "Currently you don’t have any plan, please\nsubscribe to below plan to take more benefits",
-                              style: AppTextStyles.text4_14.copyWith(color: AppColors.white),
+                              "Currently you don’t have any plan, please\nsubscribe to below plan to take more benefits",
+                              style: AppTextStyles.text4_14
+                                  .copyWith(color: AppColors.white),
                             ),
                           ],
                         ),
@@ -205,7 +214,7 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
                 height: 20,
               ),
               Benefits(
-                 image: SvgPicture.asset("assets/svgIcon/unlimited.svg"),
+                  image: SvgPicture.asset("assets/svgIcon/unlimited.svg"),
                   title: "Unlimited visits",
                   subtitle:
                       "Get access of all the profiles who are at\nthe venue. "),
@@ -228,24 +237,33 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
               SizedBox(
                 height: 15,
               ),
-              (isOpted||isUpgradable)? Text(
-                    "You will be charged, your subscription will auto-renew for the\nsame price and package length until you cancel via App store\nsettings, and you agree to our Terms.",
-                style: AppTextStyles.text5_12.copyWith(color: AppColors.gray80),
-                textAlign: TextAlign.center,
-              ):SizedBox(),
+              (isOpted || isUpgradable)
+                  ? Text(
+                      "You will be charged, your subscription will auto-renew for the\nsame price and package length until you cancel via App store\nsettings, and you agree to our Terms.",
+                      style: AppTextStyles.text5_12
+                          .copyWith(color: AppColors.gray80),
+                      textAlign: TextAlign.center,
+                    )
+                  : SizedBox(),
               SizedBox(
                 height: 10,
               ),
-              (isOpted||isUpgradable)? AppButton(
-                text: isUpgradable
-                    ? "Upgrade Plan for \$50.49"
-                    : "GET 1 MONTH FOR \$35.49",
-                height: 56,
-                width: 370,
-                onPressed: () {
-                  push(widget: PaymentScreen(isSuccess: isSuccess,),);
-                },
-              ):SizedBox(),
+              (isOpted || isUpgradable)
+                  ? AppButton(
+                      text: isUpgradable
+                          ? "Upgrade Plan for \$50.49"
+                          : "GET 1 MONTH FOR \$35.49",
+                      height: 56,
+                      width: 370,
+                      onPressed: () {
+                        push(
+                          widget: PaymentScreen(
+                            isSuccess: isSuccess,
+                          ),
+                        );
+                      },
+                    )
+                  : SizedBox(),
               SizedBox(
                 height: 40,
               ),
@@ -255,6 +273,7 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
       ),
     );
   }
+
   @override
   getNavigator() {
     return this;

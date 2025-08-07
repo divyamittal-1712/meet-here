@@ -171,12 +171,30 @@ class MessageViewModel extends BaseViewModel<MessageNavigator> {
   int? venueId;
   ApiResponse<String> sendMessageResponse = ApiResponse.stopped();
 
+  // Future<void> sendMessageRequest({int? interactionPromptId}) async {
+  //   _setSendResponse(ApiResponse.loading());
+  //   notifyListeners();
+  //   webApi.sendMessageRequest(SendMessageRequest(venueId: venueId!, toUserId: userId!, message: messageController.text.trim(), interactionPromptId: interactionPromptId!, isCustomMessage: isCustomMessage!)).then((value) => onSendResponseSuccess(value))
+  //       .onError((error, stackTrace) => onError(error.toString()));
+  // }
   Future<void> sendMessageRequest({int? interactionPromptId}) async {
     _setSendResponse(ApiResponse.loading());
     notifyListeners();
-    webApi.sendMessageRequest(SendMessageRequest(venueId: venueId!, toUserId: userId!, message: messageController.text.trim(), interactionPromptId: interactionPromptId!, isCustomMessage: isCustomMessage!)).then((value) => onSendResponseSuccess(value))
-        .onError((error, stackTrace) => onError(error.toString()));
+    try {
+      final request = SendMessageRequest(
+        venueId: venueId!,
+        toUserId: userId!,
+        message: messageController.text.trim(),
+        interactionPromptId: interactionPromptId, // This will be null for custom messages
+        isCustomMessage: isCustomMessage!,
+      );
+      final response = await webApi.sendMessageRequest(request);
+      onSendResponseSuccess(response);
+    } catch (e) {
+      onError(e.toString());
+    }
   }
+
   _setSendResponse(ApiResponse<String> response) {
     userSendResponse = response;
     notifyListeners();

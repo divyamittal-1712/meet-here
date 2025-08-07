@@ -30,17 +30,17 @@ class ChatHistory {
   int? senderUserId;
   int? receiverUserId;
   String? message;
-  Null? interactionPromptId;
+  Null interactionPromptId;
   String? createdAt;
 
   ChatHistory(
       {this.id,
-        this.venueId,
-        this.senderUserId,
-        this.receiverUserId,
-        this.message,
-        this.interactionPromptId,
-        this.createdAt});
+      this.venueId,
+      this.senderUserId,
+      this.receiverUserId,
+      this.message,
+      this.interactionPromptId,
+      this.createdAt});
 
   ChatHistory.fromJson(Map<String, dynamic> json) {
     id = json['id'];

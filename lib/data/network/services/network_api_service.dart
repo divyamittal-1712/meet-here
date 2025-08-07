@@ -17,20 +17,20 @@ class NetworkApiService extends BaseApiService with AuthMixin {
     var token = await getAuthToken() ?? "";
 
     // Convert queryString values to strings
-    final queryParameters = queryString?.map((key, value) => MapEntry(key, value.toString()));
+    final queryParameters =
+        queryString?.map((key, value) => MapEntry(key, value.toString()));
 
-    print(" Token:: $token, query $queryString , baseurl ${ApiEndPoints.baseUrl}, appUrl ${ApiEndPoints.appUrl}$endPoint}");
-    var url = Uri.https(ApiEndPoints.baseUrl,"${ApiEndPoints.appUrl}$endPoint", queryParameters);
+    print(
+        " Token:: $token, query $queryString , baseurl ${ApiEndPoints.baseUrl}, appUrl ${ApiEndPoints.appUrl}$endPoint}");
+    var url = Uri.https(ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint",
+        queryParameters);
     print("url generate $url");
     try {
-      final response = await http.get(
-          url,
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "Authorization": "Bearer ${token ?? ""}"
-          }
-      );
+      final response = await http.get(url, headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer $token"
+      });
       responseJson = returnResponse(response);
     } on SocketException {
       throw FetchDataException('No Internet Connection');
@@ -45,8 +45,8 @@ class NetworkApiService extends BaseApiService with AuthMixin {
     ApiResponse responseJson;
     print("Request :: ${jsonEncode(params)} Token:: $token");
 
-    var url = Uri.https(
-        ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint");
+    var url =
+        Uri.https(ApiEndPoints.baseUrl, "${ApiEndPoints.appUrl}$endPoint");
     print("url generate $url");
 
     try {

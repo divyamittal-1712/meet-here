@@ -1,20 +1,19 @@
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/helpers/mixin/auth_mixin.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
-import 'package:base_flutter/ui/complete_profile/complete_profile.dart';
 import 'package:base_flutter/ui/login/login_screen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../common/utils.dart';
 
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin{
+class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
@@ -50,7 +49,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin{
     }
   }
 
-  void _skip() async{
+  void _skip() async {
     // Navigate to home or login
     await saveOnboarding(true);
     pushReplacementPage(context: context, page: LoginScreen());
@@ -75,7 +74,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin{
               Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Colors.black.withOpacity(0.4), Colors.pink.withOpacity(0.7)],
+                    colors: [
+                      Colors.black.withOpacity(0.4),
+                      Colors.pink.withOpacity(0.7)
+                    ],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                   ),
@@ -91,17 +93,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin{
                         alignment: Alignment.topRight,
                         child: _currentPage != onboardingData.length - 1
                             ? TextButton(
-                          onPressed: _skip,
-                          child: Text("SKIP", style: AppTextStyles.text7_18),
-                        )
-                            : const SizedBox.shrink(), // Empty widget on last page
+                                onPressed: _skip,
+                                child:
+                                    Text("SKIP", style: AppTextStyles.text7_18),
+                              )
+                            : const SizedBox
+                                .shrink(), // Empty widget on last page
                       ),
                       const Spacer(),
-                      Text(
-                        data['title']!,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.text7_40
-                      ),
+                      Text(data['title']!,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.text7_40),
                       const SizedBox(height: 12),
                       Text(
                         data['desc']!,
@@ -113,20 +115,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin{
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: List.generate(
                           onboardingData.length,
-                              (dotIndex) => AnimatedContainer(
+                          (dotIndex) => AnimatedContainer(
                             duration: Duration(milliseconds: 200),
                             margin: EdgeInsets.symmetric(horizontal: 4),
                             width: _currentPage == dotIndex ? 12 : 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: _currentPage == dotIndex ? Colors.white : Colors.white54,
+                              color: _currentPage == dotIndex
+                                  ? Colors.white
+                                  : Colors.white54,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 32),
-                      AppButton(text: "Next",onPressed: _nextPage),
+                      AppButton(text: "Next", onPressed: _nextPage),
                       const SizedBox(height: 24),
                     ],
                   ),

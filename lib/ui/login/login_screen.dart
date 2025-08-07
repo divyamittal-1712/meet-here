@@ -4,17 +4,12 @@ import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/code_verification/code_verification_screen.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
-import 'package:base_flutter/ui/dashboard/dashboard_screen.dart';
 import 'package:base_flutter/ui/login/navigator/login_navigator.dart';
 import 'package:base_flutter/ui/login/vm/login_view_model.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../common/app_btn.dart';
 import '../common/app_input_field.dart';
-import '../common/input_field.dart';
-import '../common/utils.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -67,12 +62,20 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
                             ),
                           ),
                           const SizedBox(height: 43),
+                          // AppInputField(
+                          //   label: 'Phone Number',
+                          //   hint: '+44 Enter Your Phone Number',
+                          //   controller: viewModel.phoneController,
+                          //   keyboardType: TextInputType.phone,
+                          //   isRequired: true,
+                          // ),
                           AppInputField(
                             label: 'Phone Number',
-                            hint: '+44 Enter Your Phone Number',
+                            hint: 'Enter Your phone number',
                             controller: viewModel.phoneController,
-                            keyboardType: TextInputType.phone,
+                            prefixText: '+44 |',
                             isRequired: true,
+                            keyboardType: TextInputType.number,
                           ),
                           const SizedBox(height: 16),
                           AppButton(
@@ -181,8 +184,9 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
 
   @override
   void navigateToOtpVerify() {
-    push(widget: CodeVerificationScreen(
-      type: "edit",
+    push(
+        widget: CodeVerificationScreen(
+      type: "login",
       phoneNumber: viewModel.phoneController.text.trim(),
       isEdit: false,
     ));

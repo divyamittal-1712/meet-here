@@ -1,3 +1,5 @@
+// ignore_for_file: unused_field
+
 class AppException implements Exception {
   final _message;
   final _prefix;

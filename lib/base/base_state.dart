@@ -1,11 +1,9 @@
 import 'dart:async';
-import 'dart:collection';
 import 'dart:developer';
 
 import 'package:base_flutter/base/base_navigator.dart';
 import 'package:base_flutter/base/base_view_model.dart';
 import 'package:base_flutter/constants/colors.dart';
-import 'package:base_flutter/helpers/location/location_helper.dart';
 import 'package:base_flutter/helpers/mixin/auth_mixin.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/helpers/service_locator.dart';
@@ -13,7 +11,6 @@ import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/drawer/app_drawer_widget.dart';
 import 'package:base_flutter/ui/login/login_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:provider/provider.dart';
 
 import '../helpers/snack_bar_helper.dart';

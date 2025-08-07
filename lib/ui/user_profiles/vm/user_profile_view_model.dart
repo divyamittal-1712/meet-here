@@ -1,15 +1,21 @@
-import 'package:base_flutter/base/base_view_model.dart';
-import 'package:base_flutter/ui/user_profiles/navigator/user_profile_navigator.dart';
 
-import '../../../data/models/connection_accept_reject/connection_accept_reject_request.dart';
+
+import 'package:base_flutter/base/base_view_model.dart';
+import 'package:base_flutter/data/models/connection_accept_reject/connection_accept_reject_request.dart';
+import 'package:base_flutter/data/models/prompt/prompt_response.dart';
+import 'package:base_flutter/data/network/api_response.dart';
+import 'package:base_flutter/helpers/device_type.dart';
+import 'package:base_flutter/ui/user_profiles/navigator/user_profile_navigator.dart';
+import 'package:flutter/material.dart';
+
 import '../../../data/models/start_connection/start_user_connection_response.dart';
-import '../../../data/network/api_response.dart';
 
 class UserProfileViewModel extends BaseViewModel<UserProfileNavigator> {
   int? venueId;
   List<CheckedInUsers> checkInUser = [];
   String venueAddress = "";
   bool isLoading = true;
+  List<Prompts> promptList = [];
 
   void removeCard(int index) {
     if (index >= 0 && index < checkInUser.length) {
@@ -34,15 +40,32 @@ class UserProfileViewModel extends BaseViewModel<UserProfileNavigator> {
   ApiResponse<StartUserConnectionResponse> startConnectionResponse = ApiResponse.stopped();
 
 
-  Future<void> callStartConnection() async {
+  Future<void> callStartConnection({
+    List<String>? gender,
+    RangeValues? ageRange,
+    int? venueId,
+    int? interactionPromptId,
+  }) async {
     _setStartConnectionResponse(ApiResponse.loading());
     isLoading = true;
     notifyListeners();
+
+    final Map<String, dynamic> query = {
+      "venue_id": venueId,
+      "gender": gender,
+      "here_for": interactionPromptId,
+    };
+
+    if (ageRange != null) {
+      query["age_range"] = "${ageRange.start.toInt()}-${ageRange.end.toInt()}"; // Example: "18-25"
+    }
+    print("Query is: $query");
     webApi
-        .startConnection(queryData: {"venue_id":venueId})
+        .startConnection(queryData: query)
         .then((value) => onStartConnectionSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }
+
   _setStartConnectionResponse(ApiResponse<StartUserConnectionResponse> response) {
     startConnectionResponse = response;
     notifyListeners();
@@ -56,8 +79,8 @@ class UserProfileViewModel extends BaseViewModel<UserProfileNavigator> {
 
   }
   ApiResponse<String> userSendResponse = ApiResponse.stopped();
-
-  Future<void> sendConnectRequest({int? interactionPromptId,int? userId}) async {
+  ApiResponse<PromptResponse> promptResponse = ApiResponse.stopped();
+  Future<void> sendConnectRequest({int? interactionPromptId,int? userId,}) async {
     _setSendResponse(ApiResponse.loading());
     notifyListeners();
     webApi
@@ -84,5 +107,37 @@ class UserProfileViewModel extends BaseViewModel<UserProfileNavigator> {
     getNavigator().onError(message);
     isLoading = false;
     notifyListeners();
+  }
+  Future<void> callGetPrompts() async {
+    String? deviceType = await getDeviceType();
+    print("deviceType: $deviceType");
+
+    _setPromptResponse(ApiResponse.loading());
+
+    try {
+      final response = await webApi.getPrompts();
+      onPromptSuccess(response);
+    } catch (e) {
+      _setPromptResponse(ApiResponse.error(e.toString()));
+      getNavigator().onError(e.toString());
+    }
+  }
+
+  void _setPromptResponse(ApiResponse<PromptResponse> response) {
+    promptResponse = response;
+    notifyListeners();
+  }
+
+  void onPromptSuccess(PromptResponse response) async {
+    _setPromptResponse(ApiResponse.completed(response));
+    promptList = response.prompts ?? [];
+    isLoading = false;
+    notifyListeners();
+  }
+
+  void onPromptError(String message) {
+    isLoading = false;
+    _setPromptResponse(ApiResponse.error(message));
+    getNavigator().onError(message);
   }
 }

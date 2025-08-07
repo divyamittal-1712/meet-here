@@ -1,13 +1,13 @@
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:flutter/material.dart';
 
 class ProfileBottomSheet extends StatelessWidget {
   final VoidCallback onTap;
   final UserProfileResponse? response;
-  const ProfileBottomSheet({super.key, required this.onTap,required this.response});
+  const ProfileBottomSheet(
+      {super.key, required this.onTap, required this.response});
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +61,8 @@ class ProfileBottomSheet extends StatelessWidget {
                   ),
                   Text(
                     "MY PROFILE",
-                    style: AppTextStyles.text7_16.copyWith(color: AppColors.black),
+                    style:
+                        AppTextStyles.text7_16.copyWith(color: AppColors.black),
                   ),
                   const SizedBox(width: 24), // Space to balance close icon
                 ],
@@ -78,7 +79,8 @@ class ProfileBottomSheet extends StatelessWidget {
               _buildField("KYC Verify", response?.kycFile ?? "", isLink: true),
 
               SizedBox(
-                height: MediaQuery.of(context).size.height * 0.07, // roughly 70 on 800px screen
+                height: MediaQuery.of(context).size.height *
+                    0.07, // roughly 70 on 800px screen
               ),
 
               // Edit Details Button
@@ -124,14 +126,13 @@ class ProfileBottomSheet extends StatelessWidget {
                   // open document link
                 },
                 child: Text(
-                   value,
+                  value,
                   style: AppTextStyles.text4_14U,
                 ),
               )
-            : Text(
-                value,
-                style: AppTextStyles.text7_14.copyWith(color: AppColors.black33)
-              ),
+            : Text(value,
+                style:
+                    AppTextStyles.text7_14.copyWith(color: AppColors.black33)),
         const Divider(height: 20),
       ],
     );

@@ -3,7 +3,6 @@ import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/people%20at%20venue/chat_icon.dart';
 import 'package:base_flutter/ui/people%20at%20venue/navigator/people_at_venue_navigator.dart';
 import 'package:base_flutter/ui/people%20at%20venue/vm/people_at_venue_view_model.dart';
@@ -20,7 +19,9 @@ class PeopleAtVenue extends StatefulWidget {
   State<PeopleAtVenue> createState() => _PeopleAtVenueState();
 }
 
-class _PeopleAtVenueState extends BaseState<PeopleAtVenue,PeopleAtVenueViewModel> implements PeopleAtVenueNavigator {
+class _PeopleAtVenueState
+    extends BaseState<PeopleAtVenue, PeopleAtVenueViewModel>
+    implements PeopleAtVenueNavigator {
   bool isFreeValid = false;
   @override
   AppBarWidget? buildAppBar() {
@@ -118,6 +119,7 @@ class _PeopleAtVenueState extends BaseState<PeopleAtVenue,PeopleAtVenueViewModel
       ),
     );
   }
+
   @override
   getNavigator() {
     return this;
@@ -134,5 +136,3 @@ class _PeopleAtVenueState extends BaseState<PeopleAtVenue,PeopleAtVenueViewModel
     throw UnimplementedError();
   }
 }
-
-

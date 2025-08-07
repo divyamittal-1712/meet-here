@@ -1,12 +1,10 @@
 import 'package:base_flutter/base/base_state.dart';
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
-import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/helpers/snack_bar_helper.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
 import 'package:base_flutter/ui/prompt%20screen/navigator/prompt_screen_navigator.dart';
 import 'package:base_flutter/ui/prompt%20screen/vm/prompt_screen_view_model.dart';
 import 'package:base_flutter/ui/prompt%20screen/widget/suggestion_chips.dart';
@@ -16,7 +14,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 class PromptScreen extends StatefulWidget {
   final int? venueId;
   final int? userId;
-  const PromptScreen({super.key,this.venueId,this.userId});
+  const PromptScreen({super.key, this.venueId, this.userId});
 
   @override
   State<PromptScreen> createState() => _PromptScreenState();
@@ -25,7 +23,7 @@ class PromptScreen extends StatefulWidget {
 class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
     implements PromptScreenNavigator {
   int? selectedIndex;
-  bool _isLocalLoading = true;  // Local loading state
+  bool _isLocalLoading = true; // Local loading state
   List<dynamic> _localPrompts = []; // Local prompts data
 
   @override
@@ -50,7 +48,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
         _localPrompts = List.from(viewModel.interactionPromptData);
         _isLocalLoading = false;
       });
-
     } catch (e) {
       setState(() {
         _isLocalLoading = false;
@@ -84,7 +81,6 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
   }
 
   Widget _buildBodyContent() {
-
     // Show loading
     if (_isLocalLoading) {
       return const Center(
@@ -113,9 +109,9 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
             const SizedBox(height: 16),
             Text(
               "No prompts found. Tap to retry.",
-              style: AppTextStyles.text5_16Satoshi?.copyWith(
+              style: AppTextStyles.text5_16Satoshi.copyWith(
                 color: Colors.grey[600],
-              ) ?? TextStyle(color: Colors.grey[600]),
+              ),
             ),
             const SizedBox(height: 16),
             AppButton(
@@ -176,9 +172,9 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                       "Ut vero cum explicabo cumque earum\nrerum. Rerum eum dignissimos...",
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
-                      style: AppTextStyles.text4_14?.copyWith(
+                      style: AppTextStyles.text4_14.copyWith(
                         color: AppColors.gray80,
-                      ) ?? TextStyle(color: AppColors.gray80),
+                      ),
                     ),
                   ],
                 ),
@@ -188,11 +184,8 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
           const SizedBox(height: 20),
 
           /// Section title
-          Text(
-            "Select Prompt",
-            style: AppTextStyles.text7_14.copyWith(color: AppColors.black) ??
-                TextStyle(color: AppColors.black),
-          ),
+          Text("Select Prompt",
+              style: AppTextStyles.text7_14.copyWith(color: AppColors.black)),
           const SizedBox(height: 20),
 
           /// Prompt chips
@@ -225,9 +218,9 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
             Center(
               child: AppButton(
                 text: "SEND A PROMPT MESSAGE",
-                onPressed: () async{
+                onPressed: () async {
                   final selectedPrompt = _localPrompts[selectedIndex!];
-                  try{
+                  try {
                     showDialog(
                       context: context,
                       barrierDismissible: false,
@@ -247,8 +240,9 @@ class _PromptScreenState extends BaseState<PromptScreen, PromptScreenViewModel>
                         ),
                       ),
                     );
-                    await viewModel.sendConnectRequest(interactionPromptId: selectedPrompt.id);
-                  }catch(e){
+                    await viewModel.sendConnectRequest(
+                        interactionPromptId: selectedPrompt.id);
+                  } catch (e) {
                     print("Error is: $e");
                   }
                   // Show success message

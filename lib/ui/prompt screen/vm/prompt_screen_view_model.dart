@@ -1,7 +1,8 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:base_flutter/base/base_view_model.dart';
 import 'package:base_flutter/data/models/interaction_prompt/interaction_prompt_response.dart';
 import 'package:base_flutter/data/network/api_response.dart';
-import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/device_type.dart';
 
 import '../../../data/models/connection_accept_reject/connection_accept_reject_request.dart';
@@ -12,11 +13,11 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
   bool get isLoading => _isLoading;
 
   List<InteractionPrompts> interactionPromptData = [];
-  ApiResponse<InteractionPromptResponse> interactionPromptResponse = ApiResponse.stopped();
+  ApiResponse<InteractionPromptResponse> interactionPromptResponse =
+      ApiResponse.stopped();
 
   Future<void> callGetInteractionPrompt() async {
-
-    String? deviceType = await getDeviceType();
+    String? deviceType = getDeviceType();
 
     // Set loading state
     _isLoading = true;
@@ -24,12 +25,10 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
     notifyListeners();
 
     try {
-
       final response = await webApi.getInteractionPrompt();
 
       // Process the response
       onInteractionPromptSuccess(response);
-
     } catch (e) {
       _isLoading = false;
       interactionPromptResponse = ApiResponse.error(e.toString());
@@ -37,12 +36,10 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
 
       // Notify UI about error
       getNavigator().onError(e.toString());
-        }
+    }
   }
 
   void onInteractionPromptSuccess(InteractionPromptResponse response) {
-
-
     // Extract the data
     final prompts = response.interactionPrompts ?? [];
 
@@ -55,8 +52,6 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
     interactionPromptData = prompts;
     _isLoading = false;
     interactionPromptResponse = ApiResponse.completed(response);
-
-
   }
 
   // Helper methods
@@ -73,9 +68,8 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
 
   bool get hasPrompts => interactionPromptData.isNotEmpty;
 
-
-   int? userId;
-   int? venueId;
+  int? userId;
+  int? venueId;
   ApiResponse<String> userSendResponse = ApiResponse.stopped();
 
   Future<void> sendConnectRequest({int? interactionPromptId}) async {
@@ -83,14 +77,14 @@ class PromptScreenViewModel extends BaseViewModel<PromptScreenNavigator> {
     notifyListeners();
     webApi
         .sendConnectRequest(ConnectionAcceptRejectRequest(
-      venueId: venueId,
-      toUserId: userId,
-      interactionPromptId: interactionPromptId,
-      swipe: 1
-    ))
+            venueId: venueId,
+            toUserId: userId,
+            interactionPromptId: interactionPromptId,
+            swipe: 1))
         .then((value) => onSendResponseSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }
+
   _setSendResponse(ApiResponse<String> response) {
     userSendResponse = response;
     notifyListeners();

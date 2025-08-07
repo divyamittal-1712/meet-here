@@ -14,7 +14,7 @@ class AppInputField extends StatelessWidget {
   final TextStyle? textStyle;
   final String? suffixText;
   final String? Function(String?)? validator; // ✅ added validator
-
+  final VoidCallback? onTap;
   const AppInputField({
     super.key,
     required this.label,
@@ -27,7 +27,8 @@ class AppInputField extends StatelessWidget {
     this.prefixText,
     this.textStyle,
     this.suffixText,
-    this.validator, // ✅ added
+    this.validator,
+    this.onTap, // ✅ added
   });
 
   @override
@@ -48,46 +49,49 @@ class AppInputField extends StatelessWidget {
           decoration: InputDecoration(
             suffixIcon: (suffix != null || suffixText != null)
                 ? Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (suffix != null) suffix!,
-                  if (suffixText != null)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 4),
-                      child: Text(
-                        suffixText!,
-                        style: AppTextStyles.text5_16.copyWith(
-                            color: AppColors.primaryColor),
-                      ),
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (suffix != null) suffix!,
+                        if (suffixText != null)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4),
+                            child: GestureDetector(
+                              onTap: onTap,
+                              child: Text(
+                                suffixText!,
+                                style: AppTextStyles.text5_16
+                                    .copyWith(color: AppColors.primaryColor),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                ],
-              ),
-            )
+                  )
                 : null,
             prefixIcon: prefixText != null
                 ? Padding(
-              padding: const EdgeInsets.only(left: 12, right: 8),
-              child: Text(
-                prefixText!,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                  color: Color(0xFF6B7280),
-                ),
-              ),
-            )
+                    padding: const EdgeInsets.only(left: 12, right: 8),
+                    child: Text(
+                      prefixText!,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        color: Color(0xFF6B7280),
+                      ),
+                    ),
+                  )
                 : null,
             prefixIconConstraints:
-            const BoxConstraints(minWidth: 0, minHeight: 0),
+                const BoxConstraints(minWidth: 0, minHeight: 0),
             hintText: hint,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20),
               borderSide: BorderSide(color: AppColors.whiteE9),
             ),
             contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           ),
         ),
         const SizedBox(height: 16),
@@ -95,4 +99,3 @@ class AppInputField extends StatelessWidget {
     );
   }
 }
-

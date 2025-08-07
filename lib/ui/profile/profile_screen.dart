@@ -8,9 +8,6 @@ import 'package:base_flutter/ui/Legal%20and%20Info/legal_and_info.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/common/app_btn.dart';
 import 'package:base_flutter/ui/common/button.dart';
-import 'package:base_flutter/ui/common/progress_bar.dart';
-import 'package:base_flutter/ui/common/text_view.dart';
-import 'package:base_flutter/ui/common/utils.dart';
 import 'package:base_flutter/ui/complete_profile/complete_profile.dart';
 import 'package:base_flutter/ui/contact/edit_contact_screen.dart';
 import 'package:base_flutter/ui/login/login_screen.dart';
@@ -25,7 +22,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../common/loader_helper.dart';
-import 'edit_profile_screen.dart';
 import 'navigator/profile_navigator.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -256,8 +252,8 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
       //   );
       // }
 
-      return Stack(
-        children: [LayoutBuilder(
+      return Stack(children: [
+        LayoutBuilder(
           builder: (context, constraints) => SizedBox(
             width: constraints.maxWidth,
             height: constraints.maxHeight,
@@ -307,7 +303,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                                             height: outerCircleSize,
                                             fit: BoxFit.cover,
                                           ),
-        
+
                                     // Image upload loading overlay
                                     if (_isUploadingImage)
                                       Positioned.fill(
@@ -335,7 +331,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                                 ),
                               ),
                             ),
-        
+
                             // Edit button
                             GestureDetector(
                               onTap: _isUploadingImage
@@ -393,7 +389,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                                       style: AppTextStyles.text7_22,
                                     ),
                               SizedBox(height: 4),
-        
+
                               // Show loading or phone
                               viewModel.isLoading &&
                                       viewModel.phoneNumber.isEmpty
@@ -426,7 +422,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                               SizedBox(
                                 height: MediaQuery.of(context).size.height / 80,
                               ),
-        
+
                               // Edit Profile Button
                               Button(
                                 title: "Edit Profile",
@@ -467,7 +463,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                       style: AppTextStyles.text5_14,
                     ),
                   ),
-        
+
                   // Show loading shimmer for quick links or actual content
                   if (viewModel.isLoading && viewModel.firstName.isEmpty)
                     ...List.generate(5, (index) => _buildLoadingListItem())
@@ -531,7 +527,7 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                       },
                     ),
                   ],
-        
+
                   // Add some bottom padding
                   SizedBox(height: 20),
                 ],
@@ -539,15 +535,15 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
             ),
           ),
         ),
-          if (viewModel.postProfileResponse.status == Status.LOADING)
-            Positioned.fill(
-              child: Container(
-                color: Colors.white.withOpacity(0.7),
-                child:  Center(
-                  child: LoadingHelper.buildLoadingWidget(),
-                ),
+        if (viewModel.postProfileResponse.status == Status.LOADING)
+          Positioned.fill(
+            child: Container(
+              color: Colors.white.withOpacity(0.7),
+              child: Center(
+                child: LoadingHelper.buildLoadingWidget(),
               ),
             ),
+          ),
       ]);
     });
   }
