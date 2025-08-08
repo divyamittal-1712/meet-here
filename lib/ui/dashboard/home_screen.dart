@@ -170,7 +170,10 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                     ],
                   ),
 
-                  Text("Nothing Found", style: AppTextStyles.text5_12),
+                  viewModel.venueList.isEmpty
+                      ? Text("Nothing Found", style: AppTextStyles.text5_12)
+                      : Text("${viewModel.venueList.length} Venues Found",
+                          style: AppTextStyles.text5_12),
                 ],
               ),
             ),
@@ -221,85 +224,89 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
 
   Widget _buildMap(LatLng? location) {
     return Expanded(
-        child: Stack(children: [
-      location == null
-          ? const Center(child: CircularProgressIndicator())
-          : GoogleMap(
-              initialCameraPosition: CameraPosition(
-                target: viewModel.currentLocation ?? const LatLng(0, 0),
-                zoom: 14,
-              ),
-              markers: viewModel.markers,
-              // Your custom markers
-              onMapCreated: (GoogleMapController controller) {
-                if (mounted) {
-                  setState(() {
-                    mapController = controller;
-                  });
-                }
-              },
-              myLocationEnabled: true,
-              myLocationButtonEnabled: true,
-              zoomControlsEnabled: false,
-            ),
+      child: Stack(
+        children: [
+          location == null
+              ? const Center(child: CircularProgressIndicator())
+              : GoogleMap(
+                  initialCameraPosition: CameraPosition(
+                    target: viewModel.currentLocation ?? const LatLng(0, 0),
+                    zoom: 14,
+                  ),
+                  markers: viewModel.markers,
+                  // Your custom markers
+                  onMapCreated: (GoogleMapController controller) {
+                    if (mounted) {
+                      setState(() {
+                        mapController = controller;
+                      });
+                    }
+                  },
+                  myLocationEnabled: true,
+                  myLocationButtonEnabled: true,
+                  zoomControlsEnabled: false,
+                ),
 // Center loader when loading
-      if (viewModel.isLoading)
-        Container(
-          color: Colors.black.withOpacity(0.3), // optional: dim background
-          child: const Center(
-            child: CircularProgressIndicator(),
-          ),
-        ),
+          if (viewModel.isLoading)
+            Container(
+              color: Colors.black.withOpacity(0.3), // optional: dim background
+              child: const Center(
+                child: CircularProgressIndicator(),
+              ),
+            ),
 
-      /// Bottom carousel over map
-      Positioned(
-        bottom: 16,
-        left: 0,
-        right: 0,
-        child: Container(
-          // color: AppColors.white,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              viewModel.venueList.isNotEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Nearby Venues", style: AppTextStyles.text7_14),
-                          InkWell(
-                            onTap: () {
-                              push(
-                                  widget: VenueListScreen(
-                                venueList: viewModel.venueList,
-                              ));
-                            },
-                            child: Text("See All",
-                                style: AppTextStyles.text7_14
-                                    .copyWith(color: AppColors.primaryColor)),
+          /// Bottom carousel over map
+          Positioned(
+            bottom: 16,
+            left: 0,
+            right: 0,
+            child: Container(
+              // color: AppColors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  viewModel.venueList.isNotEmpty
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Nearby Venues",
+                                  style: AppTextStyles.text7_14),
+                              InkWell(
+                                onTap: () {
+                                  push(
+                                      widget: VenueListScreen(
+                                    venueList: viewModel.venueList,
+                                  ));
+                                },
+                                child: Text("See All",
+                                    style: AppTextStyles.text7_14.copyWith(
+                                        color: AppColors.primaryColor)),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    )
-                  : SizedBox.shrink(),
-              const SizedBox(height: 11),
-              viewModel.venueList.isNotEmpty
-                  ? SizedBox(
-                      height: 100,
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: viewModel.venueList.length,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        itemBuilder: (context, index) => _venueCard(index),
-                      ),
-                    )
-                  : SizedBox.shrink(),
-            ],
-          ),
-        ),
-      )
-    ]));
+                        )
+                      : SizedBox.shrink(),
+                  const SizedBox(height: 11),
+                  viewModel.venueList.isNotEmpty
+                      ? SizedBox(
+                          height: 100,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: viewModel.venueList.length,
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            itemBuilder: (context, index) => _venueCard(index),
+                          ),
+                        )
+                      : SizedBox.shrink(),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
+    );
   }
 
   Widget _venueCard(int index) {
@@ -328,7 +335,8 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                 ),
                 Text(venue.venueName ?? '',
                     style: AppTextStyles.text6_14
-                        .copyWith(color: AppColors.black37)),
+                        .copyWith(color: AppColors.black37),
+                ),
               ],
             ),
             SizedBox(

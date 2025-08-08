@@ -32,7 +32,7 @@ class ChatHistory {
   String? message;
   Null interactionPromptId;
   String? createdAt;
-
+  String?senderProfileImage;
   ChatHistory(
       {this.id,
       this.venueId,
@@ -40,6 +40,7 @@ class ChatHistory {
       this.receiverUserId,
       this.message,
       this.interactionPromptId,
+        this.senderProfileImage,
       this.createdAt});
 
   ChatHistory.fromJson(Map<String, dynamic> json) {
@@ -50,6 +51,7 @@ class ChatHistory {
     message = json['message'];
     interactionPromptId = json['interaction_prompt_id'];
     createdAt = json['created_at'];
+    senderProfileImage=json['sender_user_profile'];
   }
 
   Map<String, dynamic> toJson() {
@@ -61,6 +63,7 @@ class ChatHistory {
     data['message'] = this.message;
     data['interaction_prompt_id'] = this.interactionPromptId;
     data['created_at'] = this.createdAt;
+    data['sender_user_profile']=this.senderProfileImage;
     return data;
   }
 }

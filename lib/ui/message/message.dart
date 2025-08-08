@@ -14,6 +14,7 @@ import 'package:base_flutter/ui/message/vm/message_view_model.dart';
 import 'package:base_flutter/ui/prompt%20screen/vm/prompt_screen_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 class Message extends StatefulWidget {
   final int? venueId;
@@ -137,8 +138,6 @@ class _MessageState extends BaseState<Message, MessageViewModel>
   }
 
   void showChatBottomSheet(BuildContext context, int userId, {int? venueId}) {
-
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -147,17 +146,13 @@ class _MessageState extends BaseState<Message, MessageViewModel>
       ),
       builder: (context) {
         final mediaQuery = MediaQuery.of(context);
-
-        // ✅ DETERMINE INITIAL STATE BASED ON isCustomMessage VALUE
         bool shouldShowDropdown = viewModel.isCustomMessage == true;
-
 
         return StatefulBuilder(
           builder: (context, setState) {
-            // ✅ Load prompts if we need dropdown and don't have prompts yet
+            // ✅ Load prompts if needed
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (shouldShowDropdown && promptModel.interactionPromptData.isEmpty) {
-
                 promptModel.callGetInteractionPrompt();
               }
             });
@@ -171,9 +166,9 @@ class _MessageState extends BaseState<Message, MessageViewModel>
                   color: Colors.white,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
                 ),
-                child: viewModel.chatHistory.isEmpty
-                    ? Column(
+                child: Column(
                   children: [
+                    // ✅ Top handle
                     Center(
                       child: Container(
                         height: 5,
@@ -184,150 +179,173 @@ class _MessageState extends BaseState<Message, MessageViewModel>
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Text(
-                      "CONVERSATION",
-                      style: AppTextStyles.text5_20,
-                    ),
-                    const Expanded(
-                      child: Center(child: Text("No messages yet")),
-                    ),
-                  ],
-                )
-                    : Column(
-                  children: [
-                    Expanded(
-                      child: ListView.builder(
-                        itemCount: viewModel.chatHistory.length,
-                        itemBuilder: (context, index) {
-                          final chat = viewModel.chatHistory[index];
-                          final userName = viewModel.requestData.isNotEmpty
-                              ? (viewModel.requestData
-                              .firstWhere(
-                                (element) => element.userId == userId,
-                            orElse: () => viewModel.requestData.first,
-                          )
-                              .userName ??
-                              "User")
-                              : "User";
-                          final message = chat.message ?? "";
-                          final isSender = chat.senderUserId == userId;
-                          int? messageStatus;
-                          if (viewModel.requestData.isNotEmpty) {
-                            try {
-                              final correspondingRequest = viewModel.requestData.firstWhere(
-                                    (element) => element.userId == userId,
-                                orElse: () => viewModel.requestData.first,
-                              );
-                              messageStatus = correspondingRequest.status;
-                            } catch (e) {
 
-                              messageStatus = 1;
-                            }
+                    // ✅ Header with user name
+                    AnimatedBuilder(
+                      animation: viewModel,
+                      builder: (context, child) {
+                        final userName = viewModel.requestData.isNotEmpty
+                            ? (viewModel.requestData
+                            .firstWhere(
+                              (element) => element.userId == userId,
+                          orElse: () => viewModel.requestData.first,
+                        )
+                            .userName ?? "User")
+                            : "User";
+
+                        return Text(
+                          viewModel.chatHistory.isEmpty
+                              ? "CONVERSATION"
+                              : "$userName's CONVERSATION",
+                          style: AppTextStyles.text5_20,
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 20),
+
+                    // ✅ Chat content with loading state
+                    Expanded(
+                      child: AnimatedBuilder(
+                        animation: viewModel,
+                        builder: (context, child) {
+                          // ✅ Show loader while fetching chat data
+                          if (viewModel.chatResponse.status == Status.LOADING) {
+                            return const Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  CircularProgressIndicator(),
+                                  SizedBox(height: 16),
+                                  Text(
+                                    "Loading conversation...",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
                           }
 
-
-
-                          return Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (index == 0) ...[
-                                Center(
-                                  child: Container(
-                                    height: 5,
-                                    width: 66,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.grayD9,
-                                    ),
+                          // ✅ Show error state if needed
+                          if (viewModel.chatResponse.status == Status.ERROR) {
+                            return Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(
+                                    Icons.error_outline,
+                                    size: 48,
+                                    color: Colors.red,
                                   ),
-                                ),
-                                const SizedBox(height: 20),
-                                Text(
-                                  "$userName's CONVERSATION",
-                                  style: AppTextStyles.text5_20,
-                                ),
-                                const SizedBox(height: 20),
-                              ],
-                              if (isSender) ...[
-                                // Sender message (right aligned)
-                                Align(
-                                  alignment: Alignment.centerRight,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      ClipOval(
-                                        child: Image.asset(
-                                          "assets/images/one.jpg",
-                                          height: 32,
-                                          width: 32,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 5),
-                                      Flexible(
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 4, horizontal: 12),
-                                          decoration: BoxDecoration(
-                                            color: Colors.grey[200],
-                                            borderRadius: BorderRadius.circular(41),
-                                          ),
-                                          child: Text(
-                                            message,
-                                            style: AppTextStyles.text5_16Satoshi,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 5),
-                                      Text(
-                                        chat.createdAt
-                                            ?.split(" ")
-                                            .last
-                                            .substring(0, 5) ??
-                                            "Now",
-                                        style: AppTextStyles.text4_12,
-                                      )
-                                    ],
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    "Failed to load conversation",
+                                    style: AppTextStyles.text5_16,
                                   ),
+                                  const SizedBox(height: 8),
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      viewModel.callGetUserChats(
+                                        queryData: {
+                                          "venue_id": venueId,
+                                          "to_user_id": userId,
+                                        },
+                                      );
+                                    },
+                                    child: const Text("Retry"),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+
+                          // ✅ Show empty state or chat messages
+                          if (viewModel.chatHistory.isEmpty) {
+                            return const Center(
+                              child: Text(
+                                "No messages yet",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.grey,
                                 ),
-                              ] else ...[
-                                // Receiver message (left aligned)
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    ClipOval(
-                                      child: Image.asset(
-                                        "assets/images/one.jpg",
-                                        height: 32,
-                                        width: 32,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Flexible(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        mainAxisAlignment: MainAxisAlignment.start,
+                              ),
+                            );
+                          }
+
+                          // ✅ Show chat messages
+                          return ListView.builder(
+                            itemCount: viewModel.chatHistory.length,
+                            itemBuilder: (context, index) {
+                              final chat = viewModel.chatHistory[index];
+                              final userName = viewModel.requestData.isNotEmpty
+                                  ? (viewModel.requestData
+                                  .firstWhere(
+                                    (element) => element.userId == userId,
+                                orElse: () => viewModel.requestData.first,
+                              )
+                                  .userName ?? "User")
+                                  : "User";
+                              final message = chat.message ?? "";
+                              final isSender = chat.senderUserId == userId;
+
+                              int? messageStatus;
+                              if (viewModel.requestData.isNotEmpty) {
+                                try {
+                                  final correspondingRequest = viewModel.requestData.firstWhere(
+                                        (element) => element.userId == userId,
+                                    orElse: () => viewModel.requestData.first,
+                                  );
+                                  messageStatus = correspondingRequest.status;
+                                } catch (e) {
+                                  messageStatus = 1;
+                                }
+                              }
+
+                              return Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (isSender) ...[
+                                    // Sender message (right aligned)
+                                    Align(
+                                      alignment: Alignment.centerRight,
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
-                                          _buildStatusContainerFitted(messageStatus),
-                                          const SizedBox(height: 8),
-                                          Container(
-                                            constraints: BoxConstraints(
-                                              maxWidth: mediaQuery.size.width * 0.7,
-                                              minHeight: 50,
-                                            ),
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 10),
-                                            decoration: BoxDecoration(
-                                              color: Colors.grey[200],
-                                              borderRadius: BorderRadius.circular(10),
-                                            ),
-                                            child: Text(
-                                              message,
-                                              style: AppTextStyles.text5_16Satoshi,
+                                          ClipOval(
+                                            child: Image.network(
+                                              viewModel.requestData[index].userProfileImage ?? "",
+                                              height: 32,
+                                              width: 32,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (context, error, stackTrace) {
+                                                return Image.asset(
+                                                  "assets/images/one.jpg",
+                                                  height: 48,
+                                                  width: 48,
+                                                  fit: BoxFit.cover,
+                                                );
+                                              },
                                             ),
                                           ),
-                                          const SizedBox(height: 5),
+                                          const SizedBox(width: 5),
+                                          Flexible(
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(
+                                                  vertical: 4, horizontal: 12),
+                                              decoration: BoxDecoration(
+                                                color: Colors.grey[200],
+                                                borderRadius: BorderRadius.circular(41),
+                                              ),
+                                              child: Text(
+                                                message,
+                                                style: AppTextStyles.text5_16Satoshi,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 5),
                                           Text(
                                             chat.createdAt
                                                 ?.split(" ")
@@ -335,20 +353,80 @@ class _MessageState extends BaseState<Message, MessageViewModel>
                                                 .substring(0, 5) ??
                                                 "Now",
                                             style: AppTextStyles.text4_12,
-                                          ),
+                                          )
                                         ],
                                       ),
                                     ),
+                                  ] else ...[
+                                    // Receiver message (left aligned)
+                                    Row(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        ClipOval(
+                                          child: Image.network(
+                                            chat.senderProfileImage ?? "",
+                                            height: 48,
+                                            width: 48,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (context, error, stackTrace) {
+                                              return Image.asset(
+                                                "assets/images/one.jpg",
+                                                height: 48,
+                                                width: 48,
+                                                fit: BoxFit.cover,
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Flexible(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              _buildStatusContainerFitted(messageStatus),
+                                              const SizedBox(height: 8),
+                                              Container(
+                                                constraints: BoxConstraints(
+                                                  maxWidth: mediaQuery.size.width * 0.7,
+                                                  minHeight: 50,
+                                                ),
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 10, vertical: 10),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.grey[200],
+                                                  borderRadius: BorderRadius.circular(10),
+                                                ),
+                                                child: Text(
+                                                  message,
+                                                  style: AppTextStyles.text5_16Satoshi,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 5),
+                                              Text(
+                                                chat.createdAt
+                                                    ?.split(" ")
+                                                    .last
+                                                    .substring(0, 5) ??
+                                                    "Now",
+                                                style: AppTextStyles.text4_12,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ],
-                                ),
-                              ],
-                              const SizedBox(height: 20),
-                            ],
+                                  const SizedBox(height: 20),
+                                ],
+                              );
+                            },
                           );
                         },
                       ),
                     ),
-                    // ✅ Loading indicator
+
+                    // ✅ Message sending loader
                     AnimatedBuilder(
                       animation: viewModel,
                       builder: (context, child) {
@@ -382,14 +460,17 @@ class _MessageState extends BaseState<Message, MessageViewModel>
                         return const SizedBox.shrink();
                       },
                     ),
-                    // ✅ CONDITIONAL INPUT WITH PROPER STATE MANAGEMENT
+
+                    // ✅ Input field (only show when not loading chat data)
                     AnimatedBuilder(
                       animation: viewModel,
                       builder: (context, child) {
-                        // ✅ Check current isCustomMessage value in real-time
+                        // Don't show input while loading chat data
+                        if (viewModel.chatResponse.status == Status.LOADING) {
+                          return const SizedBox.shrink();
+                        }
+
                         bool currentShouldShowDropdown = viewModel.isCustomMessage == true;
-
-
 
                         if (currentShouldShowDropdown) {
                           return _buildInteractionPromptDropdownSafe(context, userId, venueId, setState);
@@ -407,6 +488,7 @@ class _MessageState extends BaseState<Message, MessageViewModel>
       },
     );
   }
+
   Widget _buildInteractionPromptDropdownSafe(BuildContext context, int userId, int? venueId, StateSetter setState) {
     return AnimatedBuilder(
       animation: promptModel,
@@ -784,7 +866,6 @@ class _MessageState extends BaseState<Message, MessageViewModel>
     final statusText = _getStatusText(status);
     final statusColor = _getStatusColor(status);
     final statusIcon = _getStatusIcon(status);
-
     return Container(
       height: 36,
       constraints: const BoxConstraints(
@@ -855,90 +936,22 @@ class _MessageState extends BaseState<Message, MessageViewModel>
               SizedBox(
                 height: 15,
               ),
-              Text(
-                "${viewModel.requestResponse.data?.totalInteractions ?? 0} Interactions",
-                style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
+
+              Consumer<MessageViewModel>(
+                builder: (context,viewModel,child) {
+                  final totalInteraction=viewModel.requestResponse.data?.totalInteractions??0;
+                  return Text(
+                    "$totalInteraction Interactions",
+                    style: AppTextStyles.text7_14.copyWith(color: AppColors.black),
+                  );
+                }
               ),
-              // Container(
-              //   padding: EdgeInsets.all(8),
-              //   color: Colors.red.withOpacity(0.1),
-              //   child: Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       Text("🐛 DEBUG INFO:", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
-              //       Text("isLoading: ${viewModel.isLoading}", style: TextStyle(color: Colors.red)),
-              //       Text("requestData length: ${viewModel.requestData.length}", style: TextStyle(color: Colors.red)),
-              //       Text("requestData isEmpty: ${viewModel.requestData.isEmpty}", style: TextStyle(color: Colors.red)),
-              //       Text("API Response Status: ${viewModel.requestResponse.status}", style: TextStyle(color: Colors.red)),
-              //       Text("Response Data: ${viewModel.requestResponse.data?.toJson()}", style: TextStyle(color: Colors.red, fontSize: 10)),
-              //     ],
-              //   ),
-              // ),
               SizedBox(
                 height: 10,
               ),
-              // Builder(
-              //     builder: (context) {
-              //       print("🔍 Builder called - isLoading: ${viewModel.isLoading}, requestData.length: ${viewModel.requestData.length}");
-              //
-              //       if (viewModel.isLoading) {
-              //         return Center(child: CircularProgressIndicator());
-              //       }
-              //
-              //       if (viewModel.requestData.isEmpty) {
-              //         return Center(
-              //           child: Padding(
-              //             padding: const EdgeInsets.all(20.0),
-              //             child: Text(
-              //               selectedTab == 0 ? "No sent messages found" : "No received messages found",
-              //               style: AppTextStyles.text5_16Satoshi,
-              //             ),
-              //           ),
-              //         );
-              //       }
-              //
-              //       return ListView.builder(
-              //         shrinkWrap: true,
-              //         physics: NeverScrollableScrollPhysics(),
-              //         itemCount: viewModel.requestData.length,
-              //         itemBuilder: (context, index) {
-              //           final request = viewModel.requestData[index];
-              //           print("🔧 Building card for: ${request.userName}");
-              //
-              //           return Padding(
-              //             padding: const EdgeInsets.only(bottom: 10),
-              //             child: MessageCard(
-              //               name: request.userName ?? "Unknown User",
-              //               age: request.age ?? 0,
-              //               prompt:  request.interactionPrompt?? "",
-              //               status: _getMessageStatus(request.status),
-              //               seenText: request.isRead == 1 ? "Seen" : "Delivered",
-              //               isMessage: request.status == 1,
-              //               showActionButtons: selectedTab == 1 && request.status == 0,
-              //               onPressed: () {
-              //                 if (request.status == 1) {
-              //                   showChatBottomSheet(context);
-              //                 }
-              //               },
-              //               onAccept: () {
-              //                 print("Accepted ${request.userName}'s message");
-              //                 viewModel.acceptRequest(request.id!, widget.venueId);
-              //               },
-              //               onCancel: () {
-              //                 print("Cancelled ${request.userName}'s message");
-              //                 viewModel.rejectRequest(request.id!, widget.venueId);
-              //               },
-              //             ),
-              //           );
-              //         },
-              //       );
-              //     }
-              // ),
               AnimatedBuilder(
                 animation: viewModel,
                 builder: (context, child) {
-                  print(
-                      "🔍 AnimatedBuilder called - isLoading: ${viewModel.isLoading}, requestData.length: ${viewModel.requestData.length}");
                   if (viewModel.isLoading) {
                     return Center(
                       child: CircularProgressIndicator(),
@@ -979,13 +992,17 @@ class _MessageState extends BaseState<Message, MessageViewModel>
                               selectedTab == 1 && request.status == 0,
                           onPressed: () {
                             if (request.status == 1 && request.userId != null) {
-                              viewModel.callGetUserChats(
-                                queryData: {
-                                  "venue_id": widget.venueId,
-                                  "to_user_id": request.userId,
-                                },
-                              );
+                              viewModel.chatHistory.clear();
                               showChatBottomSheet(context, request.userId!,venueId: widget.venueId);
+                              Future.delayed(Duration(milliseconds: 100),(){
+                                viewModel.callGetUserChats(
+                                  queryData: {
+                                    "venue_id": widget.venueId,
+                                    "to_user_id": request.userId,
+                                  },
+                                );
+                              });
+
                             }
                           },
                           onAccept: () {
