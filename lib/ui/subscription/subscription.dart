@@ -33,6 +33,14 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
   bool isSuccess=true;
   @override
   Widget buildBody() {
+
+    if (viewModel.queryProductError != null) {
+      return Scaffold(
+        appBar: AppBar(title: Text('IAP Example')),
+        body: Center(child: Text('Error: ${viewModel.queryProductError}')),
+      );
+    }
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -51,6 +59,24 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
           style: AppTextStyles.text5_16.copyWith(color: AppColors.black),
         ),
       ),
+      // body: viewModel.products.isEmpty
+      //     ? Center(child: Text("No List Available"))
+      //     : ListView.builder(
+      //   itemCount: viewModel.products.length,
+      //   itemBuilder: (context, index) {
+      //     final product = viewModel.products[index];
+      //     return ListTile(
+      //       title: Text(product.title),
+      //       subtitle: Text(product.description),
+      //       trailing: viewModel.purchasePending
+      //           ? CircularProgressIndicator()
+      //           : TextButton(
+      //         onPressed: () => viewModel.buyProduct(product),
+      //         child: Text(product.price),
+      //       ),
+      //     );
+      //   },
+      // ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -268,6 +294,6 @@ class _SubscriptionState extends BaseState<Subscription,SubscriptionViewModel> i
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

@@ -372,6 +372,6 @@ class _ScanQrState extends BaseState<ScanQr,ScanQrViewModel> implements ScanQrNa
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

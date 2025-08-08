@@ -161,6 +161,6 @@ class _NotificationScreenState extends BaseState<NotificationScreen, Notificatio
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

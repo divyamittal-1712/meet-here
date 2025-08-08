@@ -131,7 +131,7 @@ class _PeopleAtVenueState extends BaseState<PeopleAtVenue,PeopleAtVenueViewModel
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }
 

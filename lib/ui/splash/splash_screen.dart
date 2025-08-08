@@ -8,20 +8,22 @@ import 'package:base_flutter/ui/introduction_screen/intro_first_screen.dart';
 import 'package:base_flutter/ui/login/login_screen.dart';
 import 'package:flutter/material.dart';
 
+import '../venue_details/venue_detail_screen.dart';
+
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  final String? venueId;
+  const SplashScreen({super.key,this.venueId});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  final _authHelper = AuthHelper();
   @override
   void initState() {
     if (Platform.isAndroid) {
       Timer(const Duration(seconds: 3), () async {
-        checkNavigation(context);
+        checkNavigation(context,widget.venueId);
       });
     } else {
       Timer(const Duration(seconds: 2), () {
@@ -45,26 +47,35 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 
-  Future<void> checkNavigation(BuildContext context) async {
-    final onboarding = await AuthMixin.getOnboarding();
-    final completeProfile = await AuthMixin.getCompeteProfile();
-    final token = await _authHelper.getAuthToken();
+}
 
-    print("Onboarding: $onboarding, CompleteProfile: $completeProfile, Token: $token");
+Future<void> checkNavigation(BuildContext context,String? deepLinking) async {
+  print("deepLinking $deepLinking");
+  final onboarding = await AuthMixin.getOnboarding();
+  final completeProfile = await AuthMixin.getCompeteProfile();
+  final token = await AuthMixin.getAuthToken();
 
-    if (onboarding == true) {
-      if (token != null && token.isNotEmpty) {
-        if (completeProfile == true) {
-          pushReplacementPage(context: context, page: DashboardScreen());
-        } else {
-          pushReplacementPage(context: context, page: LoginScreen());
+  debugPrint("Onboarding: $onboarding, CompleteProfile: $completeProfile, Token: $token deeplinking: $deepLinking");
+
+  if (onboarding == true) {
+    if (token != null && token.isNotEmpty) {
+      if (completeProfile == true) {
+        if (deepLinking?.isNotEmpty == true) {
+          print("getVenueId ${deepLinking}");
+          // return VenueDetailScreen(venueId: venue_id);
+          pushReplacementPage(context: context, page: VenueDetailScreen(venueId: deepLinking,));
+        }else {
+          print("getVenueIdDashboard ${deepLinking}");
+          pushReplacementPage(
+              context: context, page: DashboardScreen(venueId: deepLinking,));
         }
       } else {
         pushReplacementPage(context: context, page: LoginScreen());
       }
     } else {
-      pushReplacementPage(context: context, page: OnboardingScreen());
+      pushReplacementPage(context: context, page: LoginScreen());
     }
+  } else {
+    pushReplacementPage(context: context, page: OnboardingScreen());
   }
 }
-class AuthHelper with AuthMixin {}

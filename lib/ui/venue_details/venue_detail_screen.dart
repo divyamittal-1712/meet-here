@@ -19,9 +19,10 @@ import '../common/loader_helper.dart';
 import '../user_profiles/user_profiles_screen.dart';
 
 class VenueDetailScreen extends StatefulWidget {
-  final int? venueId;
+  final String? venueId;
+  final bool? checkIn;
 
-  const VenueDetailScreen({super.key, this.venueId});
+  const VenueDetailScreen({super.key, this.venueId,this.checkIn});
 
   @override
   State<VenueDetailScreen> createState() => _VenueDetailScreenState();
@@ -34,6 +35,9 @@ class _VenueDetailScreenState
   void initState() {
     super.initState();
     viewModel.venueId = widget.venueId;
+    if(widget.checkIn == true){
+      viewModel.callUserCheckInOut(widget.venueId,1);
+    }
     viewModel.callVenueDetailApi();
   }
 
@@ -87,42 +91,46 @@ class _VenueDetailScreenState
 
                   Row(
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 8),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              AppColors.gradient81,
-                              AppColors.gradient7E,
-                              AppColors.gradient75,
-                              AppColors.gradient6F,
-                              AppColors.gradient64,
-                              AppColors.gradient55,
-                              AppColors.gradient47,
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                AppColors.gradient81,
+                                AppColors.gradient7E,
+                                AppColors.gradient75,
+                                AppColors.gradient6F,
+                                AppColors.gradient64,
+                                AppColors.gradient55,
+                                AppColors.gradient47,
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius:
+                                BorderRadius.circular(30), // rounded background
                           ),
-                          borderRadius:
-                              BorderRadius.circular(30), // rounded background
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SvgPicture.asset(
-                              'assets/svgIcon/radius_icon.svg',
-                              width: 18,
-                              height: 18,
-                              color: Colors.white, // optional
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              venue.address ?? '',
-                              style: AppTextStyles.textDm_5_12
-                                  .copyWith(color: Colors.white),
-                            ),
-                          ],
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SvgPicture.asset(
+                                'assets/svgIcon/radius_icon.svg',
+                                width: 18,
+                                height: 18,
+                                color: Colors.white, // optional
+                              ),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  venue.address ?? '',
+                                  style: AppTextStyles.textDm_5_12
+                                      .copyWith(color: Colors.white),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -249,7 +257,7 @@ class _VenueDetailScreenState
         }) ,
 
         bottomNavigationBar: Consumer<VenueDetailViewModel>(builder: (context, viewModel, _) {
-          return viewModel.isLoading || viewModel.venueDetail == null
+          return viewModel.isLoading || viewModel.venueDetail == null || viewModel.userCheckedIn == false
               ? const SizedBox.shrink()
               : Padding(
             padding: EdgeInsets.only(
@@ -265,7 +273,7 @@ class _VenueDetailScreenState
                 textStyle:
                 AppTextStyles.text7_14.copyWith(color: AppColors.white),
                 onPressed: () {
-                  pushReplace(widget: UserProfilesScreen(venueId: viewModel.venueId));
+                  pushReplace(widget: UserProfilesScreen(venueId: viewModel.venueDetail?.id));
                 },
               ),
             ),
@@ -347,7 +355,7 @@ class _VenueDetailScreenState
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 
 

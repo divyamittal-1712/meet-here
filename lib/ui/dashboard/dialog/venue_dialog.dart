@@ -25,7 +25,7 @@ void showVenueDialog(BuildContext context, VenueList venue,HomeViewModel viewMod
           child: SingleChildScrollView(
             child: InkWell(
               onTap: (){
-                pushPage(context: context, page: VenueDetailScreen(venueId: venue.id,));
+                pushPage(context: context, page: VenueDetailScreen(venueId: venue.id.toString(),));
                 // viewModel.callUserCheckInOut(venue.id);
               },
               child: Container(

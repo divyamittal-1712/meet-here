@@ -1,5 +1,5 @@
 class UserCheckInOutRequest {
-  int? venueId;
+  String? venueId;
   int? type;
 
   UserCheckInOutRequest({this.venueId, this.type});

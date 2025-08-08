@@ -165,7 +165,7 @@ class _ContactUsState extends BaseState<ContactUs,ContactUsViewModel> implements
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 
   @override

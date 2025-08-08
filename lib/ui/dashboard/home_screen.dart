@@ -374,6 +374,6 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

@@ -8,7 +8,8 @@ import '../../../data/network/api_response.dart';
 
 class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
   VenueDetail? venueDetail;
-  int? venueId;
+  bool? userCheckedIn;
+  String? venueId;
   bool isLoading = false;
   ApiResponse<VenueDetailResponse> detailResponse = ApiResponse.stopped();
 
@@ -31,6 +32,7 @@ class VenueDetailViewModel extends BaseViewModel<VenueDetailNavigator> {
   onVenueDetailSuccess(VenueDetailResponse response) async {
     isLoading = false;
     venueDetail = response.venueDetail;
+    userCheckedIn = response.userCheckedIn;
     _setVenueDetailResponse(ApiResponse.completed(response));
   }
 

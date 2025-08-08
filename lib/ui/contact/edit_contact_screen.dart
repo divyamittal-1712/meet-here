@@ -122,6 +122,6 @@ class _EditContactScreenState extends BaseState<EditContactScreen,EditContactVie
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }
