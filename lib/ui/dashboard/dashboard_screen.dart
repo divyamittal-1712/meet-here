@@ -1,15 +1,17 @@
-// ignore_for_file: unused_element
-
 import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/ui/dashboard/home_screen.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../profile/profile_screen.dart';
+import '../venue_details/venue_detail_screen.dart';
+import '../venue_scanner/venue_scanner_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  final String? venueId;
+  const DashboardScreen({super.key,this.venueId});
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -20,15 +22,8 @@ class _DashboardScreenState extends State<DashboardScreen>
   int currentIndex = 0;
   final List<Widget> _pages = [
     const HomeScreen(),
-    // const QRPage(),
     const ProfileScreen(),
   ];
-
-  void _onTabSelected(int index) {
-    setState(() {
-      currentIndex = index;
-    });
-  }
 
   void _onTabTapped(int index) {
     setState(() {
@@ -42,6 +37,20 @@ class _DashboardScreenState extends State<DashboardScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    print("venueID ${widget.venueId}");
+    if (widget.venueId?.isNotEmpty == true) {
+      debugPrint("Deep linking available: ${widget.venueId}");
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => VenueDetailScreen(
+              venueId: widget.venueId,
+            ),
+          ),
+        );
+      });
+    }
   }
 
   @override
@@ -70,8 +79,16 @@ class _DashboardScreenState extends State<DashboardScreen>
       floatingActionButton: AnimatedPadding(
         duration: const Duration(milliseconds: 300),
         padding: EdgeInsets.only(bottom: _keyboardVisible ? 100 : 0),
-        child: SvgPicture.asset(
-          'assets/svgIcon/scanner_icon.svg', // Replace with your icon
+        child: GestureDetector(
+          onTap: (){
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const VenueScannerScreen()), // replace with your actual scanner screen class
+            );
+          },
+          child: SvgPicture.asset(
+            'assets/svgIcon/scanner_icon.svg', // Replace with your icon
+          ),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

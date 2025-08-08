@@ -1,9 +1,14 @@
 class VenueDetailResponse {
+  bool? connectionStarted;
+  bool? userCheckedIn;
   VenueDetail? venueDetail;
 
-  VenueDetailResponse({this.venueDetail});
+  VenueDetailResponse(
+      {this.connectionStarted, this.userCheckedIn, this.venueDetail});
 
   VenueDetailResponse.fromJson(Map<String, dynamic> json) {
+    connectionStarted = json['connection_started'];
+    userCheckedIn = json['user_checked_in'];
     venueDetail = json['venueDetail'] != null
         ? new VenueDetail.fromJson(json['venueDetail'])
         : null;
@@ -11,6 +16,8 @@ class VenueDetailResponse {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['connection_started'] = this.connectionStarted;
+    data['user_checked_in'] = this.userCheckedIn;
     if (this.venueDetail != null) {
       data['venueDetail'] = this.venueDetail!.toJson();
     }
@@ -67,7 +74,6 @@ class VenueDetail {
         checkedInUsers!.add(new CheckedInUsers.fromJson(v));
       });
     }
-
   }
 
   Map<String, dynamic> toJson() {
@@ -91,6 +97,7 @@ class VenueDetail {
     return data;
   }
 }
+
 class CheckedInUsers {
   int? id;
   String? firstName;

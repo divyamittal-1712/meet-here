@@ -242,6 +242,6 @@ class _FaqScreenState extends BaseState<FaqScreen, FaqViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

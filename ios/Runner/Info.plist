@@ -50,14 +50,26 @@
 		<key>UIStatusBarHidden</key>
 		<true/>
 		<key>GMSApiKey</key>
-        <string>AIzaSyAcPE5Twfg5-As2dPsjzuGPCduqA4-y_jo</string>
-        <key>NSLocationWhenInUseUsageDescription</key>
-        <string>This app needs location access.</string>
-        <key>NSLocationAlwaysUsageDescription</key>
-        <string>This app needs background location access.</string>
-        <key>NSPhotoLibraryUsageDescription</key>
-        <string>We need access to upload your KYC file</string>
-        <key>NSDocumentsFolderUsageDescription</key>
-        <string>We need access to documents</string>
+		<string>AIzaSyAcPE5Twfg5-As2dPsjzuGPCduqA4-y_jo</string>
+		<key>NSLocationAlwaysUsageDescription</key>
+		<string>This app needs background location access.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>We need access to upload your KYC file</string>
+		<key>NSDocumentsFolderUsageDescription</key>
+		<string>We need access to documents</string>
+		<key>NSCameraUsageDescription</key>
+		<string>We need camera access to scan QR codes</string>
+		<key>com.apple.developer.associated-domains</key>
+		<array>
+			<string>applinks:demo3.newmediaguru.co</string>
+		</array>
+		<key>NSLocationWhenInUseUsageDescription</key>
+        <string>We use your location to detect check-ins near venues.</string>
+        <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+        <string>We use your location in the background to detect nearby venues.</string>
+        <key>UIBackgroundModes</key>
+        <array>
+          <string>location</string>
+        </array>
 	</dict>
 </plist>

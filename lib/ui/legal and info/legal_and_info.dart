@@ -124,6 +124,6 @@ class _LegalAndInfo extends BaseState<LegalAndInfo, LegalAndInfoViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

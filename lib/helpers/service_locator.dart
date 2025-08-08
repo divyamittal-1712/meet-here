@@ -18,6 +18,7 @@ import 'package:base_flutter/ui/settings/vm/settings_view_model.dart';
 import 'package:base_flutter/ui/subscription/vm/subscription_view_model.dart';
 import 'package:base_flutter/ui/user_profiles/vm/user_profile_view_model.dart';
 import 'package:base_flutter/ui/venue_list/vm/venue_list_view_model.dart';
+import 'package:base_flutter/ui/venue_scanner/vm/venue_scanner_view_model.dart';
 import 'package:get_it/get_it.dart';
 import '../ui/venue_details/vm/venue_detail_view_model.dart';
 
@@ -57,4 +58,6 @@ void setupServices() {
   serviceLocator
       .registerFactory<LegalAndInfoViewModel>(() => LegalAndInfoViewModel());
   serviceLocator.registerFactory<SettingsViewModel>(() => SettingsViewModel());
+  serviceLocator
+      .registerFactory<VenueScannerViewModel>(() => VenueScannerViewModel());
 }

@@ -20,3 +20,14 @@
     <!--        <item name="android:windowBackground">@android:color/transparent</item>-->
     <!--    </style>-->
 </resources>
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<resources>-->
+<!--    <style name="LaunchTheme" parent="Theme.AppCompat.Light.NoActionBar">-->
+<!--        <item name="android.windowBackground">@drawable/launch_background</item>-->
+<!--    </style>-->
+<!--    <style name="Theme.App.Transparent" parent="Theme.AppCompat.Light.NoActionBar">-->
+<!--        <item name="android:windowIsTranslucent">true</item>-->
+<!--        <item name="android:windowNoTitle">true</item>-->
+<!--        <item name="android:windowFullScreen">true</item>-->
+<!--    </style>-->
+<!--</resources>-->

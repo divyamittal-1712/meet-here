@@ -9,12 +9,12 @@ import 'package:http/http.dart' as http;
 
 import '../app_exception.dart';
 
-class NetworkApiService extends BaseApiService with AuthMixin {
+class NetworkApiService extends BaseApiService {
   @override
   Future getResponse(String endPoint,
       {Map<String, dynamic>? queryString}) async {
     dynamic responseJson;
-    var token = await getAuthToken() ?? "";
+    var token = await AuthMixin.getAuthToken() ?? "";
 
     // Convert queryString values to strings
     final queryParameters =
@@ -40,7 +40,7 @@ class NetworkApiService extends BaseApiService with AuthMixin {
 
   @override
   Future sendRequest<T>(String endPoint, T? params) async {
-    var token = await getAuthToken() ?? "";
+    var token = await AuthMixin.getAuthToken() ?? "";
 
     ApiResponse responseJson;
     print("Request :: ${jsonEncode(params)} Token:: $token");

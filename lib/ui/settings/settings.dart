@@ -434,6 +434,6 @@ class _SettingsState extends BaseState<Settings, SettingsViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

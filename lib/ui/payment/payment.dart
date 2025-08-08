@@ -200,6 +200,6 @@ class _PaymentScreenState extends BaseState<PaymentScreen, PaymentViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

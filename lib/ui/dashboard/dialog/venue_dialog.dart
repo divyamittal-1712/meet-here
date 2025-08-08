@@ -27,9 +27,8 @@ void showVenueDialog(
                 pushPage(
                     context: context,
                     page: VenueDetailScreen(
-                      venueId: venue.id,
+                      venueId: venue.id.toString(),
                     ));
-                // viewModel.callUserCheckInOut(venue.id);
               },
               child: Container(
                 width: double.infinity,

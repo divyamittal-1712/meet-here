@@ -59,7 +59,7 @@ class _VenueListScreenState
                   onTap: () {
                     push(
                         widget: VenueDetailScreen(
-                      venueId: venue.id,
+                      venueId: venue.id.toString(),
                     ));
                   },
                   child: Container(
@@ -191,6 +191,6 @@ class _VenueListScreenState
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }

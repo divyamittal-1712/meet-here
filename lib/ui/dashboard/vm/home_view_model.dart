@@ -281,7 +281,6 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
   }
 
   ApiResponse<DashboardResponse> dashboardResponse = ApiResponse.stopped();
-  ApiResponse<String> userCheckInOutResponse = ApiResponse.stopped();
 
   Future<void> callDashboardApi() async {
     if (!permissionGranted || currentLocation == null) return;
@@ -311,23 +310,6 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
     await loadMarkers(); // 💥 Load markers after getting venue data
   }
 
-  Future<void> callUserCheckInOut([int? venueId]) async {
-    _setCheckInOutResponse(ApiResponse.loading());
-    notifyListeners();
-    webApi
-        .userCheckInOut(UserCheckInOutRequest(venueId: venueId, type: 1))
-        .then((value) => onCheckInOutSuccess(value))
-        .onError((error, stackTrace) => onError(error.toString()));
-  }
-
-  _setCheckInOutResponse(ApiResponse<String> response) {
-    userCheckInOutResponse = response;
-    notifyListeners();
-  }
-
-  onCheckInOutSuccess(String response) async {
-    _setCheckInOutResponse(ApiResponse.completed(response));
-  }
 
   onError(String message) {
     _setDashboardResponse(ApiResponse.error(message));

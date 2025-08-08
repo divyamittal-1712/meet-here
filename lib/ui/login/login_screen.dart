@@ -179,7 +179,7 @@ class _LoginScreenState extends BaseState<LoginScreen, LoginViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 
   @override

@@ -23,7 +23,7 @@ mixin AuthMixin {
     prefs.setString(TOKEN, "");
   }
 
-  Future<String?> getAuthToken() async {
+  static Future<String?> getAuthToken() async {
     var prefs = await SharedPreferences.getInstance();
     return prefs.getString(TOKEN);
   }

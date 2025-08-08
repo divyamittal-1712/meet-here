@@ -125,7 +125,7 @@ class _EditContactScreenState
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 
   @override

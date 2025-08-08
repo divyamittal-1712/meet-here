@@ -1041,7 +1041,7 @@ class _MessageState extends BaseState<Message, MessageViewModel>
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 
   @override

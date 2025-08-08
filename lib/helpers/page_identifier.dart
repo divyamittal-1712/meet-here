@@ -24,4 +24,5 @@ enum PageIdentifier {
   scanQr,
   settings,
   otpVerify,
+  venueScanner,
 }

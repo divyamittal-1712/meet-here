@@ -170,6 +170,6 @@ class _NotificationScreenState
 
   @override
   Future<bool> provideOnWillPopScopeCallBack() {
-    throw UnimplementedError();
+    return Future.value(true);
   }
 }
