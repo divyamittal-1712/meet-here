@@ -64,12 +64,13 @@
 			<string>applinks:demo3.newmediaguru.co</string>
 		</array>
 		<key>NSLocationWhenInUseUsageDescription</key>
-        <string>We use your location to detect check-ins near venues.</string>
+        <string>We use your location to show nearby venues and trigger check-in alerts.</string>
         <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-        <string>We use your location in the background to detect nearby venues.</string>
+        <string>We use your location to trigger venue alerts even when the app is in the background.</string>
         <key>UIBackgroundModes</key>
         <array>
           <string>location</string>
+          <string>processing</string>
         </array>
 	</dict>
 </plist>

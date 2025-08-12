@@ -42,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin {
     } else {
       // Navigate to home or login
       await saveOnboarding(true);
-      pushReplacementPage(
+      pushReplacementAllPage(
         context: context,
         page: LoginScreen(),
       );
@@ -52,7 +52,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with AuthMixin {
   void _skip() async {
     // Navigate to home or login
     await saveOnboarding(true);
-    pushReplacementPage(context: context, page: LoginScreen());
+    pushReplacementAllPage(context: context, page: LoginScreen());
   }
 
   @override

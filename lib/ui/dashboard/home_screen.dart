@@ -32,7 +32,8 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   @override
   void initState() {
     super.initState();
-    viewModel.checkPermissionAndFetchLocation();
+    // viewModel.checkPermissionAndFetchLocation();
+    viewModel.init();
   }
 
   late GoogleMapController mapController;
@@ -152,27 +153,36 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                       const SizedBox(width: 4),
                       Text("Radius",
                           style: AppTextStyles.text4_16.copyWith(fontSize: 14)),
-                      // const SizedBox(width: 4),
+                      // Expanded(
+                      //   child: Slider(
+                      //     value: viewModel.radius,
+                      //     min: 1,
+                      //     max: 100,
+                      //     activeColor: Color(0xFF514EA1),
+                      //     onChanged: (val) {
+                      //       viewModel.updateRadius(val);
+                      //     },
+                      //   ),
+                      // ),
                       Expanded(
                         child: Slider(
-                          value: viewModel.radius,
-                          min: 0,
-                          max: 100,
+                          value: viewModel.radiusMiles,
+                          min: 0, max: 100, divisions: 50,
                           activeColor: Color(0xFF514EA1),
-                          onChanged: (val) {
-                            viewModel.updateRadius(val);
-                          },
+                          label: '${viewModel.radiusMiles.toStringAsFixed(0)} mi',
+                          onChanged: viewModel.setRadiusMiles,                // live: circle+markers
+                          onChangeEnd: (_) => viewModel.reRegisterGeofencesAndTick(), // heavy: fences
                         ),
                       ),
-                      Text("${viewModel.radius.toStringAsFixed(2)} Mil",
+                      Text("${viewModel.radiusMiles.toStringAsFixed(2)} Mil",
                           style: AppTextStyles.text6_14
                               .copyWith(color: AppColors.grayAF)),
                     ],
                   ),
 
-                  viewModel.venueList.isEmpty
+                  viewModel.visibleVenues.isEmpty
                       ? Text("Nothing Found", style: AppTextStyles.text5_12)
-                      : Text("${viewModel.venueList.length} Venues Found",
+                      : Text("${viewModel.visibleVenues.length} Venues Found",
                           style: AppTextStyles.text5_12),
                 ],
               ),
@@ -231,14 +241,16 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
               : GoogleMap(
                   initialCameraPosition: CameraPosition(
                     target: viewModel.currentLocation ?? const LatLng(0, 0),
-                    zoom: 14,
+                    zoom: 12,
                   ),
                   markers: viewModel.markers,
+                  circles: viewModel.circles,
                   // Your custom markers
                   onMapCreated: (GoogleMapController controller) {
                     if (mounted) {
                       setState(() {
                         mapController = controller;
+                        controller.animateCamera(CameraUpdate.newLatLngZoom(location, 15));
                       });
                     }
                   },
@@ -289,12 +301,12 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                         )
                       : SizedBox.shrink(),
                   const SizedBox(height: 11),
-                  viewModel.venueList.isNotEmpty
+                  viewModel.visibleVenues.isNotEmpty
                       ? SizedBox(
                           height: 100,
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
-                            itemCount: viewModel.venueList.length,
+                            itemCount: viewModel.visibleVenues.length,
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             itemBuilder: (context, index) => _venueCard(index),
                           ),
@@ -310,10 +322,10 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   }
 
   Widget _venueCard(int index) {
-    var venue = viewModel.venueList[index];
+    var venue = viewModel.visibleVenues[index];
     return InkWell(
       onTap: () {
-        showVenueDialog(context, viewModel.venueList[index], viewModel);
+        showVenueDialog(context, viewModel.visibleVenues[index], viewModel);
       },
       child: Container(
         width: 180,
@@ -333,9 +345,10 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                 SizedBox(
                   width: 6,
                 ),
-                Text(venue.venueName ?? '',
-                    style: AppTextStyles.text6_14
-                        .copyWith(color: AppColors.black37),
+                Text(
+                  venue.venueName ?? '',
+                  style:
+                      AppTextStyles.text6_14.copyWith(color: AppColors.black37),
                 ),
               ],
             ),

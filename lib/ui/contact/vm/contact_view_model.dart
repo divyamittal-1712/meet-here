@@ -30,10 +30,8 @@ class EditContactViewModel extends BaseViewModel<EditContactNavigator> {
   }
 
   Future<void> callUpdateNumberApi() async {
-    String? deviceType = await getDeviceType();
-    print(" deviceType: $deviceType");
-    print(" deviceType: ${phoneController.text.trim()}");
     _setUpdateNumberResponse(ApiResponse.loading());
+    print("phoneNumber ${phoneController.text.trim()}");
     webApi
         .changeNumber(
             UpdateNumberRequest(phoneNumber: phoneController.text.trim()))

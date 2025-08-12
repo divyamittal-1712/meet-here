@@ -41,12 +41,26 @@ class CodeVerificationViewModel
 
   Future<void> resendCode()async {
     startCountdown();
+    _setOtpResendResponse(ApiResponse.loading());
+    print("phoneNumber $phoneNumber");
     try{
-      String responseMessage=await webApi.resendOTP(UpdateNumberRequest(phoneNumber: phoneNumber??""));
-      getNavigator().onOTPResent(responseMessage);
+       webApi.resendOTP(UpdateNumberRequest(phoneNumber: phoneNumber??""))
+          .then((value) => onOTPResendSuccess(value))
+          .onError((error, stackTrace) => onError(error.toString()));
+
     }catch(e){
       getNavigator().onError("Failed to send otp: $e");
     }
+  }
+
+  _setOtpResendResponse(ApiResponse<String> response) {
+    otpResendResponse = response;
+    notifyListeners();
+  }
+
+  onOTPResendSuccess(String response) async {
+    getNavigator().onOTPResent(response);
+    _setOtpResendResponse(ApiResponse.completed(response));
   }
 
   bool isOtpValid = false;
@@ -60,10 +74,12 @@ class CodeVerificationViewModel
   }
 
   ApiResponse<OTPVerifyResponse> otpResponse = ApiResponse.stopped();
+  ApiResponse<String> otpResendResponse = ApiResponse.stopped();
 
   Future<void> callOtpVerifyApi({String? otp}) async {
     _setOtpResponse(ApiResponse.loading());
 
+    print("phoneNumber $phoneNumber opt $otp");
     webApi
         .otpVerify(OTPVerifyRequest(phoneNumber: phoneNumber, otp: otp))
         .then((value) => onOTPSuccess(value))
@@ -87,12 +103,13 @@ class CodeVerificationViewModel
   onError(String message) {
     _isLoading = false;
     _setOtpResponse(ApiResponse.error(message));
+    _setOtpResendResponse(ApiResponse.error(message));
     getNavigator().onError(message);
   }
-  @override
-  void dispose() {
-    _timer?.cancel();
-    otpController.dispose();
-    super.dispose();
-  }
+  // @override
+  // void dispose() {
+  //   _timer?.cancel();
+  //   otpController.dispose();
+  //   super.dispose();
+  // }
 }

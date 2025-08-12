@@ -1,16 +1,14 @@
 import 'dart:async';
 
-import 'package:base_flutter/helpers/app_state.dart';
-import 'package:base_flutter/helpers/service_locator.dart';
 import 'package:base_flutter/ui/dashboard/dashboard_screen.dart';
 import 'package:base_flutter/ui/introduction_screen/intro_first_screen.dart';
 import 'package:base_flutter/ui/login/login_screen.dart';
-import 'package:base_flutter/ui/splash/splash_screen.dart';
 import 'package:base_flutter/ui/venue_details/venue_detail_screen.dart';
-
 import 'package:flutter/material.dart';
 import 'package:app_links/app_links.dart';
-import 'package:flutter/services.dart';
+import 'helpers/app_state.dart';
+import 'helpers/service/geofencing_service.dart';
+import 'helpers/service_locator.dart';
 
 void main() {
   setupServices();
