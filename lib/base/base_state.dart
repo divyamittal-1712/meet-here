@@ -90,6 +90,13 @@ abstract class BaseState<W extends StatefulWidget, VM extends BaseViewModel>
     Navigator.pushReplacement(
         context, MaterialPageRoute(builder: (_) => widget));
   }
+  void pushReplaceAll({required Widget widget}) {
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => widget),
+          (Route<dynamic> route) => false, // removes all previous routes
+    );
+  }
 
   void pop({dynamic result}) {
     Navigator.of(context).pop();

@@ -30,9 +30,9 @@ class VenueList {
   String? address;
   String? city;
   String? zipCode;
-  String? latitude;
-  String? longitude;
-  int? radius;
+  double? latitude;
+  double? longitude;
+  double? radius;
   String? qrCode;
   double? distanceInMeter;
   int? totalCheckedInUsers;
@@ -62,9 +62,9 @@ class VenueList {
     address = json['address'];
     city = json['city'];
     zipCode = json['zip_code'];
-    latitude = json['latitude'];
-    longitude = json['longitude'];
-    radius = json['radius'];
+    latitude= double.tryParse(json['latitude'] ?? '0') ?? 0.0;
+    longitude= double.tryParse(json['longitude'] ?? '0') ?? 0.0;
+    radius= (json['radius'] ?? 0).toDouble();
     qrCode = json['qr_code'];
     distanceInMeter = json['distance_in_meter'];
     totalCheckedInUsers = json['total_checked_in_users'];
