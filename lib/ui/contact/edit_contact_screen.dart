@@ -4,11 +4,13 @@ import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
 import 'package:base_flutter/ui/code_verification/code_verification_screen.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
+import 'package:base_flutter/ui/common/progress_bar.dart';
 import 'package:base_flutter/ui/contact/navigator/contact_navigator.dart';
 import 'package:base_flutter/ui/contact/vm/contact_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../data/network/status.dart';
 import '../common/app_input_field.dart';
 import '../common/app_btn.dart'; // <-- Make sure this is the updated version (below)
 
@@ -88,25 +90,30 @@ class _EditContactScreenState
               ),
             ),
           ),
-          SafeArea(
-            minimum: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: AppButton(
-              text: "VERIFY",
-              height: 56,
-              width: double.infinity,
-              onPressed: isButtonEnabled
-                  ? () {
-                      print("Phone number: ${viewModel.phoneController.text}");
-                      print("isValid: ${viewModel.isPhoneValid}");
-                      if (viewModel.isPhoneValid) {
-                        viewModel.callUpdateNumberApi();
-                      } else {
-                        print("Phone number is not valid");
-                      }
-                    }
-                  : null,
+
+             SafeArea(
+              minimum: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              child: LoaderWidget(
+                viewModel.updateNumberResponse.status == Status.LOADING,
+                child: AppButton(
+                  text: "VERIFY",
+                  height: 56,
+                  width: double.infinity,
+                  onPressed: isButtonEnabled
+                      ? () {
+                          print("Phone number: ${viewModel.phoneController.text}");
+                          print("isValid: ${viewModel.isPhoneValid}");
+                          if (viewModel.isPhoneValid) {
+                            viewModel.callUpdateNumberApi();
+                          } else {
+                            print("Phone number is not valid");
+                          }
+                        }
+                      : null,
+                ),
+              ),
             ),
-          ),
+
         ],
       ),
     );

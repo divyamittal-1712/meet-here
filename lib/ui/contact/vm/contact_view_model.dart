@@ -5,6 +5,7 @@ import 'package:base_flutter/ui/contact/navigator/contact_navigator.dart';
 import 'package:flutter/material.dart';
 
 import '../../../base/base_view_model.dart';
+import '../../../helpers/mixin/auth_mixin.dart';
 
 class EditContactViewModel extends BaseViewModel<EditContactNavigator> {
   final TextEditingController phoneController = TextEditingController();
@@ -31,10 +32,12 @@ class EditContactViewModel extends BaseViewModel<EditContactNavigator> {
 
   Future<void> callUpdateNumberApi() async {
     _setUpdateNumberResponse(ApiResponse.loading());
-    print("phoneNumber ${phoneController.text.trim()}");
+    final mobileNumber = await AuthMixin.getMobileNumber();
+    print("phoneNumber ${phoneController.text.trim()} ${mobileNumber}");
+
     webApi
         .changeNumber(
-            UpdateNumberRequest(phoneNumber: phoneController.text.trim()))
+            UpdateNumberRequest(phoneNumber: mobileNumber.toString()))
         .then((value) => onUpdateNumberSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }

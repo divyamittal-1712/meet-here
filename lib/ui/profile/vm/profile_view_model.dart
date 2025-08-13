@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:base_flutter/base/base_view_model.dart';
+import 'package:base_flutter/data/models/userProfile/upload_image.dart';
 import 'package:base_flutter/data/models/userProfile/user_profile_response.dart';
 import 'package:base_flutter/helpers/mixin/auth_mixin.dart';
+import 'package:base_flutter/helpers/s3_file_upload.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -13,12 +15,15 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
   // Loading states
   bool _isLoading = false;
   bool _isUploadingImage = false;
-  bool _isLoggingOut = false;
+
+  // bool _isLoggingOut = false;
 
   // Getters for loading states
   bool get isLoading => _isLoading;
+
   bool get isUploadingImage => _isUploadingImage;
-  bool get isLoggingOut => _isLoggingOut;
+
+  // bool get isLoggingOut => _isLoggingOut;
 
   // Profile data
   String firstName = '';
@@ -32,7 +37,9 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
   String phoneNumber = '';
   String selectedKycFileName = '';
   PlatformFile? selectedKycFile;
+
   ApiResponse<UserProfileResponse> postProfileResponse = ApiResponse.stopped();
+  ApiResponse<UploadProfileResponse> postProfileImageResponse = ApiResponse.stopped();
   UserProfileResponse? userProfileResponseDetails;
 
   // Get User Profile API with loading
@@ -66,106 +73,20 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
     gender = response.gender ?? "";
     phoneNumber = response.phoneNumber ?? "";
     promptName = response.promtName ?? "";
-
+    saveMobileNumber(response.phoneNumber ?? "");
+    saveProfileImage(response.profileImage ?? "");
     _setLoading(false); // Reset loading state on success
   }
 
-  onError(String message) {
+  void onError(String message) {
     _setProfileResponse(ApiResponse.error(message));
     _setLoading(false); // Reset loading state on error
     _setImageUploading(false); // Reset image upload state on error
-    _setLoggingOut(false); // Reset logout state on error
+    // _setLoggingOut(false); // Reset logout state on error
+    _setProfileUpdateResponse(ApiResponse.error(message));
     getNavigator().onError(message);
   }
 
-  // Logout API with loading
-  Future<void> callLogoutApi() async {
-    _setLoggingOut(true);
-
-    try {
-      final message = await webApi.logout();
-      await clearToken();
-
-      _setLoggingOut(false); // Reset before navigation
-      getNavigator().onLogoutSuccess(message);
-      getNavigator().navigateToLogin();
-    } catch (e) {
-      _setLoggingOut(false); // Reset on error
-      getNavigator().onError("Logout failed. Please try again.");
-    }
-  }
-
-  // Upload Profile Image with loading
-  Future<void> pickAndUploadProfileImage(ImageSource source) async {
-    _setImageUploading(true);
-
-    try {
-      final picker = ImagePicker();
-      final pickedFile = await picker.pickImage(
-        source: source,
-        maxWidth: 800,
-        maxHeight: 800,
-        imageQuality: 85,
-      );
-
-      if (pickedFile != null) {
-        // Upload to server (implement this based on your API)
-        await _uploadImageToServer(File(pickedFile.path));
-
-        // Update local profile image path
-        profileImage = pickedFile.path;
-        notifyListeners();
-
-        getNavigator().onImageUpdate("Profile image updated successfully");
-      }
-    } catch (e) {
-      getNavigator().onError("Failed to upload image: ${e.toString()}");
-    } finally {
-      _setImageUploading(false);
-    }
-  }
-
-  // Upload KYC file with loading
-  Future<void> pickKycFile() async {
-    _setLoading(true);
-
-    try {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
-      );
-
-      if (result != null) {
-        selectedKycFile = result.files.first;
-        selectedKycFileName = selectedKycFile!.name;
-
-        // Upload KYC file to server if needed
-        // await _uploadKycToServer(selectedKycFile!);
-
-        notifyListeners();
-        getNavigator().onImageUpdate("KYC file selected successfully");
-      }
-    } catch (e) {
-      getNavigator().onError("Failed to select KYC file: ${e.toString()}");
-    } finally {
-      _setLoading(false);
-    }
-  }
-
-  // Helper method to upload image to server
-  Future<void> _uploadImageToServer(File imageFile) async {
-    try {
-      // For now, simulate upload delay
-      await Future.delayed(Duration(seconds: 2));
-    } catch (e) {
-      throw Exception('Upload failed: $e');
-    }
-  }
-
-  // Refresh profile data
-  Future<void> refreshProfile() async {
-    await callGetUserProfileApi();
-  }
 
   // Helper methods to manage loading states
   void _setLoading(bool loading) {
@@ -178,10 +99,10 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
     notifyListeners();
   }
 
-  void _setLoggingOut(bool loggingOut) {
-    _isLoggingOut = loggingOut;
-    notifyListeners();
-  }
+  // void _setLoggingOut(bool loggingOut) {
+  //   _isLoggingOut = loggingOut;
+  //   notifyListeners();
+  // }
 
   // Clean up method
   @override
@@ -194,11 +115,33 @@ class ProfileViewModel extends BaseViewModel<ProfileNavigator> with AuthMixin {
   void resetLoadingStates() {
     _isLoading = false;
     _isUploadingImage = false;
-    _isLoggingOut = false;
+    // _isLoggingOut = false;
     notifyListeners();
   }
 
   // Check if any operation is in progress
   bool get isAnyOperationInProgress =>
-      _isLoading || _isUploadingImage || _isLoggingOut;
+      _isLoading || _isUploadingImage /*|| _isLoggingOut*/;
+
+  Future<void> callProfileUpdate(String imageUrl) async {
+    _setProfileUpdateResponse(ApiResponse.loading());
+
+    webApi
+        .uploadProfileImage(UploadProfileRequest(
+          profileImage: imageUrl,
+        ))
+        .then((value) => onProfileImageSuccess(value))
+        .onError((error, stackTrace) => onError(error.toString()));
+  }
+
+  void _setProfileUpdateResponse(ApiResponse<UploadProfileResponse> response) {
+    postProfileImageResponse = response;
+    notifyListeners();
+  }
+
+  void onProfileImageSuccess(UploadProfileResponse response) async {
+    _setProfileUpdateResponse(ApiResponse.completed(response));
+    saveProfileImage(response.updatedProfile ?? "");
+
+  }
 }

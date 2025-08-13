@@ -3,6 +3,7 @@ import 'package:base_flutter/constants/app_text_style.dart';
 import 'package:base_flutter/constants/colors.dart';
 import 'package:base_flutter/data/network/status.dart';
 import 'package:base_flutter/helpers/page_identifier.dart';
+import 'package:base_flutter/helpers/s3_file_upload.dart';
 import 'package:base_flutter/helpers/snack_bar_helper.dart';
 import 'package:base_flutter/ui/Legal%20and%20Info/legal_and_info.dart';
 import 'package:base_flutter/ui/common/app_bar_widget.dart';
@@ -16,11 +17,13 @@ import 'package:base_flutter/ui/profile/widgets/profile_bottom_sheet.dart';
 import 'package:base_flutter/ui/profile/widgets/profile_into_list_widget.dart';
 import 'package:base_flutter/ui/settings/settings.dart';
 import 'package:base_flutter/ui/subscription/subscription.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../../helpers/image_picker.dart';
 import '../common/loader_helper.dart';
 import 'navigator/profile_navigator.dart';
 
@@ -231,27 +234,6 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
     final editIconSize = screenWidth * 0.1;
 
     return Consumer<ProfileViewModel>(builder: (context, viewModel, _) {
-      // Show full screen loading for initial profile load
-      // if (viewModel.isLoading && viewModel.firstName.isEmpty) {
-      //   return Center(
-      //     child: Column(
-      //       mainAxisAlignment: MainAxisAlignment.center,
-      //       children: [
-      //         CircularProgressIndicator(
-      //           valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryColor),
-      //         ),
-      //         SizedBox(height: 16),
-      //         Text(
-      //           "Loading Profile...",
-      //           style: AppTextStyles.text5_14.copyWith(
-      //             color: AppColors.gray80,
-      //           ),
-      //         ),
-      //       ],
-      //     ),
-      //   );
-      // }
-
       return Stack(children: [
         LayoutBuilder(
           builder: (context, constraints) => SizedBox(
@@ -279,30 +261,34 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
                                 child: Stack(
                                   children: [
                                     // Profile image
-                                    viewModel.profileImage.isNotEmpty
-                                        ? ClipOval(
-                                            child: Image.network(
-                                              viewModel.profileImage,
-                                              width: 80,
-                                              height: 80,
-                                              fit: BoxFit.cover,
-                                              errorBuilder:
-                                                  (context, error, stackTrace) {
-                                                return Image.asset(
-                                                  "assets/images/user_image.png",
-                                                  width: outerCircleSize,
-                                                  height: outerCircleSize,
-                                                  fit: BoxFit.cover,
-                                                );
-                                              },
-                                            ),
-                                          )
-                                        : Image.asset(
-                                            "assets/images/user_image.png",
-                                            width: outerCircleSize,
-                                            height: outerCircleSize,
-                                            fit: BoxFit.cover,
+                                    ClipOval(
+                                      child: viewModel.profileImage.isNotEmpty
+                                          ? CachedNetworkImage(
+                                        imageUrl: viewModel.profileImage,
+                                        width: 90,
+                                        height: 90,
+                                        fit: BoxFit.cover,
+                                        placeholder: (context, url) => const Center(
+                                          child: SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(strokeWidth: 2),
                                           ),
+                                        ),
+                                        errorWidget: (context, url, error) => Image.asset(
+                                          "assets/images/user_image.png",
+                                          width: outerCircleSize,
+                                          height: outerCircleSize,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      )
+                                          : Image.asset(
+                                        "assets/images/user_image.png",
+                                        width: outerCircleSize,
+                                        height: outerCircleSize,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
 
                                     // Image upload loading overlay
                                     if (_isUploadingImage)
@@ -334,11 +320,21 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
 
                             // Edit button
                             GestureDetector(
-                              onTap: _isUploadingImage
-                                  ? null
-                                  : () {
-                                      showImageSourcePicker(context, viewModel);
-                                    },
+                              onTap: () async {
+                                final s3Uploader = S3Uploader2();
+                                String? url = await s3Uploader.pickAndUploadImage(
+                                  context: context,
+                                  folderPath: "user-uploads/profile",
+                                );
+
+                                if (url != null) {
+                                  print("Uploaded Image URL: $url");
+                                  SnackBarHelper.showNewSuccessMessageDialog(context, "Profile image updated successfully");
+                                  viewModel.callProfileUpdate(url);
+                                  viewModel.profileImage = url;
+                                }
+
+                              },
                               child: Container(
                                 height: editIconSize,
                                 width: editIconSize,
@@ -632,10 +628,10 @@ class _ProfileScreenState extends BaseState<ProfileScreen, ProfileViewModel>
     SnackBarHelper.showNewErrorMessageDialog(context, message);
   }
 
-  @override
-  void navigateToLogin() {
-    pushReplace(widget: LoginScreen());
-  }
+  // @override
+  // void navigateToLogin() {
+  //   pushReplace(widget: LoginScreen());
+  // }
 
   @override
   void onImageUpdate(String message) {

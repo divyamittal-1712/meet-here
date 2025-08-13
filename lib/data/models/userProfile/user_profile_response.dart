@@ -9,6 +9,7 @@ class UserProfileResponse {
   int? promtCat;
   String? promtName;
   String? phoneNumber;
+  String? showConnectionImage;
 
   UserProfileResponse(
       {this.firstName,
@@ -20,7 +21,9 @@ class UserProfileResponse {
         this.kycFile,
         this.promtCat,
         this.promtName,
-        this.phoneNumber});
+        this.phoneNumber,
+        this.showConnectionImage,
+      });
 
   UserProfileResponse.fromJson(Map<String, dynamic> json) {
     firstName = json['first_name'];
@@ -33,6 +36,7 @@ class UserProfileResponse {
     promtCat = json['promt_cat'];
     promtName = json['promt_name'];
     phoneNumber = json['phone_number'];
+    showConnectionImage = json['show_connection_image'];
   }
 
   Map<String, dynamic> toJson() {
@@ -47,6 +51,7 @@ class UserProfileResponse {
     data['promt_cat'] = this.promtCat;
     data['promt_name'] = this.promtName;
     data['phone_number'] = this.phoneNumber;
+    data['show_connection_image'] = this.showConnectionImage;
     return data;
   }
 }

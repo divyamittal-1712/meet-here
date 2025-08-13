@@ -2,6 +2,7 @@ class UserProfileRequest {
   String? firstName;
   String? lastName;
   String? profileImage;
+  String? showConnectionImage;
   String? kycFile;
   String? age;
   int? promtCat;
@@ -12,6 +13,7 @@ class UserProfileRequest {
       {this.firstName,
         this.lastName,
         this.profileImage,
+        this.showConnectionImage,
         this.kycFile,
         this.age,
         this.promtCat,
@@ -22,6 +24,7 @@ class UserProfileRequest {
     firstName = json['first_name'];
     lastName = json['last_name'];
     profileImage = json['profile_image'];
+    showConnectionImage = json['show_connection_image'];
     kycFile = json['kyc_file'];
     age = json['age'];
     promtCat = json['promt_cat'];
@@ -34,6 +37,7 @@ class UserProfileRequest {
     data['first_name'] = this.firstName;
     data['last_name'] = this.lastName;
     data['profile_image'] = this.profileImage;
+    data['show_connection_image'] = this.showConnectionImage;
     data['kyc_file'] = this.kycFile;
     data['age'] = this.age;
     data['promt_cat'] = this.promtCat;

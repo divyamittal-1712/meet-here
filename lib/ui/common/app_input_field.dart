@@ -15,6 +15,7 @@ class AppInputField extends StatelessWidget {
   final String? suffixText;
   final String? Function(String?)? validator; // ✅ added validator
   final VoidCallback? onTap;
+  final bool readonly;
   const AppInputField({
     super.key,
     required this.label,
@@ -29,6 +30,7 @@ class AppInputField extends StatelessWidget {
     this.suffixText,
     this.validator,
     this.onTap, // ✅ added
+    this.readonly = false
   });
 
   @override
@@ -42,6 +44,7 @@ class AppInputField extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         TextFormField(
+          readOnly: readonly,
           controller: controller,
           keyboardType: keyboardType,
           maxLines: maxLines ?? 1,

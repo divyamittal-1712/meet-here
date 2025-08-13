@@ -14,6 +14,8 @@ class ApiEndPoints {
   static const String checkInOutVenue = "app/check-in-out-venue";
   static const String startConnecting = "app/start-connecting";
   static const String connectionRequest = "app/connect-request";
+  static const String mobileVerify = "app/verify-change-mobile-otp";
+  static const String uploadProfileImage = "app/profile/update-profile-image";
 
   static const String faq="app/faq";
   static const String deactivate="app/account-status";

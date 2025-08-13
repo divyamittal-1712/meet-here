@@ -22,6 +22,7 @@ import 'package:base_flutter/data/network/services/network_api_service.dart';
 import '../../models/connection_accept_reject/connection_accept_reject_request.dart';
 import '../../models/dashboard/dashboard_response.dart';
 import '../../models/start_connection/start_user_connection_response.dart' hide CheckedInUsers;
+import '../../models/userProfile/upload_image.dart';
 import '../../models/user_check_in_out/user_check_in_out_request.dart';
 import '../../models/venue_details/venue_detail_response.dart';
 import '../api_response.dart';
@@ -48,6 +49,17 @@ class WebApiImpl implements WebApi {
           await _apiService.sendRequest(ApiEndPoints.otpVerify, request);
       final jsonData =
           OTPVerifyResponse.fromJson((response as ApiResponse).data);
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<String> mobileVerify(OTPVerifyRequest request) async {
+    try {
+      dynamic response =
+          await _apiService.sendRequest(ApiEndPoints.mobileVerify, request);
+      final jsonData = (response as ApiResponse).message ?? "";
       return jsonData;
     } catch (e) {
       rethrow;
@@ -298,6 +310,17 @@ class WebApiImpl implements WebApi {
       dynamic response =
           await _apiService.sendRequest(ApiEndPoints.sendMessage, request);
       final jsonData = (response as ApiResponse).message ?? "";
+      return jsonData;
+    } catch (e) {
+      rethrow;
+    }
+  }
+  @override
+  Future<UploadProfileResponse> uploadProfileImage(UploadProfileRequest request) async {
+    try {
+      dynamic response =
+          await _apiService.sendRequest(ApiEndPoints.uploadProfileImage, request);
+      final jsonData = UploadProfileResponse.fromJson((response as ApiResponse).data);
       return jsonData;
     } catch (e) {
       rethrow;

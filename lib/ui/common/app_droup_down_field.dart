@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:base_flutter/constants/colors.dart';
 
+import '../../constants/app_text_style.dart';
+
 class AppDropdownField extends StatelessWidget {
   final String label;
   final String hint;
@@ -11,6 +13,7 @@ class AppDropdownField extends StatelessWidget {
   final String? value;
   final Function(String?) onChanged;
   final String? iconPath;
+  final TextStyle? textStyle;
 
   const AppDropdownField({
     super.key,
@@ -20,6 +23,7 @@ class AppDropdownField extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.iconPath,
+    this.textStyle,
   });
 
   DropdownStyleData dropdownStyleData() {
@@ -41,7 +45,7 @@ class AppDropdownField extends StatelessWidget {
       children: [
         Text(
           "$label*",
-          style: const TextStyle(fontWeight: FontWeight.w500),
+          style: textStyle ?? AppTextStyles.text5_14,
         ),
         const SizedBox(height: 4),
         DropdownButtonFormField2<String>(
@@ -49,12 +53,12 @@ class AppDropdownField extends StatelessWidget {
           isExpanded: true,
           decoration: commonInputDecoration(
             hintText: hint,
-            // contentPadding: EdgeInsets.symmetric(
-            //     vertical: 16, horizontal: 16),
+            // contentPadding: EdgeInsets.only(
+            //     bottom: 32, left: 16,right: 16),
           ),
           hint: Text(
             hint,
-
+style: AppTextStyles.text4_14.copyWith(color: AppColors.gray80),
           ),
           items: items
               .map((item) => DropdownMenuItem<String>(

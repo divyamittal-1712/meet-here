@@ -131,6 +131,16 @@ abstract class BaseState<W extends StatefulWidget, VM extends BaseViewModel>
     SnackBarHelper.showNewErrorMessageDialog(context, message);
     print("error msg $message");
   }
+  @override
+  void navigateToLogin(String message) {
+    SnackBarHelper.showNewSuccessMessageDialog(context, message);
+    pushReplaceAll(widget: LoginScreen());
+    clearToken();
+    saveMobileNumber("");
+    saveCompleteProfile(false);
+    print("error msg $message");
+  }
+
 
   void sessionTimedOut() {
     clearData();

@@ -18,6 +18,7 @@ import 'package:location/location.dart' hide LocationAccuracy;
 
 import '../../../data/models/user_check_in_out/user_check_in_out_request.dart';
 import '../../../data/network/api_response.dart';
+import '../../../helpers/mixin/auth_mixin.dart';
 import '../../../helpers/service/geofencing_manager.dart';
 import '../../../helpers/service/geofencing_service.dart';
 import '../../../helpers/service/location_permission.dart';
@@ -75,6 +76,12 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
 
     // immediate check if starting inside
     _startForegroundWatcher();
+  }
+  String? profileImage;
+  void profileImageSet() async {
+     profileImage =  await AuthMixin.getProfileImage();
+     notifyListeners();
+     print("profileImage $profileImage");
   }
 
   // Future<void> checkPermissionAndFetchLocation() async {

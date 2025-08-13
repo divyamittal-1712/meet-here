@@ -10,6 +10,8 @@ mixin AuthMixin {
   static const String AWS_DATA = "aws_data";
   static const String COMPLETE_PROFILE = "complete_profile";
   static const String ONBOARDING = "onboarding";
+  static const String MOBILE_NUMBER = "mobile_number";
+  static const String PROFILE_IMAGE = "profile_image";
 
 
   Future<void> saveAuthToken(String authToken) async {
@@ -63,5 +65,24 @@ mixin AuthMixin {
   static Future<bool?> getOnboarding() async {
     var prefs = await SharedPreferences.getInstance();
     return prefs.getBool(ONBOARDING);
+  }
+
+  Future<void> saveMobileNumber(String mobileNumber) async {
+    var prefs = await SharedPreferences.getInstance();
+    prefs.setString(MOBILE_NUMBER, mobileNumber);
+  }
+
+  static Future<String?> getMobileNumber() async {
+    var prefs = await SharedPreferences.getInstance();
+    return prefs.getString(MOBILE_NUMBER);
+  }
+  Future<void> saveProfileImage(String profileImage) async {
+    var prefs = await SharedPreferences.getInstance();
+    prefs.setString(PROFILE_IMAGE, profileImage);
+  }
+
+  static Future<String?> getProfileImage() async {
+    var prefs = await SharedPreferences.getInstance();
+    return prefs.getString(PROFILE_IMAGE);
   }
 }

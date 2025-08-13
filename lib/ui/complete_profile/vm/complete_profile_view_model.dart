@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:base_flutter/helpers/mixin/auth_mixin.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:base_flutter/base/base_view_model.dart';
@@ -11,6 +12,7 @@ import '../../../data/network/api_response.dart';
 
 class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
   bool _isLoading = false;
+
   bool get isLoading => _isLoading;
 
   final TextEditingController firstNameController = TextEditingController();
@@ -19,7 +21,8 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
   final TextEditingController shortBioController = TextEditingController();
   final TextEditingController kycFileNameController =
       TextEditingController(); // ✅ New controller
-  final TextEditingController selectedConnectionImageController=TextEditingController();
+  final TextEditingController selectedConnectionImageController =
+      TextEditingController();
 
   String firstName = '';
   String lastName = '';
@@ -29,10 +32,12 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
   List<Prompts> promptList = [];
   int promtCatId = 0;
 
-  PlatformFile? selectedKycFile; // ✅ Selected file
-  PlatformFile? selectedImage;
-  String selectedKycFileName = '';
-  String selectedConnectionImageName='';
+  // PlatformFile? selectedKycFile; // ✅ Selected file
+  // PlatformFile? selectedImage;
+  String uploadProfileImage = '';
+  String selectedConnectionImage = '';
+  String selectedCKYCImage = '';
+  final genderOptions = ['Male', 'Female', 'Other'];
 
   ApiResponse<PromptResponse> promptResponse = ApiResponse.stopped();
   ApiResponse<String> postProfileResponse = ApiResponse.stopped();
@@ -45,6 +50,20 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
     lastName = value;
   }
 
+  void updateConnectionImage(String image) {
+    selectedConnectionImage = image;
+    notifyListeners();
+  }
+
+  void updateKYCImage(String image) {
+    selectedCKYCImage = image;
+    notifyListeners();
+  }
+  void updateProfileImage(String image) {
+    uploadProfileImage = image;
+    notifyListeners();
+  }
+
   void updateAge(String value) {
     age = value;
   }
@@ -53,69 +72,23 @@ class CompleteProfileViewModel extends BaseViewModel<CompleteProfileNavigator> {
     shortBio = value;
   }
 
-  Future<void> pickKycFileFromImageSource(ImageSource source) async {
-    try {
-      final picker = ImagePicker();
-      final XFile? pickedFile = await picker.pickImage(source: source);
-
-      if (pickedFile != null) {
-        final file = File(pickedFile.path);
-        selectedKycFile = PlatformFile(
-          name: pickedFile.name,
-          size: await file.length(),
-          path: pickedFile.path,
-          bytes: await file.readAsBytes(),
-        );
-        selectedKycFileName = pickedFile.name;
-        kycFileNameController.text = selectedKycFileName;
-        notifyListeners();
-      } else {
-        debugPrint("User cancelled image selection");
-      }
-    } catch (e, stackTrace) {
-      debugPrint("Image picking failed: $e\n$stackTrace");
-      getNavigator().onError("Image selection failed. Please try again.");
-    }
-  }
-  Future<void> pickConnectionImageFromImageSource(ImageSource source) async {
-    try {
-      final picker = ImagePicker();
-      final XFile? pickedFile = await picker.pickImage(source: source);
-
-      if (pickedFile != null) {
-        final file = File(pickedFile.path);
-        selectedImage = PlatformFile(
-          name: pickedFile.name,
-          size: await file.length(),
-          path: pickedFile.path,
-          bytes: await file.readAsBytes(),
-        );
-        selectedConnectionImageName = pickedFile.name;
-        selectedConnectionImageController.text = selectedConnectionImageName;
-        notifyListeners();
-      } else {
-        debugPrint("User cancelled image selection");
-      }
-    } catch (e, stackTrace) {
-      debugPrint("Image picking failed: $e\n$stackTrace");
-      getNavigator().onError("Image selection failed. Please try again.");
-    }
-  }
-
   Future<void> callAddUserProfileApi() async {
     _setProfileResponse(ApiResponse.loading());
+    String? profileImage = await AuthMixin.getProfileImage();
+    print("profileImage $profileImage");
+    print("profileImage2 $uploadProfileImage");
 
     webApi
         .addUserProfile(UserProfileRequest(
             firstName: firstName,
             lastName: lastName,
             age: age,
-            gender: gender,
+            gender: gender.toLowerCase(),
             promtCat: promtCatId,
             shortBio: shortBio,
-            kycFile: selectedKycFile?.name ?? "",
-            profileImage:
-                "https://grounded-connections.s3.amazonaws.com/uploads/1/profile_pictures/profile_6867be4aefdb5.jpeg"))
+            kycFile: selectedCKYCImage,
+            profileImage: uploadProfileImage.isEmpty ? profileImage : uploadProfileImage,
+            showConnectionImage: selectedConnectionImage))
         .then((value) => onProfileSuccess(value))
         .onError((error, stackTrace) => onError(error.toString()));
   }

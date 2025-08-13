@@ -19,12 +19,14 @@ import 'package:base_flutter/data/models/venue_details/venue_detail_response.dar
 
 import '../../models/connection_accept_reject/connection_accept_reject_request.dart';
 import '../../models/start_connection/start_user_connection_response.dart';
+import '../../models/userProfile/upload_image.dart';
 import '../../models/user_check_in_out/user_check_in_out_request.dart';
 
 abstract class WebApi {
   //Login
   Future<String> login(LoginRequest request);
   Future<OTPVerifyResponse> otpVerify(OTPVerifyRequest request);
+  Future<String> mobileVerify(OTPVerifyRequest request);
   Future<FaqResponse> getFaq();
   Future<InteractionPromptResponse> getInteractionPrompt();
   Future<PromptResponse> getPrompts();
@@ -45,4 +47,5 @@ abstract class WebApi {
   Future<String> changeNumber(UpdateNumberRequest request);
   Future<String> resendOTP(UpdateNumberRequest request);
   Future<ChatResponse> getUserChats({Map<String,dynamic>? queryData});
+  Future<UploadProfileResponse> uploadProfileImage(UploadProfileRequest request);
 }

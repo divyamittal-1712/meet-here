@@ -41,87 +41,6 @@ class _CodeVerificationScreenState
     });
   }
 
-  /*@override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: true,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        centerTitle: true,
-        elevation: 0,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 16),
-          child: GestureDetector(
-            onTap: () => Navigator.pop(context),
-            child: SvgPicture.asset("assets/svgIcon/arrow_left_icon.svg"),
-          ),
-        ),
-        title:  Text(
-          "CODE VERIFICATION",
-          style: AppTextStyles.text5_16,
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          children: [
-            SizedBox(height: MediaQuery.of(context).size.height * 0.12),
-            Text("Verify Phone", style: AppTextStyles.text7_32),
-            const SizedBox(height: 8),
-            Text(
-              "We have sent a verification code to your\nphone number ending with 983",
-              style: AppTextStyles.text5_14,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 32),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 61),
-              child: PinCodeTextField(
-                length: 4,
-                controller: otpController,
-                obscureText: false,
-                animationType: AnimationType.fade,
-                keyboardType: TextInputType.number,
-                pinTheme: PinTheme(
-                  shape: PinCodeFieldShape.box,
-                  borderRadius: BorderRadius.circular(8),
-                  fieldHeight: 56,
-                  fieldWidth: 56,
-                  activeColor: Colors.deepPurple.shade100,
-                  inactiveColor: Colors.grey.shade300,
-                  selectedColor: Colors.deepPurple,
-                ),
-                animationDuration: const Duration(milliseconds: 300),
-                enableActiveFill: false,
-                onChanged: (value) {},
-                onCompleted: (value) {
-                  // pushPage(context: context, page: Settings());
-                },
-                appContext: context,
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            _secondsRemaining > 0
-                ? Text(
-              "You can ask for new verification code in $_secondsRemaining sec",
-              style: AppTextStyles.text5_14,
-            )
-                : TextButton(
-              onPressed: resendCode,
-              child: Text("Send Again", style: AppTextStyles.text7_14),
-            ),
-            const SizedBox(height: 32),
-          ],
-        ),
-      ),
-
-    );
-  }*/
-
   @override
   AppBarWidget? buildAppBar() {
     return null;
@@ -199,10 +118,13 @@ class _CodeVerificationScreenState
                     viewModel.validateOtpLength(value);
                   },
                   onCompleted: (value) {
-                    viewModel.isOtpValid
-                        ? viewModel.callOtpVerifyApi(otp: value)
+                    // viewModel.isOtpValid
+                    //     ? viewModel.callOtpVerifyApi(otp: value)
+                    //     : null;
+                    viewModel.isOtpValid ?
+                    (widget.type == "edit" ? viewModel.callMobileVerifyApi(otp: value) :
+                    viewModel.callOtpVerifyApi(otp: value))
                         : null;
-                    // pushPage(context: context, page: Settings());
                   },
                   appContext: context,
                 ),
@@ -297,9 +219,7 @@ class _CodeVerificationScreenState
   void onOTPResent(String message) {
     SnackBarHelper.showNewSuccessMessageDialog(context, message);
   }
-  @override
-  void dispose() {
-    viewModel.otpController.dispose();
-    super.dispose();
-  }
+
+
+
 }

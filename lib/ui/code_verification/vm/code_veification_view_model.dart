@@ -74,6 +74,7 @@ class CodeVerificationViewModel
   }
 
   ApiResponse<OTPVerifyResponse> otpResponse = ApiResponse.stopped();
+  ApiResponse<String> mobileResponse = ApiResponse.stopped();
   ApiResponse<String> otpResendResponse = ApiResponse.stopped();
 
   Future<void> callOtpVerifyApi({String? otp}) async {
@@ -94,22 +95,46 @@ class CodeVerificationViewModel
   onOTPSuccess(OTPVerifyResponse response) async {
     saveAuthToken(response.token?.accessToken ?? "");
     saveCompleteProfile(response.profileCompleted ?? false);
-    print("isCom ${response.profileCompleted}");
-    print("isCom ${response}");
+    if (response.aws != null) {
+      saveAWSData(response.aws!);
+    }
     getNavigator().navigateToPage(response.profileCompleted ?? false);
     _setOtpResponse(ApiResponse.completed(response));
+  }
+
+
+  Future<void> callMobileVerifyApi({String? otp}) async {
+    _setMobileResponse(ApiResponse.loading());
+
+    print("phoneNumber $phoneNumber opt $otp");
+    webApi
+        .mobileVerify(OTPVerifyRequest(phoneNumber: phoneNumber, otp: otp))
+        .then((value) => onMobileSuccess(value))
+        .onError((error, stackTrace) => onError(error.toString()));
+  }
+
+  _setMobileResponse(ApiResponse<String> response) {
+    mobileResponse = response;
+    notifyListeners();
+  }
+
+  onMobileSuccess(String response) async {
+    getNavigator().navigateToLogin(response);
+    _setMobileResponse(ApiResponse.completed(response));
   }
 
   onError(String message) {
     _isLoading = false;
     _setOtpResponse(ApiResponse.error(message));
     _setOtpResendResponse(ApiResponse.error(message));
+    _setMobileResponse(ApiResponse.error(message));
     getNavigator().onError(message);
   }
-  // @override
-  // void dispose() {
-  //   _timer?.cancel();
-  //   otpController.dispose();
-  //   super.dispose();
-  // }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    // otpController.dispose();
+    super.dispose();
+  }
 }

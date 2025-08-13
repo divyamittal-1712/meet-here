@@ -6,11 +6,13 @@ import 'package:base_flutter/ui/common/app_bar_widget.dart';
 import 'package:base_flutter/ui/dashboard/navigator/home_navigator.dart';
 import 'package:base_flutter/ui/dashboard/vm/home_view_model.dart';
 import 'package:base_flutter/ui/venue_list/venue_list_screen.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
+import '../../helpers/mixin/auth_mixin.dart';
 import '../common/loader_helper.dart';
 import '../notification/notification.dart';
 import 'dialog/venue_dialog.dart';
@@ -34,6 +36,8 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
     super.initState();
     // viewModel.checkPermissionAndFetchLocation();
     viewModel.init();
+    viewModel.profileImageSet();
+    print("ppp");
   }
 
   late GoogleMapController mapController;
@@ -41,9 +45,7 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
   @override
   Widget buildBody() {
     return Consumer<HomeViewModel>(builder: (context, viewModel, _) {
-      // if (viewModel.isCheckingLocation || viewModel.isLoading) {
-      //   return const Center(child: CircularProgressIndicator());
-      // }
+
       return SafeArea(
         child: Column(
           children: [
@@ -96,8 +98,23 @@ class _HomeScreenState extends BaseState<HomeScreen, HomeViewModel>
                           const SizedBox(width: 12),
                           CircleAvatar(
                             radius: 16,
-                            // backgroundImage: AssetImage('assets/images/profile.png'),
-                          ),
+                            backgroundColor: Colors.grey[200],
+                            child: ClipOval(
+                              child: CachedNetworkImage(
+                                imageUrl: viewModel.profileImage ?? "",
+                                fit: BoxFit.cover,
+                                width: 32,
+                                height: 32,
+                                placeholder: (context, url) => const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                ),
+                                errorWidget: (context, url, error) =>
+                                const Icon(Icons.person, size: 16),
+                              ),
+                            ),
+                          )
                         ],
                       )
                     ],
