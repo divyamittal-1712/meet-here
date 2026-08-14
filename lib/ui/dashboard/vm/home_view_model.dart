@@ -34,7 +34,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
   bool isCheckingLocation = true; // for location and permission
   bool isLoading = false; // for API call
 
-  final GeofenceManager _geofence = GeofenceManager();
+  final GeofenceManager _geofence = GeofenceManager.I;
   double radiusMiles = 5;
 
   double get radiusMeters => radiusMiles * 1609.34;
@@ -55,7 +55,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
     _pollTimer?.cancel();
     _posSub?.cancel();
     _debounce?.cancel();
-    _geofence.stop(); // fire-and-forget is fine
+    // _geofence.stop(); // fire-and-forget is fine
 
     super.dispose();
   }
@@ -72,7 +72,7 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
     await checkPermissionAndFetchLocation();
     await _loadInitialPosition();
 
-    await _geofence.initialize(onEvent: _onGeofenceEvent);
+    // await _geofence.initialize(onEvent: _onGeofenceEvent);
 
     // immediate check if starting inside
     _startForegroundWatcher();
@@ -84,75 +84,6 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
      print("profileImage $profileImage");
   }
 
-  // Future<void> checkPermissionAndFetchLocation() async {
-  //   isCheckingLocation = true;
-  //   notifyListeners();
-  //   try {
-  //     debugPrint("🔍 Checking service and permissions...");
-  //
-  //     // Check if location services are enabled
-  //     bool serviceEnabled = await _location.serviceEnabled();
-  //     if (!serviceEnabled) {
-  //       serviceEnabled = await _location.requestService();
-  //       if (!serviceEnabled) {
-  //         debugPrint("❌ Location service not enabled");
-  //         permissionGranted = false;
-  //         isCheckingLocation = false;
-  //         notifyListeners();
-  //         return;
-  //       }
-  //     }
-  //
-  //     // Check location permission
-  //     PermissionStatus permissionStatus = await _location.hasPermission();
-  //     if (permissionStatus == PermissionStatus.denied) {
-  //       permissionStatus = await _location.requestPermission();
-  //       if (permissionStatus != PermissionStatus.granted) {
-  //         debugPrint("❌ Location permission not granted");
-  //         permissionGranted = false;
-  //         isCheckingLocation = false;
-  //         notifyListeners();
-  //         return;
-  //       }
-  //     }
-  //
-  //     // Get the current location
-  //     final locationData = await _location.getLocation();
-  //     if (locationData.latitude != null && locationData.longitude != null) {
-  //       currentLocation =
-  //           LatLng(locationData.latitude!, locationData.longitude!);
-  //       permissionGranted = true;
-  //       try {
-  //         List<Placemark> placemarks = await placemarkFromCoordinates(
-  //           currentLocation!.latitude,
-  //           currentLocation!.longitude,
-  //         );
-  //
-  //         if (placemarks.isNotEmpty) {
-  //           final place = placemarks.first;
-  //           currentAddress =
-  //           "${place.name}, ${place.street}, ${place.locality}, ${place.administrativeArea}, ${place.postalCode}, ${place.country}";
-  //           debugPrint("📍 Current Address: $currentAddress");
-  //         }
-  //         callDashboardApi();
-  //       } catch (e) {
-  //         debugPrint("⚠️ Failed to get address: $e");
-  //       }
-  //       debugPrint("✅ Location fetched: $currentLocation");
-  //     } else {
-  //       debugPrint("⚠️ Location data null");
-  //       permissionGranted = false;
-  //     }
-  //
-  //     notifyListeners();
-  //   } catch (e) {
-  //     debugPrint("🚨 Error getting location: $e");
-  //     permissionGranted = false;
-  //     notifyListeners();
-  //   }
-  //   isCheckingLocation = false;
-  //   notifyListeners();
-  // }
 
   Future<void> checkPermissionAndFetchLocation() async {
     isCheckingLocation = true;
@@ -501,64 +432,83 @@ class HomeViewModel extends BaseViewModel<HomeNavigator> {
     }
   }
 
+  // Future<void> _registerGeofences() async {
+  //   if (_disposed) return;
+  //   final regions = visibleVenues
+  //       .where((v) =>
+  //           v.latitude != null && v.longitude != null && v.radius != null)
+  //       .map((v) => gf.GeofenceRegion.circular(
+  //             id: v.id.toString(),
+  //             // normalize ids to String
+  //             center: gf.LatLng(v.latitude!, v.longitude!),
+  //             radius: v.radius!,
+  //             // int is safer
+  //             loiteringDelay: 300000,
+  //             data: {
+  //               'name': v.venueName,
+  //               'enterMsg': 'Welcome to ${v.venueName}',
+  //               'exitMsg': 'Goodbye from ${v.venueName}',
+  //             },
+  //           ))
+  //       .toSet();
+  //
+  //   _activeVenueId = null; // reset “single active”
+  //   await _geofence.start(regions);
+  // }
+
   Future<void> _registerGeofences() async {
-    if (_disposed) return;
     final regions = visibleVenues
-        .where((v) =>
-            v.latitude != null && v.longitude != null && v.radius != null)
+        .where((v) => v.latitude != null && v.longitude != null && v.radius != null)
         .map((v) => gf.GeofenceRegion.circular(
-              id: v.id.toString(),
-              // normalize ids to String
-              center: gf.LatLng(v.latitude!, v.longitude!),
-              radius: v.radius!,
-              // int is safer
-              loiteringDelay: 300000,
-              data: {
-                'name': v.venueName,
-                'enterMsg': 'Welcome to ${v.venueName}',
-                'exitMsg': 'Goodbye from ${v.venueName}',
-              },
-            ))
+      id: v.id.toString(),
+      center: gf.LatLng(v.latitude!, v.longitude!),
+      radius: v.radius!, // meters
+      loiteringDelay: 300000,
+      data: {'name': v.venueName,
+        'enterMsg': 'Welcome to ${v.venueName}',
+        'exitMsg': 'Goodbye from ${v.venueName}',
+      }, // used in notifications
+    ))
         .toSet();
 
-    _activeVenueId = null; // reset “single active”
-    await _geofence.start(regions);
+    await GeofenceManager.I.start(regions);
   }
 
-  // Background geofence callbacks
-  Future<void> _onGeofenceEvent(gf.GeofenceRegion region,
-      gf.GeofenceStatus status, gf.Location loc) async {
-    // if (_disposed) return;
-    final data = region.data as Map<String, dynamic>? ?? const {};
-    final name = data['name'] as String? ?? region.id;
-    final enter = data['enterMsg'] as String? ?? 'You entered $name.';
-    final exit = data['exitMsg'] as String? ?? 'You exited $name.';
-
-    debugPrint('🔔 Geofence event: id=${region.id} status=$status');
-    switch (status) {
-      case gf.GeofenceStatus.enter:
-        // one-venue-at-a-time
-        if (_activeVenueId == null) {
-          _activeVenueId = region.id;
-          await Notifications.show('Welcome to $name', enter);
-          print("userEnter ${region.id}");
-          callUserCheckInOut(region.id,1);
-        }
-        break;
-      case gf.GeofenceStatus.exit:
-        if (_activeVenueId == region.id) {
-          _activeVenueId = null;
-          await Notifications.show('Goodbye from $name', exit);
-          print("userEnter ${region.id}");
-          callUserCheckInOut(region.id,2);
-        }
-        break;
-      case gf.GeofenceStatus.dwell:
-        break;
-      default:
-        break;
-    }
-  }
+  // // Background geofence callbacks
+  // Future<void> _onGeofenceEvent(gf.GeofenceRegion region,
+  //     gf.GeofenceStatus status, gf.Location loc) async
+  // {
+  //   // if (_disposed) return;
+  //   final data = region.data as Map<String, dynamic>? ?? const {};
+  //   final name = data['name'] as String? ?? region.id;
+  //   final enter = data['enterMsg'] as String? ?? 'You entered $name.';
+  //   final exit = data['exitMsg'] as String? ?? 'You exited $name.';
+  //
+  //   debugPrint('🔔 Geofence event: id=${region.id} status=$status');
+  //   switch (status) {
+  //     case gf.GeofenceStatus.enter:
+  //       // one-venue-at-a-time
+  //       if (_activeVenueId == null) {
+  //         _activeVenueId = region.id;
+  //         await Notifications.show('Welcome to $name', enter);
+  //         print("userEnter ${region.id}");
+  //         callUserCheckInOut(region.id,1);
+  //       }
+  //       break;
+  //     case gf.GeofenceStatus.exit:
+  //       if (_activeVenueId == region.id) {
+  //         _activeVenueId = null;
+  //         await Notifications.show('Goodbye from $name', exit);
+  //         print("userEnter ${region.id}");
+  //         callUserCheckInOut(region.id,2);
+  //       }
+  //       break;
+  //     case gf.GeofenceStatus.dwell:
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // }
 
   Timer? _pollTimer;
 

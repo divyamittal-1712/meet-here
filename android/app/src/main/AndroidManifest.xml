@@ -13,6 +13,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-feature android:name="android.hardware.location.gps"/>
 
     <application
         android:label="MeetHere"
@@ -75,6 +76,9 @@
            android:name="com.google.android.geo.API_KEY"
            android:value="AIzaSyAcPE5Twfg5-As2dPsjzuGPCduqA4-y_jo"/>
 
-
+        <service
+            android:name="com.your.plugin.GeofencingService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
     </application>
 </manifest>
